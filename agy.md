@@ -30,7 +30,9 @@ the DIAS / 6-Band folders `dofa`, `georsclip`, `mambahsi`, `spatialgcn`, `trials
 
 ## 2. Rules (must follow)
 
-1. Kaggle accounts: **only** `daneshselwal` (token dir `~/.kaggle`) and `daneshjangra` (token dir `~/.kaggle_alt`).
+1. Kaggle runner accounts: **only** `daneshjangra` and `sujalml` (token wrappers `~/Documents/agy/kaggle-cli/kaggle-jangra`,
+   `kaggle-sujal`). `daneshselwal` is the main account: it owns the 11 public datasets and is **not** used for runs.
+   Run kernels are public.
    Never use geminicli, daneshselwal1, daneshselwal2. Never print, copy or commit a token.
 2. Max **2 GPU sessions per account** (4 in total). Every run is named `CLA<DD>_<MM>_<YYYY>_<HH>_<MM>`.
    At most **one push per minute**, shared with the regression project: always push through
@@ -120,7 +122,7 @@ To poll and collect without starting anything new: `python3 tools/kaggle/run_pla
    python3 tools/dry_run_data.py examples/<suite> /tmp/agy_in/<suite> --fake-models
    ```
    (`<owner>/<slug>` is in `tools/kaggle/suites.json`. For the download, set
-   `KAGGLE_API_TOKEN=$(cat ~/.kaggle/access_token)` in the same command and never echo it.)
+   `KAGGLE_API_TOKEN=$(sed -n 's/^export KAGGLE_API_TOKEN=//p' ~/Documents/agy/kaggle-cli/kaggle-jangra)` in the same command and never echo it.)
 5. Commit the fix, set the smoke row back to `PENDING` in `docs/run_plan.tsv` (clear code_name, slug and
    note), and restart `run_plan.py`.
 
@@ -154,9 +156,8 @@ hours used per account and anything that needed the owner's decision.
 
 ## 5. Known facts and pitfalls
 
-* **Data access:** Achla (`daneshjangra/achla-dataset-k08`) and Planet Hisar (`daneshjangra/planethisar-dataset-k09`)
-  are readable only by daneshjangra; all other datasets are owned by daneshselwal but readable by both.
-  `docs/run_plan.tsv` pins those two suites to daneshjangra.
+* **Data access:** all 11 datasets are public on `daneshselwal` (verified 2026-11-28 from both runner accounts);
+  `tools/kaggle/suites.json` points every suite there. No suite is pinned to one account.
 * **Token file names:** Kaggle datasets store files as `k001.mat`, `k002.csv`, ... The kernel runner
   (`tools/kaggle/make_suite_kernel.py`) builds `/kaggle/kin` with links under the real names
   (`tools/kaggle/suites.json` → `files`) and rewrites `/kaggle/input` to it in the notebooks.

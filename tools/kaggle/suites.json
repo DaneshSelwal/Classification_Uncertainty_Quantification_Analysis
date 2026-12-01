@@ -2,7 +2,8 @@
  "indian_pines_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/ip-dataset-k01",
-   "daneshjangra": "daneshselwal/ip-dataset-k01"
+   "daneshjangra": "daneshselwal/ip-dataset-k01",
+   "sujalml": "daneshselwal/ip-dataset-k01"
   },
   "files": {
    "k001.mat": "Indian_pines.mat",
@@ -13,7 +14,8 @@
  "pavia_university_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/pavia-dataset-k02",
-   "daneshjangra": "daneshselwal/pavia-dataset-k02"
+   "daneshjangra": "daneshselwal/pavia-dataset-k02",
+   "sujalml": "daneshselwal/pavia-dataset-k02"
   },
   "files": {
    "k001.mat": "paviauni.mat",
@@ -24,7 +26,8 @@
  "hisar_3mts_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/hisar3-dataset-k03",
-   "daneshjangra": "daneshselwal/hisar3-dataset-k03"
+   "daneshjangra": "daneshselwal/hisar3-dataset-k03",
+   "sujalml": "daneshselwal/hisar3-dataset-k03"
   },
   "files": {
    "k001.tif": "Hisar3.tif",
@@ -35,7 +38,8 @@
  "hissar_25_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/hissar25-dataset-k04",
-   "daneshjangra": "daneshselwal/hissar25-dataset-k04"
+   "daneshjangra": "daneshselwal/hissar25-dataset-k04",
+   "sujalml": "daneshselwal/hissar25-dataset-k04"
   },
   "files": {
    "k001.mat": "datas.mat",
@@ -46,7 +50,8 @@
  "pavia_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/pavia-centre-dataset-k05",
-   "daneshjangra": "daneshselwal/pavia-centre-dataset-k05"
+   "daneshjangra": "daneshselwal/pavia-centre-dataset-k05",
+   "sujalml": "daneshselwal/pavia-centre-dataset-k05"
   },
   "files": {
    "k001.mat": "pavia.mat",
@@ -57,7 +62,8 @@
  "372_band_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/band372-dataset-k06",
-   "daneshjangra": "daneshselwal/band372-dataset-k06"
+   "daneshjangra": "daneshselwal/band372-dataset-k06",
+   "sujalml": "daneshselwal/band372-dataset-k06"
   },
   "files": {
    "k001.mat": "full.mat",
@@ -68,7 +74,8 @@
  "multispectral_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/etm108-dataset-k07",
-   "daneshjangra": "daneshselwal/etm108-dataset-k07"
+   "daneshjangra": "daneshselwal/etm108-dataset-k07",
+   "sujalml": "daneshselwal/etm108-dataset-k07"
   },
   "files": {
    "k001.csv": "all_etmls.csv",
@@ -79,7 +86,8 @@
  "achla_multi_temporal_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/achla-dataset-k08",
-   "daneshjangra": "daneshjangra/achla-dataset-k08"
+   "daneshjangra": "daneshselwal/achla-dataset-k08",
+   "sujalml": "daneshselwal/achla-dataset-k08"
   },
   "files": {
    "k001.csv": "vv_dectomarch.csv",
@@ -91,7 +99,8 @@
  "planet_data_hisar_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/planethisar-dataset-k09",
-   "daneshjangra": "daneshjangra/planethisar-dataset-k09"
+   "daneshjangra": "daneshselwal/planethisar-dataset-k09",
+   "sujalml": "daneshselwal/planethisar-dataset-k09"
   },
   "files": {
    "k001.csv": "planet.csv",
@@ -102,7 +111,8 @@
  "dias_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/dias-dataset-k01",
-   "daneshjangra": "daneshselwal/dias-dataset-k01"
+   "daneshjangra": "daneshselwal/dias-dataset-k01",
+   "sujalml": "daneshselwal/dias-dataset-k01"
   },
   "files": {
    "k001.mat": "DIAS.mat",
@@ -113,7 +123,8 @@
  "6_band_uncertainty_quantification": {
   "dataset": {
    "daneshselwal": "daneshselwal/dias-6-bands-data",
-   "daneshjangra": "daneshselwal/dias-6-bands-data"
+   "daneshjangra": "daneshselwal/dias-6-bands-data",
+   "sujalml": "daneshselwal/dias-6-bands-data"
   },
   "files": {},
   "num_classes": 7

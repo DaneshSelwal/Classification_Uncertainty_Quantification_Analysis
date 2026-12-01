@@ -1,0 +1,4 @@
+Model,Class_1_Coverage,Class_2_Coverage,Class_3_Coverage,Class_4_Coverage,Class_5_Coverage,Class_6_Coverage,Class_7_Coverage,Class_8_Coverage,Class_9_Coverage,Class_10_Coverage,Class_11_Coverage,Class_12_Coverage,Class_13_Coverage
+AlexNet_CNN,0.919831223628692,0.0,0.5333333333333333,1.0,1.0,0.9827586206896551,1.0,0.1,1.0,0.0,0.0,0.6319444444444444,1.0
+GFNet,0.0,0.0,0.0,0.0,0.9902912621359223,0.0,0.9450980392156862,0.0,0.0,0.9859154929577465,1.0,0.0,1.0
+ViT_UNet,0.0,0.0,0.0,0.0,0.9805825242718447,0.0,1.0,0.94,0.0,1.0,0.9913294797687862,0.0,0.9820051413881749

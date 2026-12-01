@@ -1,12 +1,12 @@
 #!/bin/zsh
-# usage: [KAGGLE_TOKEN_FILE=~/.kaggle_alt/access_token KAGGLE_USER=daneshjangra] queue_push.sh "<note>" dir1 [dir2 ...]
+# usage: [KAGGLE_API_TOKEN=... KAGGLE_USER=sujalml] queue_push.sh "<note>" dir1 [dir2 ...]
 # Naming rule: every classification run is named CLA<DD>_<MM>_<YYYY>_<HH>_<MM> = local push time
 # (Kaggle slug cla<DD>-<MM>-<YYYY>-<HH>-<MM>). At most ONE push per minute across this project AND the
 # regression project: the regression session's lock directory is shared and both registries are checked.
 # Retries while Kaggle's GPU session limit is reached. Token is read from a file and never printed.
-export KAGGLE_API_TOKEN="$(cat "${KAGGLE_TOKEN_FILE:-$HOME/.kaggle/access_token}")"
-KAGGLE_BIN="${KAGGLE_BIN:-$(command -v kaggle || echo /opt/anaconda3/bin/kaggle)}"
-KUSER="${KAGGLE_USER:-daneshselwal}"
+export KAGGLE_API_TOKEN="${KAGGLE_API_TOKEN:-$(sed -n 's/^export KAGGLE_API_TOKEN=//p' "$HOME/Documents/agy/kaggle-cli/kaggle-jangra")}"
+KAGGLE_BIN="${KAGGLE_BIN:-$HOME/Documents/agy/kaggle-cli/venv/bin/kaggle}"
+KUSER="${KAGGLE_USER:-daneshjangra}"
 REG="${RUN_REGISTRY:-$(cd "$(dirname "$0")/../.." && pwd)/docs/run_registry.tsv}"
 OTHER_REG="${OTHER_REGISTRY:-/Users/danesh/Desktop/Regression_check/Regression_Uncertainty_Quantification_Analysis/docs/run_registry.tsv}"
 LOCK="${OTHER_REG}.lock"; [[ -d "$(dirname "$OTHER_REG")" ]] || LOCK="$REG.lock"

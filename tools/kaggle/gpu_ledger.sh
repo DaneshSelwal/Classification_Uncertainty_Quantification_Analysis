@@ -3,10 +3,11 @@
 # columns: checked_at, account, gpu_used_h, gpu_allowed_h(api), refresh, running CLA kernels
 L="$(cd "$(dirname "$0")/../.." && pwd)/docs/gpu_ledger.tsv"
 [[ -f "$L" ]] || printf "checked_at\taccount\tgpu_used_h\tgpu_allowed_h_api\trefresh\trunning_cla\n" > "$L"
-for pair in "daneshselwal:$HOME/.kaggle" "daneshjangra:$HOME/.kaggle_alt"; do
+CLI="$HOME/Documents/agy/kaggle-cli"
+for pair in "daneshselwal:$CLI/kaggle-selwal" "daneshjangra:$CLI/kaggle-jangra" "sujalml:$CLI/kaggle-sujal"; do
   acct=${pair%%:*}; dir=${pair#*:}
   for try in 1 2 3; do
-  line=$(KAGGLE_API_TOKEN="$(cat $dir/access_token)" python3 -I - "$acct" 2>/dev/null <<'PY'
+  line=$(KAGGLE_API_TOKEN="$(sed -n 's/^export KAGGLE_API_TOKEN=//p' $dir)" "$CLI/venv/bin/python" -I - "$acct" 2>/dev/null <<'PY'
 
 import re, sys, time, warnings; warnings.filterwarnings("ignore")
 from kaggle.api.kaggle_api_extended import KaggleApi
@@ -29,4 +30,4 @@ PY
   line=$(echo "$line" | grep '^20')
   [[ -n "$line" ]] && { echo "$line" >> "$L"; break; }; sleep 10; done
 done
-tail -2 "$L"
+tail -3 "$L"

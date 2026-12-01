@@ -1,0 +1,79 @@
+{
+ "suite": "hissar_25_uncertainty_quantification",
+ "smoke": false,
+ "stages": [
+  {
+   "stage": 0,
+   "notebook": "baseline/model_training.ipynb",
+   "ok": true,
+   "minutes": 76.89
+  },
+  {
+   "stage": 1,
+   "notebook": "baseline/model_uncertainty_comparison.ipynb",
+   "ok": true,
+   "minutes": 6.75
+  },
+  {
+   "stage": 2,
+   "notebook": "sacp/model_sacp_comparison.ipynb",
+   "ok": true,
+   "minutes": 35.98
+  },
+  {
+   "stage": 3,
+   "notebook": "ensemble/model_training_ensembles.ipynb",
+   "ok": true,
+   "minutes": 144.77
+  },
+  {
+   "stage": 4,
+   "notebook": "credit/model_training_credit.ipynb",
+   "ok": true,
+   "minutes": 38.93
+  },
+  {
+   "stage": 5,
+   "notebook": "ensemble/model_uncertainty_credal_ensemble.ipynb",
+   "ok": true,
+   "minutes": 29.11
+  },
+  {
+   "stage": 6,
+   "notebook": "multi_cp/model_training_multihead.ipynb",
+   "ok": true,
+   "minutes": 37.98
+  },
+  {
+   "stage": 7,
+   "notebook": "multi_cp/model_uncertainty_multicp.ipynb",
+   "ok": true,
+   "minutes": 15.51
+  },
+  {
+   "stage": 8,
+   "notebook": "dapm/model_training_dapm_full.ipynb",
+   "ok": true,
+   "minutes": 212.5
+  },
+  {
+   "stage": 9,
+   "notebook": "dapm/model_uncertainty_dapm_full.ipynb",
+   "ok": true,
+   "minutes": 26.18
+  },
+  {
+   "stage": 10,
+   "notebook": "dapm/Model_uncertainty_dapm_cp.ipynb",
+   "ok": true,
+   "minutes": 37.12
+  },
+  {
+   "stage": 11,
+   "notebook": "multicp_sacp/Model_uncertainty_multicp_sacp.ipynb",
+   "ok": true,
+   "minutes": 30.71
+  }
+ ],
+ "total_minutes": 692.44
+}

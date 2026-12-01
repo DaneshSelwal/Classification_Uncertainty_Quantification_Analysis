@@ -1,0 +1,19 @@
+{
+ "suite": "hisar_3mts_uncertainty_quantification",
+ "smoke": false,
+ "stages": [
+  {
+   "stage": 0,
+   "notebook": "baseline/model_training.ipynb",
+   "ok": true,
+   "minutes": 643.0
+  },
+  {
+   "stage": 1,
+   "notebook": "baseline/model_uncertainty_comparison.ipynb",
+   "ok": true,
+   "minutes": 30.25
+  }
+ ],
+ "total_minutes": 673.24
+}

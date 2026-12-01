@@ -1,0 +1,2 @@
+Model,Mean_AU,Mean_EU,Mean_TU,Class_0_Pixels,Class_1_Pixels,Class_2_Pixels,Class_3_Pixels,Class_4_Pixels,Class_5_Pixels,Class_6_Pixels
+ViT_UNet_CreDE,0.1563367064748869,0.06486731104985632,0.22120401752474322,41426,17047,19022,9693,5125,6256,2741
