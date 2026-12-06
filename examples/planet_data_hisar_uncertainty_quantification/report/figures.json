@@ -1,0 +1,172 @@
+{
+ "suite": "planet_data_hisar_uncertainty_quantification",
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig01_scene.png",
+   "section": "scene",
+   "caption": "The Planet Hisar scene (1733\u00d72647 pixels, 4 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 8 classes. The colours in (c) are the class colours used in every map below."
+  },
+  {
+   "n": 2,
+   "file": "fig02_classification_maps.png",
+   "section": "classification",
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only."
+  },
+  {
+   "n": 3,
+   "file": "fig03_class_area.png",
+   "section": "classification",
+   "caption": "How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background."
+  },
+  {
+   "n": 4,
+   "file": "fig04_conformal_summary.png",
+   "section": "conformal",
+   "caption": "Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative)."
+  },
+  {
+   "n": 5,
+   "file": "fig05_conformal_per_class.png",
+   "section": "conformal",
+   "caption": "Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this."
+  },
+  {
+   "n": 6,
+   "file": "fig06_conformal_maps.png",
+   "section": "conformal",
+   "caption": "Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5\u00d75 window, which smooths the conformal scores over neighbouring pixels. The maps are the panels of the run's own figures, cut out unchanged: the run saved them smaller than the scene, so they cannot be redrawn pixel by pixel."
+  },
+  {
+   "n": 7,
+   "file": "fig07_sacp_windows.png",
+   "section": "sacp",
+   "caption": "Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage."
+  },
+  {
+   "n": 8,
+   "file": "fig08_multicp_maps.png",
+   "section": "multicp",
+   "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
+  },
+  {
+   "n": 9,
+   "file": "fig09_multicp_pixel_counts.png",
+   "section": "multicp",
+   "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
+  },
+  {
+   "n": 10,
+   "file": "fig10_credal_decomposition.png",
+   "section": "credal",
+   "caption": "Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge)."
+  },
+  {
+   "n": 11,
+   "file": "fig11_dapm_maps.png",
+   "section": "dapm",
+   "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
+  }
+ ],
+ "stats": {
+  "labelled_per_class": {
+   "Class 0": 12371,
+   "Class 1": 43610,
+   "Class 2": 90445,
+   "Class 3": 7149,
+   "Class 4": 81411,
+   "Class 5": 28500,
+   "Class 6": 45220,
+   "Class 7": 191125
+  },
+  "labelled_total": 499831,
+  "predicted_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 0,
+    "Class 1": 925917,
+    "Class 2": 534812,
+    "Class 3": 0,
+    "Class 4": 1773468,
+    "Class 5": 291931,
+    "Class 6": 0,
+    "Class 7": 1061123
+   },
+   "GFNet": {
+    "Class 0": 271548,
+    "Class 1": 812985,
+    "Class 2": 686357,
+    "Class 3": 105911,
+    "Class 4": 1195753,
+    "Class 5": 119362,
+    "Class 6": 171086,
+    "Class 7": 1224249
+   },
+   "ViT": {
+    "Class 0": 363303,
+    "Class 1": 424619,
+    "Class 2": 914722,
+    "Class 3": 227976,
+    "Class 4": 1269826,
+    "Class 5": 122342,
+    "Class 6": 155886,
+    "Class 7": 1108577
+   }
+  },
+  "conformal_maps_cropped": true,
+  "multicp_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 0,
+    "Class 1": 495205,
+    "Class 2": 164731,
+    "Class 3": 0,
+    "Class 4": 1193439,
+    "Class 5": 45508,
+    "Class 6": 10009,
+    "Class 7": 937,
+    "uncertain": 2677422
+   },
+   "GFNet": {
+    "Class 0": 269775,
+    "Class 1": 494406,
+    "Class 2": 109239,
+    "Class 3": 100751,
+    "Class 4": 1674842,
+    "Class 5": 32140,
+    "Class 6": 161896,
+    "Class 7": 1049786,
+    "uncertain": 694416
+   },
+   "ViT": {
+    "Class 0": 11,
+    "Class 1": 509621,
+    "Class 2": 14125,
+    "Class 3": 0,
+    "Class 4": 476785,
+    "Class 5": 5848,
+    "Class 6": 0,
+    "Class 7": 849492,
+    "uncertain": 2731369
+   }
+  },
+  "multicp_uncertain_share": {
+   "AlexNet": 0.583665903609809,
+   "GFNet": 0.1513795517184475,
+   "ViT": 0.5954261059619367
+  },
+  "dapm_uncertain_share": {
+   "AlexNet": 0.5922503477572951,
+   "GFNet": 0.005992477847843948,
+   "ViT": 0.001376859474225413
+  }
+ },
+ "class_names": [
+  "Class 0",
+  "Class 1",
+  "Class 2",
+  "Class 3",
+  "Class 4",
+  "Class 5",
+  "Class 6",
+  "Class 7"
+ ]
+}

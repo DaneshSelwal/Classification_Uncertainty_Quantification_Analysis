@@ -15,6 +15,7 @@ the staging folder and the given paths are removed once all files are confirmed 
 """
 import shutil
 import sys
+import time
 from pathlib import Path
 
 from huggingface_hub import CommitOperationAdd, HfApi
@@ -75,8 +76,17 @@ def main() -> None:
             part = f" ({i}/{len(batches)})" if len(batches) > 1 else ""
             mb = sum(p.stat().st_size for p in batch) / 1e6
             print(f"  committing {top}{part}: {len(batch)} files, {mb:.0f} MB ...", flush=True)
-            api.create_commit(repo_id=REPO, repo_type="model", operations=ops,
-                              commit_message=f"{prefix} - {top}{part}")
+            for attempt in range(6):        # network errors: wait and send the batch again
+                try:
+                    api.create_commit(repo_id=REPO, repo_type="model", operations=ops,
+                                      commit_message=f"{prefix} - {top}{part}")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    wait = 60 * (attempt + 1)
+                    print(f"  commit failed ({type(e).__name__}), retry {attempt + 1} in {wait} s", flush=True)
+                    time.sleep(wait)
+            else:
+                sys.exit(f"  ! {top}{part} could not be uploaded; nothing deleted")
             first = False
     if not todo and readme.exists():
         api.upload_file(repo_id=REPO, path_or_fileobj=str(readme), path_in_repo="README.md",
