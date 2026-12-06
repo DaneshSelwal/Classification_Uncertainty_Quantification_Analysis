@@ -1,0 +1,141 @@
+{
+ "suite": "dias_uncertainty_quantification",
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig01_scene.png",
+   "section": "scene",
+   "caption": "The DIAS (65 bands) scene (512\u00d7512 pixels, 65 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 8 classes. The colours in (c) are the class colours used in every map below."
+  },
+  {
+   "n": 2,
+   "file": "fig02_classification_maps.png",
+   "section": "classification",
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only."
+  },
+  {
+   "n": 3,
+   "file": "fig03_class_area.png",
+   "section": "classification",
+   "caption": "How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background."
+  },
+  {
+   "n": 4,
+   "file": "fig04_multicp_maps.png",
+   "section": "multicp",
+   "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
+  },
+  {
+   "n": 5,
+   "file": "fig05_multicp_pixel_counts.png",
+   "section": "multicp",
+   "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
+  },
+  {
+   "n": 6,
+   "file": "fig06_dapm_maps.png",
+   "section": "dapm",
+   "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
+  }
+ ],
+ "stats": {
+  "labelled_per_class": {
+   "Class 0": 9728,
+   "Class 1": 5632,
+   "Class 2": 2264,
+   "Class 3": 10916,
+   "Class 4": 12717,
+   "Class 5": 8474,
+   "Class 6": 1595,
+   "Class 7": 2567
+  },
+  "labelled_total": 53893,
+  "predicted_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 11564,
+    "Class 1": 8212,
+    "Class 2": 3204,
+    "Class 3": 68367,
+    "Class 4": 96971,
+    "Class 5": 73789,
+    "Class 6": 1,
+    "Class 7": 36
+   },
+   "GFNet": {
+    "Class 0": 11499,
+    "Class 1": 7634,
+    "Class 2": 11823,
+    "Class 3": 56514,
+    "Class 4": 95489,
+    "Class 5": 43364,
+    "Class 6": 8689,
+    "Class 7": 27132
+   },
+   "ViT": {
+    "Class 0": 11492,
+    "Class 1": 7175,
+    "Class 2": 7040,
+    "Class 3": 61927,
+    "Class 4": 84045,
+    "Class 5": 53420,
+    "Class 6": 11695,
+    "Class 7": 25350
+   }
+  },
+  "multicp_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 10963,
+    "Class 1": 7432,
+    "Class 2": 2412,
+    "Class 3": 43192,
+    "Class 4": 64428,
+    "Class 5": 92980,
+    "Class 6": 3,
+    "Class 7": 119,
+    "uncertain": 40615
+   },
+   "GFNet": {
+    "Class 0": 10330,
+    "Class 1": 1584,
+    "Class 2": 2668,
+    "Class 3": 9301,
+    "Class 4": 1373,
+    "Class 5": 14214,
+    "Class 6": 2456,
+    "Class 7": 2246,
+    "uncertain": 217972
+   },
+   "ViT": {
+    "Class 0": 11669,
+    "Class 1": 6485,
+    "Class 2": 13022,
+    "Class 3": 53973,
+    "Class 4": 1369,
+    "Class 5": 0,
+    "Class 6": 0,
+    "Class 7": 7880,
+    "uncertain": 167746
+   }
+  },
+  "multicp_uncertain_share": {
+   "AlexNet": 0.15493392944335938,
+   "GFNet": 0.8314971923828125,
+   "ViT": 0.6399002075195312
+  },
+  "dapm_uncertain_share": {
+   "AlexNet": 0.5500755310058594,
+   "GFNet": 0.006946563720703125,
+   "ViT": 0.003849029541015625
+  }
+ },
+ "class_names": [
+  "Class 0",
+  "Class 1",
+  "Class 2",
+  "Class 3",
+  "Class 4",
+  "Class 5",
+  "Class 6",
+  "Class 7"
+ ]
+}

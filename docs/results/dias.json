@@ -1,0 +1,172 @@
+{
+ "suite": "dias_uncertainty_quantification",
+ "slug": "dias",
+ "name": "DIAS (65 bands)",
+ "role": "example",
+ "bands": 65,
+ "classes": 8,
+ "labelled": 53893,
+ "run": "CLA30_11_2026_09_02",
+ "scene": [
+  512,
+  512
+ ],
+ "stages_ok": 12,
+ "stages": 12,
+ "hours": 20.5,
+ "classification": {
+  "AlexNet": {
+   "accuracy": 0.810166,
+   "macro_f1": 0.614685,
+   "kappa": 0.766853,
+   "ece": 0.135062,
+   "nll": 1.085614,
+   "brier": 0.324652
+  },
+  "GFNet": {
+   "accuracy": 0.932499,
+   "macro_f1": 0.868179,
+   "kappa": 0.918395,
+   "ece": 0.038714,
+   "nll": 0.308221,
+   "brier": 0.115674
+  },
+  "ViT": {
+   "accuracy": 0.935981,
+   "macro_f1": 0.880222,
+   "kappa": 0.922651,
+   "ece": 0.01391,
+   "nll": 0.300692,
+   "brier": 0.113018
+  }
+ },
+ "conformal": {},
+ "sacp": {},
+ "multicp": {
+  "RAPS": {
+   "AlexNet": {
+    "coverage": 0.9602668643439585,
+    "set_size": 4.7058561897702
+   },
+   "GFNet": {
+    "coverage": 0.9881393624907339,
+    "set_size": 4.670570793180134
+   },
+   "ViT": {
+    "coverage": 0.9823573017049666,
+    "set_size": 3.464195700518903
+   }
+  },
+  "SAPS": {
+   "AlexNet": {
+    "coverage": 0.9604151223128243,
+    "set_size": 4.348109710896961
+   },
+   "GFNet": {
+    "coverage": 0.9823573017049666,
+    "set_size": 4.11653076352854
+   },
+   "ViT": {
+    "coverage": 0.9835433654558933,
+    "set_size": 4.19540400296516
+   }
+  }
+ },
+ "credal": {},
+ "dapm": {
+  "full": {
+   "AlexNet": {
+    "accuracy": 0.8352104327208062,
+    "uncertain_rate": 0.5500755310058594
+   },
+   "GFNet": {
+    "accuracy": 0.9384262003556609,
+    "uncertain_rate": 0.006946563720703125
+   },
+   "ViT": {
+    "accuracy": 0.9367960877296977,
+    "uncertain_rate": 0.003849029541015625
+   }
+  },
+  "conformal": {
+   "ClassConditionalConformal": {
+    "AlexNet": {
+     "coverage": 0.9080800593031876,
+     "set_size": 1.8739807264640473
+    },
+    "GFNet": {
+     "coverage": 0.9217197924388436,
+     "set_size": 1.2579688658265382
+    },
+    "ViT": {
+     "coverage": 0.9326908821349148,
+     "set_size": 1.9799851742031134
+    }
+   },
+   "ClusteredConformal": {
+    "AlexNet": {
+     "coverage": 0.9283914010378058,
+     "set_size": 1.6926612305411415
+    },
+    "GFNet": {
+     "coverage": 0.9435137138621201,
+     "set_size": 1.0981467753891772
+    },
+    "ViT": {
+     "coverage": 0.9337286879169755,
+     "set_size": 1.2394366197183098
+    }
+   },
+   "RAPS": {
+    "AlexNet": {
+     "coverage": 0.9363973313565604,
+     "set_size": 1.6587101556708672
+    },
+    "GFNet": {
+     "coverage": 0.9573017049666419,
+     "set_size": 1.0570793180133433
+    },
+    "ViT": {
+     "coverage": 0.9507783543365456,
+     "set_size": 1.0327650111193476
+    }
+   },
+   "RC3P": {
+    "AlexNet": {
+     "coverage": 0.9005189028910304,
+     "set_size": 1.7620459599703484
+    },
+    "GFNet": {
+     "coverage": 0.9266123054114158,
+     "set_size": 1.3012601927353595
+    },
+    "ViT": {
+     "coverage": 0.9363973313565604,
+     "set_size": 1.811860637509266
+    }
+   },
+   "SplitConformal": {
+    "AlexNet": {
+     "coverage": 0.9272053372868791,
+     "set_size": 1.4681986656782802
+    },
+    "GFNet": {
+     "coverage": 0.9570051890289103,
+     "set_size": 1.0551519644180876
+    },
+    "ViT": {
+     "coverage": 0.9506300963676798,
+     "set_size": 1.0348406226834692
+    }
+   }
+  }
+ },
+ "report_figures": [
+  "fig01_scene.png",
+  "fig02_classification_maps.png",
+  "fig03_class_area.png",
+  "fig04_multicp_maps.png",
+  "fig05_multicp_pixel_counts.png",
+  "fig06_dapm_maps.png"
+ ]
+}

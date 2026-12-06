@@ -1,0 +1,92 @@
+{
+  "suite": "dias_uncertainty_quantification",
+  "smoke": false,
+  "stages": [
+    {
+      "stage": 0,
+      "notebook": "baseline/model_training.ipynb",
+      "ok": true,
+      "minutes": 91.64,
+      "outputs_published": true
+    },
+    {
+      "stage": 1,
+      "notebook": "baseline/model_uncertainty_comparison.ipynb",
+      "ok": true,
+      "minutes": 7.19,
+      "outputs_published": false
+    },
+    {
+      "stage": 2,
+      "notebook": "sacp/model_sacp_comparison.ipynb",
+      "ok": true,
+      "minutes": 21.87,
+      "outputs_published": false
+    },
+    {
+      "stage": 3,
+      "notebook": "ensemble/model_training_ensembles.ipynb",
+      "ok": true,
+      "minutes": 393.97,
+      "outputs_published": false
+    },
+    {
+      "stage": 4,
+      "notebook": "credit/model_training_credit.ipynb",
+      "ok": true,
+      "minutes": 85.07,
+      "outputs_published": false
+    },
+    {
+      "stage": 5,
+      "notebook": "ensemble/model_uncertainty_credal_ensemble.ipynb",
+      "ok": true,
+      "minutes": 16.27,
+      "outputs_published": false
+    },
+    {
+      "stage": 6,
+      "notebook": "multi_cp/model_training_multihead.ipynb",
+      "ok": true,
+      "minutes": 116.4,
+      "outputs_published": true
+    },
+    {
+      "stage": 7,
+      "notebook": "multi_cp/model_uncertainty_multicp.ipynb",
+      "ok": true,
+      "minutes": 9.44,
+      "outputs_published": true
+    },
+    {
+      "stage": 8,
+      "notebook": "dapm/model_training_dapm_full.ipynb",
+      "ok": true,
+      "minutes": 255.25,
+      "outputs_published": true
+    },
+    {
+      "stage": 9,
+      "notebook": "dapm/model_uncertainty_dapm_full.ipynb",
+      "ok": true,
+      "minutes": 11.3,
+      "outputs_published": true
+    },
+    {
+      "stage": 10,
+      "notebook": "dapm/Model_uncertainty_dapm_cp.ipynb",
+      "ok": true,
+      "minutes": 16.4,
+      "outputs_published": true
+    },
+    {
+      "stage": 11,
+      "notebook": "multicp_sacp/Model_uncertainty_multicp_sacp.ipynb",
+      "ok": true,
+      "minutes": 207.04,
+      "outputs_published": true
+    }
+  ],
+  "total_minutes": 1231.84,
+  "note": "Stages 1-5 (conformal prediction, SACP, deep ensembles, CREDIT, CreDE) ran in an earlier chained kernel (daneshselwal/cla28-11-2026-19-41) that was cancelled before Kaggle saved its output, so their notebooks and tables are not available. Stages 0 and 6-11 come from daneshjangra/cla29-11-2026-19-22 and daneshjangra/cla30-11-2026-09-02."
+}

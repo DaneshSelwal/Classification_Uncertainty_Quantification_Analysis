@@ -393,6 +393,9 @@ def build(suite: str) -> dict | None:
         if si:
             facts.append(["Data split", f"`{si}`"])
         facts.append(["Run", f"`{meta['run']}`, {ok}/{len(status['stages'])} stages completed, {minutes / 60:.1f} h on Kaggle ({kernels})"])
+        lost = [s["stage"] for s in status["stages"] if s.get("outputs_published") is False]
+        if lost:
+            facts.append(["Missing outputs", f"stages {lost[0]}–{lost[-1]}: " + status.get("note", "")])
         P.table("Dataset and run.", ["Item", "Value"], facts)
         if lab:
             big, small = max(lab, key=lab.get), min(lab, key=lab.get)

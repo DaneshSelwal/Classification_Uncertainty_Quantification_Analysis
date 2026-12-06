@@ -149,8 +149,10 @@
     "kaggle_dataset": "daneshselwal/dias-dataset-k01",
     "run": "CLA30_11_2026_09_02",
     "kernels": [
+      "daneshjangra/cla29-11-2026-19-22",
       "daneshjangra/cla30-11-2026-09-02"
-    ]
+    ],
+    "kernels_note": "daneshselwal/cla28-11-2026-19-41 ran stages 0-6 but was cancelled; Kaggle kept no output from it."
   },
   "6_band_uncertainty_quantification": {
     "slug": "6-band",
