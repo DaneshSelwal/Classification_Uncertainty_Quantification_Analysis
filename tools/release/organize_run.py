@@ -100,6 +100,10 @@ def main() -> None:
         for src in sorted(m.rglob("*")):
             if not src.is_file() or SKIP_PARTS & set(src.relative_to(m).parts):
                 continue
+            if src.suffix == ".kaggle-partial" or src.with_name(src.name + ".kaggle-partial").exists():
+                continue                    # download still in progress
+            if src.name.endswith(".keras") and src.stat().st_size == 0:
+                continue
             rel_src = src.relative_to(m)
             name, ext = src.name, src.suffix.lower()
             mb = src.stat().st_size / 1e6

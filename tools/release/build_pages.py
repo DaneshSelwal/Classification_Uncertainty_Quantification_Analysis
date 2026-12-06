@@ -293,6 +293,18 @@ def figure_list(res: Path) -> list[tuple[str, str]]:
         elif which is not None:
             imgs = [p for p in imgs if int(p.stem.rsplit("_", 1)[1]) in which]
         out += [(cap, p.relative_to(res).as_posix()) for p in imgs]
+    for pat, cap in (("Split_{}_3.png", "Split CP: predictions with the 95 % uncertainty mask (grey = set has more than one class)"),
+                     ("SACP_{}_3.png", "SACP (window 5×5): predictions with the 95 % uncertainty mask"),
+                     ("DAPM_{}_1.png", "DAPM: certain vs uncertain pixels (flip rate > 0.05)")):
+        found = []
+        for key, short in MODELS:
+            folder = "conformal_reports_SACP_ws5_all_models" if pat.startswith("SACP") else "*"
+            hit = sorted((fig / "reports").glob(f"{folder}/{pat.format(short)}")) if (fig / "reports").exists() else []
+            if hit:
+                found.append((short, hit[0]))
+        if found:
+            label = f"{cap} — left to right: {', '.join(s for s, _ in found)}"
+            out += [(label, p.relative_to(res).as_posix()) for _, p in found]
     for pat, cap in (("{}_CreDE_spatial_maps.png", "CreDE uncertainty maps (TU / AU / EU)"),
                      ("{}_CREDIT_spatial_maps.png", "CREDIT uncertainty maps"),
                      ("{}_MultiHead_RAPS_prediction_map.png", "Multi-CP (RAPS) prediction map, uncertain pixels marked")):

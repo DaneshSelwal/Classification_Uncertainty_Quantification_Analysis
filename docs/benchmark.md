@@ -1,0 +1,30 @@
+# Results across datasets
+
+All numbers are read from the result tables of each run (no manual editing). Held-out **evaluation** pixels only; target coverage 0.95.
+
+## Classification accuracy (baseline models)
+
+| Dataset | Scene | Bands | Classes | AlexNet | GFNet | ViT |
+|---|---|---|---|---|---|---|
+| [Hisar-3](datasets/hisar-3.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
+| [Planet Hisar](datasets/planet-hisar.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
+| [372-Band Hyperspectral](datasets/372-band.md) | 1101×566 | 372 | 13 | publishing… |  |  |
+| [6-Band Multispectral](datasets/6-band.md) | 330×307 | 6 | 7 | publishing… |  |  |
+| [Achla Multi-Temporal SAR](datasets/achla-sar.md) | 964×1028 | 32 | 12 | publishing… |  |  |
+| [DIAS (65 bands)](datasets/dias.md) | 512×512 | 65 | 8 | publishing… |  |  |
+| [ETM 108 Multispectral](datasets/etm-108.md) | 330×307 | 108 | 7 | publishing… |  |  |
+| [Hissar-25](datasets/hissar-25.md) | 722×1014 | 4 | 8 | publishing… |  |  |
+| [Indian Pines](datasets/indian-pines.md) | 145×145 | 220 | 16 | 0.403 | 0.688 | 0.646 |
+| [Pavia Centre](datasets/pavia-centre.md) | 1096×715 | 102 | 9 | publishing… |  |  |
+| [Pavia University](datasets/pavia-university.md) | 610×340 | 103 | 9 | publishing… |  |  |
+
+## Conformal prediction: empirical coverage / average set size
+
+| Dataset | Method | AlexNet | GFNet | ViT |
+|---|---|---|---|---|
+| [Indian Pines](datasets/indian-pines.md) | Split CP | 0.947 / 6.92 | 0.957 / 12.42 | 0.955 / 9.41 |
+| [Indian Pines](datasets/indian-pines.md) | RAPS | 0.967 / 8.02 | 0.954 / 12.77 | 0.976 / 10.30 |
+| [Indian Pines](datasets/indian-pines.md) | Class-conditional CP | 0.885 / 8.81 | 0.960 / 8.29 | 0.943 / 8.73 |
+
+!!! note "Reading coverage"
+    The guarantee P(y ∈ set) ≥ 0.95 assumes calibration and evaluation pixels are exchangeable. Under the spatial block split they come from different blocks, so a small shortfall below 0.95 on a scene with strong spatial structure is a genuine finding, not a bug.
