@@ -126,6 +126,7 @@
     "ViT": 0.7896752541703682
    }
   },
+  "conformal_maps_cropped": false,
   "multicp_pixels_per_class": {
    "AlexNet": {
     "Class 0": 27752,

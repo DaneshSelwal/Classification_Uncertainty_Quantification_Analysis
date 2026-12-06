@@ -1,6 +1,6 @@
 # Release tools
 
-How the results of a Kaggle run become `examples/<dataset>/results/` (GitHub) and `<dataset>/` on
+How the results of a Kaggle run become `examples/<dataset>/results/` on GitHub and the same path, with the heavy files (reports, logs, model weights), on
 [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification).
 Nothing is recomputed; files are copied byte for byte and only the executed notebooks are renamed.
 

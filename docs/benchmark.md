@@ -6,7 +6,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 
 | Dataset | Scene | Bands | Classes | AlexNet | GFNet | ViT |
 |---|---|---|---|---|---|---|
-| [Hisar-3](datasets/hisar-3.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
+| [Hisar-3](datasets/hisar-3.md) | 1733×2647 | 4 | 8 | 0.782 | 0.903 | 0.904 |
 | [Planet Hisar](datasets/planet-hisar.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
 | [372-Band Hyperspectral](datasets/372-band.md) | 1101×566 | 372 | 13 | publishing… |  |  |
 | [6-Band Multispectral](datasets/6-band.md) | 330×307 | 6 | 7 | 0.735 | 0.832 | 0.838 |
@@ -22,6 +22,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 
 | Dataset | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|---|
+| [Hisar-3](datasets/hisar-3.md) | Split CP | 0.947 / 2.04 | 0.946 / 1.20 | 0.949 / 1.16 |
+| [Hisar-3](datasets/hisar-3.md) | RAPS | 0.950 / 2.15 | 0.947 / 1.23 | 0.950 / 1.20 |
+| [Hisar-3](datasets/hisar-3.md) | Class-conditional CP | 0.946 / 2.62 | 0.946 / 1.83 | 0.948 / 2.53 |
 | [6-Band Multispectral](datasets/6-band.md) | Split CP | 0.970 / 3.05 | 0.958 / 2.61 | 0.954 / 3.55 |
 | [6-Band Multispectral](datasets/6-band.md) | RAPS | 0.933 / 3.06 | 0.966 / 3.75 | 0.968 / 3.67 |
 | [6-Band Multispectral](datasets/6-band.md) | Class-conditional CP | 0.944 / 2.80 | 0.962 / 3.42 | 0.970 / 3.52 |

@@ -109,8 +109,10 @@ def main() -> None:
             mb = src.stat().st_size / 1e6
             if ext == ".ipynb":
                 st = stage_of(name)
-                if st is not None:
-                    put(src, f"executed_notebooks/{STAGES[st][1]}.ipynb", github=True)
+                if st is not None:          # GitHub refuses files over 100 MB: such notebooks stay on Hugging Face only
+                    put(src, f"executed_notebooks/{STAGES[st][1]}.ipynb", github=mb <= 95)
+                    if mb > 95:
+                        print(f"  {name}: {mb:.0f} MB, too large for GitHub, Hugging Face only")
                 continue
             if name == "stage_status.json":
                 if status is None:
@@ -166,11 +168,16 @@ def main() -> None:
             print(f"  could not read images from {wb.name}: {e}")
     extracted = [p for sub in ("notebooks", "reports") if (hf / "figures" / sub).exists()
                  for p in (hf / "figures" / sub).rglob("*") if p.is_file()]
+    on_github = {sha256(gh / r) for r in placed if r.startswith("figures/") and (gh / r).exists()}
     for img in sorted(extracted):
         rel = img.relative_to(hf).as_posix()
         if rel in placed:
             continue
         placed[rel] = img
+        h = sha256(img)
+        if h in on_github:          # byte-identical to a figure already on GitHub: Hugging Face only
+            continue
+        on_github.add(h)
         if img.stat().st_size / 1e6 <= a.max_mb:
             (gh / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(img, gh / rel)

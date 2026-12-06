@@ -178,7 +178,7 @@ Conformal prediction can also be applied to the DAPM probabilities:
 
 ## Files
 
-* Trained models, Excel reports and Kaggle logs: [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/indian_pines_uncertainty_quantification)
+* Trained models, Excel reports and Kaggle logs: [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/examples/indian_pines_uncertainty_quantification/results) (same folder layout as here)
 * Result tables: [`results/tables`](results/tables) · figures as saved by the run: [`results/figures`](results/figures) · checksums: [`MANIFEST.json`](results/MANIFEST.json)
 * The notebooks exactly as they ran on Kaggle, with every cell output:
 

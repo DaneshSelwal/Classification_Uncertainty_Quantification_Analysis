@@ -162,6 +162,7 @@
     "ViT": 0.7584780023781212
    }
   },
+  "conformal_maps_cropped": false,
   "multicp_pixels_per_class": {
    "AlexNet": {
     "Alfalfa": 0,

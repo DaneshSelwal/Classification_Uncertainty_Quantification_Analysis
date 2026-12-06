@@ -169,17 +169,47 @@ def short(name: str) -> str | None:
     return "AlexNet" if n.startswith("alexnet") else "ViT" if n.startswith("vit") else None
 
 
+def crop(path: Path | None, panel: int = 0) -> np.ndarray | None:
+    """The map panel of a saved figure, cut out unchanged (fallback when the image is smaller than the
+    scene, so the class of every pixel cannot be read back exactly). The map is the longest run of rows,
+    and within it of columns, that are almost entirely non-white; title and colour bar are left out."""
+    if path is None:
+        return None
+    a = np.asarray(Image.open(path).convert("RGB"))
+    ink = (a < 235).any(-1)
+
+    def runs(frac, thr):
+        on = np.r_[False, frac > thr, False]
+        edges = np.flatnonzero(on[1:] != on[:-1]).reshape(-1, 2)
+        return [(b, e) for b, e in edges if e - b >= 50]
+
+    boxes = []                                  # candidate panels, largest area = the map (not the colour bar)
+    for x0, x1 in runs(ink.mean(0), 0.5):
+        for y0, y1 in runs(ink[:, x0:x1].mean(1), 0.9):
+            boxes.append(((y1 - y0) * (x1 - x0), y0, y1, x0, x1))
+    if len(boxes) <= panel:
+        return None
+    boxes = sorted(boxes, reverse=True)[:panel + 1] if panel else boxes
+    _, y0, y1, x0, x1 = max(boxes) if not panel else sorted(boxes, key=lambda b: b[3])[panel]
+    return a[y0:y1, x0:x1]
+
+
 def one(res: Path, pattern: str) -> Path | None:
     hits = sorted((res / "figures").rglob(pattern), key=lambda p: (len(p.parts), str(p)))
     return hits[0] if hits else None
 
 
 # ------------------------------------------------------------------ drawing helpers
+ASPECT = [1.0]     # height / width of the current scene, set by Report
+
+
 def map_axes(n: int, extra_rows: int = 0, width: float = 12.0):
     rows = 1 + extra_rows
-    fig, axes = plt.subplots(rows, n, figsize=(width, width / n * rows * 1.08 + 1.1), squeeze=False)
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.95, bottom=1.1 / (width / n * rows * 1.08 + 1.1),
-                        wspace=0.04, hspace=0.12)
+    row_h = width / n * ASPECT[0] * 1.08 + 0.45          # map height + title
+    height = row_h * rows + 1.1                           # + legend
+    fig, axes = plt.subplots(rows, n, figsize=(width, height), squeeze=False)
+    fig.subplots_adjust(left=0.01, right=0.99, top=1 - 0.45 / height, bottom=1.1 / height,
+                        wspace=0.04, hspace=0.45 / row_h)
     for ax in axes.flat:
         ax.set_xticks([]), ax.set_yticks([]), ax.grid(False)
         for s in ax.spines.values():
@@ -237,6 +267,7 @@ class Report:
         for old in self.out.glob("fig*.png"):
             old.unlink()
         self.H, self.W = self.meta["scene"]
+        ASPECT[0] = self.H / self.W
         self.C = self.meta["classes"]
         self.cols = class_colors(self.C)
         self.unc = uncertain_color(self.cols)
@@ -300,7 +331,12 @@ class Report:
     def baseline_maps(self, acc: dict):
         grids = {}
         for key, s in MODELS:
-            g = recover(one(self.res, f"{key}_initial_classification.png"), ["#000000"] + self.cols, self.H, self.W)
+            g = None    # chained runs may hold several copies (a later stage re-renders the map smaller): largest first
+            for cand in sorted((self.res / "figures").rglob(f"{key}_initial_classification.png"),
+                               key=lambda p: -Image.open(p).size[0]):
+                g = recover(cand, ["#000000"] + self.cols, self.H, self.W, quiet=True)
+                if g is not None:
+                    break
             if g is not None:
                 grids[s] = g - 1                     # back to class index (-1 never occurs: every pixel is predicted)
         if not grids:
@@ -391,7 +427,10 @@ class Report:
         for label, pattern in (("Split CP", "Split_{}_3.png"), ("SACP 5×5", "conformal_reports_SACP_ws5_all_models/SACP_{}_3.png")):
             grids = {}
             for _, s in MODELS:
-                g = recover(one(self.res, pattern.format(s)), self.cols + [self.unc], self.H, self.W)
+                p = one(self.res, pattern.format(s))
+                g = recover(p, self.cols + [self.unc], self.H, self.W, quiet=True)
+                if g is None:                   # image smaller than the scene: show the run's panel as saved
+                    g = crop(p)
                 if g is not None:
                     grids[s] = g
             if grids:
@@ -402,16 +441,25 @@ class Report:
             share = {}
             for r, (label, grids) in enumerate(rows):
                 for c, (s, g) in enumerate(grids.items()):
+                    if g.ndim == 3:             # cropped panel: no pixel count; drawn at the scene's proportions
+                        axes[r, c].imshow(g, interpolation="nearest", aspect=(self.H / self.W) / (g.shape[0] / g.shape[1]))
+                        axes[r, c].set_title(f"{label} — {s}", color=INK, pad=6)
+                        continue
                     u = float((g == self.C).mean())
                     share.setdefault(label, {})[s] = u
                     show(axes[r, c], g, self.cols + [self.unc], f"{label} — {s}: {u:.0%} uncertain")
-            self.stats["conformal_uncertain_share"] = share
+            if share:
+                self.stats["conformal_uncertain_share"] = share
+            self.stats["conformal_maps_cropped"] = any(g.ndim == 3 for _, gr in rows for g in gr.values())
             class_legend(fig, self.names, self.cols, extra=[("uncertain (set has > 1 class)", self.unc)], ncol=6, y=0.04)
             self.save(fig, "conformal_maps", "conformal",
                       f"Where the models are unsure, at {target:.0%} coverage. A pixel keeps its class colour when "
                       "its prediction set holds a single class and turns grey when the set holds two or more. "
                       "Top: split CP, which treats pixels independently. Bottom: SACP with a 5×5 window, which "
-                      "smooths the conformal scores over neighbouring pixels.")
+                      "smooths the conformal scores over neighbouring pixels."
+                      + (" The maps are the panels of the run's own figures, cut out unchanged: the run saved them "
+                         "smaller than the scene, so they cannot be redrawn pixel by pixel."
+                         if self.stats["conformal_maps_cropped"] else ""))
 
     # 4 ---------------------------------------------------------------- SACP window size
     def sacp(self):
@@ -522,6 +570,9 @@ class Report:
                     continue
                 base = recover(p, self.cols, self.H, self.W, box=pan[0])
                 eu = recover(p, BINARY, self.H, self.W, box=pan[2])
+                if base is not None and np.bincount(base.ravel()).max() > 0.9 * base.size:
+                    print(f"  ! {p.name}: panel 1 is ≥90% one colour, not a class map (different panel layout), not used")
+                    base = None
                 if base is not None and eu is not None:
                     grids[s] = np.where(eu == 1, self.C, base)
             if grids:
