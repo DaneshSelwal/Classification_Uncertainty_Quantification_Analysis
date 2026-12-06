@@ -10,7 +10,7 @@
 
 ## 1. Study area and reference data
 
-**Table 1.** Dataset and run.
+<p class="table-caption" markdown="span">**Table 1.** Dataset and run.</p>
 
 | Item | Value |
 |---|---|
@@ -24,9 +24,10 @@
 
 Figure 1 shows the scene and its reference labels. The classes are strongly imbalanced: *Soybean-mintill* has 2,455 labelled pixels and *Oats* only 20. Small classes are hard to learn and, under a spatial split, may have few or no pixels in the evaluation set.
 
-<p align="center"><img src="../../assets/indian-pines/fig01_scene.png" alt="Figure 1" width="100%"></p>
-
-**Figure 1.** The Indian Pines scene (145×145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below.
+<figure markdown="span">
+  ![Figure 1](../../assets/indian-pines/fig01_scene.png)
+  <figcaption markdown="span">**Figure 1.** The Indian Pines scene (145×145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below.</figcaption>
+</figure>
 
 The split is spatial: the scene is cut into blocks and whole blocks go to training, validation, calibration or evaluation; pixels whose input patch would reach into another set are dropped. This avoids the optimistic accuracy that random pixel splits give on remote-sensing scenes, so the accuracies below are lower than those usually quoted for this dataset.
 
@@ -34,7 +35,7 @@ The split is spatial: the scene is cut into blocks and whole blocks go to traini
 
 Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the same split. Their test performance is in the table below and their maps of the whole scene in Figure 2.
 
-**Table 2.** Baseline classification on held-out pixels (higher is better for the first three columns, lower for NLL, Brier and ECE). Values as displayed by `00_baseline_training.ipynb`.
+<p class="table-caption" markdown="span">**Table 2.** Baseline classification on held-out pixels (higher is better for the first three columns, lower for NLL, Brier and ECE). Values as displayed by `00_baseline_training.ipynb`.</p>
 
 | Backbone | Accuracy | Macro F1 | Cohen's κ | NLL | Brier | ECE |
 |---|---|---|---|---|---|---|
@@ -42,15 +43,17 @@ Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the sa
 | GFNet | 0.688 | 0.582 | 0.648 | 1.473 | 0.492 | 0.176 |
 | ViT | 0.646 | 0.527 | 0.600 | 1.765 | 0.615 | 0.276 |
 
-<p align="center"><img src="../../assets/indian-pines/fig02_classification_maps.png" alt="Figure 2" width="100%"></p>
-
-**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only.
+<figure markdown="span">
+  ![Figure 2](../../assets/indian-pines/fig02_classification_maps.png)
+  <figcaption markdown="span">**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only.</figcaption>
+</figure>
 
 Figure 3 counts the pixels each backbone assigns to every class. Differences between the bars show where the backbones disagree about the land cover of the unlabelled parts of the scene.
 
-<p align="center"><img src="../../assets/indian-pines/fig03_class_area.png" alt="Figure 3" width="100%"></p>
-
-**Figure 3.** How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background.
+<figure markdown="span">
+  ![Figure 3](../../assets/indian-pines/fig03_class_area.png)
+  <figcaption markdown="span">**Figure 3.** How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background.</figcaption>
+</figure>
 
 !!! note "Where the baseline numbers come from"
     In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and `<backbone>_classification_report.json` over the baseline files of the same name, so those files describe ensemble members. The numbers above are taken from the output of `00_baseline_training.ipynb`; later stages load the baseline *model files*, which were not overwritten, so no uncertainty result is affected.
@@ -59,7 +62,7 @@ Figure 3 counts the pixels each backbone assigns to every class. Differences bet
 
 Conformal prediction replaces the single predicted class by a *set* of classes that contains the true class for at least 95% of pixels, a guarantee that needs only that calibration and evaluation pixels are exchangeable. Five variants are compared: split CP, RAPS (regularised adaptive sets), class-conditional CP (coverage per class), clustered CP (coverage per group of similar classes) and RC3P.
 
-**Table 3.** Empirical coverage / average set size on held-out pixels (target 0.95).
+<p class="table-caption" markdown="span">**Table 3.** Empirical coverage / average set size on held-out pixels (target 0.95).</p>
 
 | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|
@@ -69,29 +72,32 @@ Conformal prediction replaces the single predicted class by a *set* of classes t
 | Clustered CP | 0.956 / 7.49 | 0.960 / 11.62 | 0.958 / 10.38 |
 | RC3P | 0.892 / 7.95 | 0.941 / 7.23 | 0.947 / 6.95 |
 
-<p align="center"><img src="../../assets/indian-pines/fig04_conformal_summary.png" alt="Figure 4" width="100%"></p>
-
-**Figure 4.** Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative).
+<figure markdown="span">
+  ![Figure 4](../../assets/indian-pines/fig04_conformal_summary.png)
+  <figcaption markdown="span">**Figure 4.** Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative).</figcaption>
+</figure>
 
 Coverage is close to the target for most combinations. The informative difference is the set size: with split CP, AlexNet needs 6.9 classes per pixel on average, the other backbones 12.4 (GFNet), 9.4 (ViT). At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.
 
 Figure 5 breaks split-CP coverage down by class.
 
-<p align="center"><img src="../../assets/indian-pines/fig05_conformal_per_class.png" alt="Figure 5" width="100%"></p>
-
-**Figure 5.** Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this. Classes without held-out pixels are omitted (Alfalfa, Grass-pasture-mo…, Oats, Stone-Steel-Towers).
+<figure markdown="span">
+  ![Figure 5](../../assets/indian-pines/fig05_conformal_per_class.png)
+  <figcaption markdown="span">**Figure 5.** Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this. Classes without held-out pixels are omitted (Alfalfa, Grass-pasture-mo…, Oats, Stone-Steel-Towers).</figcaption>
+</figure>
 
 Figure 6 maps the sets over the whole scene. With split CP the share of pixels whose set holds more than one class is 100% (AlexNet), 86% (GFNet), 95% (ViT).
 
-<p align="center"><img src="../../assets/indian-pines/fig06_conformal_maps.png" alt="Figure 6" width="100%"></p>
-
-**Figure 6.** Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5×5 window, which smooths the conformal scores over neighbouring pixels.
+<figure markdown="span">
+  ![Figure 6](../../assets/indian-pines/fig06_conformal_maps.png)
+  <figcaption markdown="span">**Figure 6.** Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5×5 window, which smooths the conformal scores over neighbouring pixels.</figcaption>
+</figure>
 
 ## 4. Spatially-aware conformal prediction (SACP)
 
 SACP smooths each pixel's conformal score with its neighbours before forming the set, so that neighbouring pixels, which usually belong to the same field, support each other.
 
-**Table 4.** SACP: coverage / average set size per window size.
+<p class="table-caption" markdown="span">**Table 4.** SACP: coverage / average set size per window size.</p>
 
 | Backbone | 3×3 | 5×5 | 7×7 | 9×9 |
 |---|---|---|---|---|
@@ -99,15 +105,16 @@ SACP smooths each pixel's conformal score with its neighbours before forming the
 | GFNet | 0.971 / 11.48 | 0.977 / 8.47 | 0.981 / 5.45 | 0.981 / 4.35 |
 | ViT | 0.951 / 6.90 | 0.955 / 6.29 | 0.949 / 4.27 | 0.956 / 4.00 |
 
-<p align="center"><img src="../../assets/indian-pines/fig07_sacp_windows.png" alt="Figure 7" width="100%"></p>
-
-**Figure 7.** Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage.
+<figure markdown="span">
+  ![Figure 7](../../assets/indian-pines/fig07_sacp_windows.png)
+  <figcaption markdown="span">**Figure 7.** Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage.</figcaption>
+</figure>
 
 ## 5. Multi-head conformal prediction (Multi-CP)
 
 Each backbone is retrained with several output heads. Every head produces a conformal set and the joint set is their intersection with a Bonferroni correction, so the joint guarantee still holds.
 
-**Table 5.** Multi-CP results on held-out pixels; the last column is the share of scene pixels left uncertain.
+<p class="table-caption" markdown="span">**Table 5.** Multi-CP results on held-out pixels; the last column is the share of scene pixels left uncertain.</p>
 
 | Backbone | Score | Coverage | Avg set size | Uncertain pixels |
 |---|---|---|---|---|
@@ -118,19 +125,21 @@ Each backbone is retrained with several output heads. Every head produces a conf
 | ViT | RAPS | 0.994 | 12.99 | 24% |
 | ViT | SAPS | 0.998 | 12.74 | 42% |
 
-<p align="center"><img src="../../assets/indian-pines/fig08_multicp_maps.png" alt="Figure 8" width="100%"></p>
+<figure markdown="span">
+  ![Figure 8](../../assets/indian-pines/fig08_multicp_maps.png)
+  <figcaption markdown="span">**Figure 8.** Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey.</figcaption>
+</figure>
 
-**Figure 8.** Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey.
-
-<p align="center"><img src="../../assets/indian-pines/fig09_multicp_pixel_counts.png" alt="Figure 9" width="100%"></p>
-
-**Figure 9.** Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain.
+<figure markdown="span">
+  ![Figure 9](../../assets/indian-pines/fig09_multicp_pixel_counts.png)
+  <figcaption markdown="span">**Figure 9.** Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain.</figcaption>
+</figure>
 
 ## 6. Credal methods: CREDIT and CreDE
 
 Credal methods output a *set of probability distributions* instead of one. This allows total uncertainty to be split into aleatoric uncertainty (noise in the data) and epistemic uncertainty (lack of knowledge of the model). CREDIT trains a single network with a credal output; CreDE builds the credal set from a deep ensemble.
 
-**Table 6.** Credal sets (interval dominance). These sets have **no coverage guarantee** and are shown for comparison with the conformal sets above.
+<p class="table-caption" markdown="span">**Table 6.** Credal sets (interval dominance). These sets have **no coverage guarantee** and are shown for comparison with the conformal sets above.</p>
 
 | Method | Backbone | Coverage | Avg set size |
 |---|---|---|---|
@@ -141,19 +150,21 @@ Credal methods output a *set of probability distributions* instead of one. This 
 | CREDIT | GFNet | 0.729 | 1.00 |
 | CREDIT | ViT | 0.638 | 1.13 |
 
-<p align="center"><img src="../../assets/indian-pines/fig10_credal_decomposition.png" alt="Figure 10" width="100%"></p>
+<figure markdown="span">
+  ![Figure 10](../../assets/indian-pines/fig10_credal_decomposition.png)
+  <figcaption markdown="span">**Figure 10.** Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge).</figcaption>
+</figure>
 
-**Figure 10.** Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge).
-
-<p align="center"><img src="../../assets/indian-pines/fig11_credal_maps.png" alt="Figure 11" width="100%"></p>
-
-**Figure 11.** Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble).
+<figure markdown="span">
+  ![Figure 11](../../assets/indian-pines/fig11_credal_maps.png)
+  <figcaption markdown="span">**Figure 11.** Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble).</figcaption>
+</figure>
 
 ## 7. DAPM (diffusion-based classification)
 
 DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. The *flip rate*, the share of samples that change the predicted class, measures uncertainty.
 
-**Table 7.** DAPM on labelled pixels.
+<p class="table-caption" markdown="span">**Table 7.** DAPM on labelled pixels.</p>
 
 | Backbone | Accuracy | Uncertain pixels | Mean class accuracy |
 |---|---|---|---|
@@ -161,13 +172,14 @@ DAPM is a diffusion-based classifier built on each backbone; 30 samples are draw
 | GFNet | 0.718 | 14% | 0.659 |
 | ViT | 0.643 | 5% | 0.591 |
 
-<p align="center"><img src="../../assets/indian-pines/fig12_dapm_maps.png" alt="Figure 12" width="100%"></p>
-
-**Figure 12.** DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class.
+<figure markdown="span">
+  ![Figure 12](../../assets/indian-pines/fig12_dapm_maps.png)
+  <figcaption markdown="span">**Figure 12.** DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class.</figcaption>
+</figure>
 
 Conformal prediction can also be applied to the DAPM probabilities:
 
-**Table 8.** Conformal prediction on DAPM probabilities: coverage / average set size (target 0.95).
+<p class="table-caption" markdown="span">**Table 8.** Conformal prediction on DAPM probabilities: coverage / average set size (target 0.95).</p>
 
 | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|

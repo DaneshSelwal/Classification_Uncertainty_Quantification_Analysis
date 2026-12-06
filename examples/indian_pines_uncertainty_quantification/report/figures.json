@@ -5,7 +5,7 @@
    "n": 1,
    "file": "fig01_scene.png",
    "section": "scene",
-   "caption": "The Indian Pines scene (145\u00d7145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below."
+   "caption": "The Indian Pines scene (145\u00d7145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below."
   },
   {
    "n": 2,

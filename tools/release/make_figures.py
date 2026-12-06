@@ -258,8 +258,9 @@ class Report:
         counts = [int((gt == k + 1).sum()) for k in range(self.C)]
         self.stats["labelled_per_class"] = dict(zip(self.names, counts))
         self.stats["labelled_total"] = int(sum(counts))
-        fig = plt.figure(figsize=(13, 4.6))
-        gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.15], wspace=0.55)
+        fig = plt.figure(figsize=(14, 4.9), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.15, wspace=0.06)
+        gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.05])
         ax0, ax1, ax2 = fig.add_subplot(gs[0]), fig.add_subplot(gs[1]), fig.add_subplot(gs[2])
         for ax in (ax0, ax1):
             ax.set_xticks([]), ax.set_yticks([]), ax.grid(False)
@@ -271,8 +272,8 @@ class Report:
             if box:
                 img = img.crop(box[0])
             ax0.imshow(img.resize((self.W * 4, self.H * 4), Image.NEAREST))
-        ax0.set_title("(a) Scene (approximate RGB)")
-        show(ax1, gt, ["#000000"] + self.cols, "(b) Reference labels (black = unlabelled)")
+        ax0.set_title("(a) RGB composite")
+        show(ax1, gt, ["#000000"] + self.cols, "(b) Reference labels")
         y = np.arange(self.C)[::-1]
         ax2.barh(y, counts, color=self.cols, edgecolor="#9e9e9e", lw=0.4, height=0.75)
         ax2.set_yticks(y, self.short_names(), fontsize=10.5)
@@ -284,7 +285,7 @@ class Report:
         ax2.set_title("(c) Labelled pixels per class")
         self.save(fig, "scene", "scene",
                   f"The {self.meta['name']} scene ({self.H}×{self.W} pixels, {self.meta['bands']} bands). "
-                  "(a) approximate RGB composite, (b) reference (ground-truth) map, "
+                  "(a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, "
                   f"(c) number of labelled pixels in each of the {self.C} classes. "
                   "The colours in (c) are the class colours used in every map below.")
 

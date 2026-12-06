@@ -26,7 +26,7 @@ Figure 1 shows the scene and its reference labels. The classes are strongly imba
 
 <p align="center"><img src="report/fig01_scene.png" alt="Figure 1" width="100%"></p>
 
-**Figure 1.** The Indian Pines scene (145×145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below.
+**Figure 1.** The Indian Pines scene (145×145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below.
 
 The split is spatial: the scene is cut into blocks and whole blocks go to training, validation, calibration or evaluation; pixels whose input patch would reach into another set are dropped. This avoids the optimistic accuracy that random pixel splits give on remote-sensing scenes, so the accuracies below are lower than those usually quoted for this dataset.
 

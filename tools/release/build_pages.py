@@ -296,13 +296,18 @@ class Page:
 
     def figure(self, name: str):
         f = self.fig_by_name.get(name)
-        if f:
+        if f and self.site:
+            self.add(f'<figure markdown="span">\n  ![Figure {f["n"]}]({self.img}{f["file"]})\n'
+                     f'  <figcaption markdown="span">**Figure {f["n"]}.** {f["caption"]}</figcaption>\n</figure>\n')
+        elif f:
             self.add(f'<p align="center"><img src="{self.img}{f["file"]}" alt="Figure {f["n"]}" width="100%"></p>\n',
                      f"**Figure {f['n']}.** {f['caption']}\n")
 
     def table(self, caption: str, header: list[str], body: list[list[str]]) -> str:
         self.tables += 1
-        self.add(f"**Table {self.tables}.** {caption}\n", table(header, body) + "\n")
+        cap = (f'<p class="table-caption" markdown="span">**Table {self.tables}.** {caption}</p>\n' if self.site
+               else f"**Table {self.tables}.** {caption}\n")
+        self.add(cap, table(header, body) + "\n")
         return f"Table {self.tables}"
 
     def text(self) -> str:
