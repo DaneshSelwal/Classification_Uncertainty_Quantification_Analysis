@@ -1,10 +1,1 @@
-{
-  "planet_data_hisar_uncertainty_quantification": {
-    "stages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-    "cpu": false,
-    "kernel_sources": ["daneshselwal/cla29-11-2026-07-51"],
-    "prior_status_file": [
-      "examples/planet_data_hisar_uncertainty_quantification/logs/v2.0_CLA29_11_2026_07_51/output/stage_status.json"
-    ]
-  }
-}
+{}

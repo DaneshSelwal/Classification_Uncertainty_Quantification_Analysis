@@ -8,5 +8,5 @@ hissar_25_uncertainty_quantification	full	*	CLA28_11_2026_19_42	daneshjangra/cla
 pavia_uncertainty_quantification	full	*	CLA30_11_2026_13_49	daneshjangra/cla30-11-2026-13-49	DONE_OK	COMPLETE: 2415 min; all 12 stages OK (consolidated with CLA30_11_2026_13_38)
 achla_multi_temporal_uncertainty_quantification	full	*	CLA28_11_2026_22_52	daneshjangra/cla28-11-2026-22-52	DONE_OK	COMPLETE: 391 min; all 12 stages OK
 372_band_uncertainty_quantification	full	*	CLA29_11_2026_05_08	sujalml/cla29-11-2026-05-08	DONE_OK	COMPLETE: 550 min; all 12 stages OK
-hisar_3mts_uncertainty_quantification	full	*	CLA29_11_2026_05_14	daneshselwal/cla29-11-2026-05-14	DONE_FAILED	CANCEL_ACKNOWLEDGED: 673 min; failed stages -; ran 2/12
-planet_data_hisar_uncertainty_quantification	full	daneshselwal	CLA29_11_2026_07_51	daneshselwal/cla29-11-2026-07-51	DONE_FAILED	COMPLETE checkpoint: 648 min; Stage 0 OK (1/12); 4.59M-px stages 1..11 await GPU quota
+planet_data_hisar_uncertainty_quantification	full	*	CLA06_12_2026_03_32	daneshjangra/cla06-12-2026-03-32	DONE_OK	COMPLETE: 2063 min; all 12 stages OK (consolidated across 07_51, 10_34, 10_35, 23_38, 03_32)
+hisar_3mts_uncertainty_quantification	full	*	CLA06_12_2026_07_16	daneshselwal/cla06-12-2026-07-16	DONE_OK	COMPLETE: 2032 min; all 12 stages OK (consolidated across 10_36, 01_45, 10_38, 01_46, 07_16)

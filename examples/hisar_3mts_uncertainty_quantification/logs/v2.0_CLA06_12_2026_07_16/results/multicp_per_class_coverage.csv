@@ -1,0 +1,49 @@
+model_key,model_name,scoring_method,Class,Coverage
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 0,0.9858883899935856
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 1,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 2,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 3,0.042175360710321866
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 4,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 5,0.9904386951631046
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 6,0.999293161335925
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,Class 7,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 0,0.9897370109044259
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 1,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 2,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 3,0.17425083240843509
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 4,1.0
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 5,0.9862204724409449
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 6,0.9994698710019438
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,Class 7,1.0
+GFNet_MultiHead,GFNet,RAPS,Class 0,1.0
+GFNet_MultiHead,GFNet,RAPS,Class 1,0.9886550777676121
+GFNet_MultiHead,GFNet,RAPS,Class 2,0.9533333333333334
+GFNet_MultiHead,GFNet,RAPS,Class 3,0.8501664816870145
+GFNet_MultiHead,GFNet,RAPS,Class 4,0.9925476947535771
+GFNet_MultiHead,GFNet,RAPS,Class 5,0.9569741282339708
+GFNet_MultiHead,GFNet,RAPS,Class 6,1.0
+GFNet_MultiHead,GFNet,RAPS,Class 7,0.9999578663520687
+GFNet_MultiHead,GFNet,SAPS,Class 0,1.0
+GFNet_MultiHead,GFNet,SAPS,Class 1,1.0
+GFNet_MultiHead,GFNet,SAPS,Class 2,0.9944888888888889
+GFNet_MultiHead,GFNet,SAPS,Class 3,0.779134295227525
+GFNet_MultiHead,GFNet,SAPS,Class 4,0.9974165341812401
+GFNet_MultiHead,GFNet,SAPS,Class 5,0.9485376827896513
+GFNet_MultiHead,GFNet,SAPS,Class 6,0.9994698710019438
+GFNet_MultiHead,GFNet,SAPS,Class 7,0.9966714418134323
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 0,0.967928159076331
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 1,0.9935956084172004
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 2,0.976
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 3,1.0
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 4,0.9843004769475358
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 5,0.9555680539932508
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 6,0.9989397420038876
+ViT_UNet_MultiHead,ViT UNet,RAPS,Class 7,0.9960815707423949
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 0,0.9730596536241181
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 1,1.0
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 2,1.0
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 3,1.0
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 4,0.9747615262321144
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 5,0.9555680539932508
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 6,0.9998232903339813
+ViT_UNet_MultiHead,ViT UNet,SAPS,Class 7,0.9960394370944636

@@ -30,3 +30,15 @@ CLA30_11_2026_09_02	daneshjangra/cla30-11-2026-09-02	dias_uncertainty_quantifica
 CLA30_11_2026_13_37	daneshjangra/cla30-11-2026-13-37	pavia_uncertainty_quantification	pavia_stage10_daneshjangra	2026-11-30 13:37	cpu	DONE_FAILED full 1406 min; failed stages 10; ran 11/12
 CLA30_11_2026_13_38	sujalml/cla30-11-2026-13-38	pavia_uncertainty_quantification	pavia_uncertainty_quantification_full_sujalml	2026-11-30 13:38	cpu	DONE_FAILED full 2036 min; failed stages -; ran 11/12
 CLA30_11_2026_13_49	daneshjangra/cla30-11-2026-13-49	pavia_uncertainty_quantification	pavia_stage10_daneshjangra	2026-11-30 13:49	cpu	DONE_FAILED full 1785 min; failed stages -; ran 11/12
+CLA05_12_2026_10_34	daneshjangra/cla05-12-2026-10-34	planet_data_hisar_uncertainty_quantification	w1_planet_s128910_jangra	2026-12-05 10:34	gpu	DONE_FAILED full 1141 min; failed stages 9; ran 6/12
+CLA05_12_2026_10_35	sujalml/cla05-12-2026-10-35	planet_data_hisar_uncertainty_quantification	w1_planet_s6711_sujal	2026-12-05 10:35	gpu	DONE_FAILED full 1004 min; failed stages -; ran 4/12
+CLA05_12_2026_10_36	daneshselwal/cla05-12-2026-10-36	hisar_3mts_uncertainty_quantification	w1_hisar3_s0_selwal	2026-12-05 10:36	gpu	DONE_FAILED full 620 min; failed stages -; ran 1/12
+CLA05_12_2026_10_37	daneshjangra/cla05-12-2026-10-37	planet_data_hisar_uncertainty_quantification	w1_planet_s345_jangra	2026-12-05 10:37	gpu	DONE_FAILED full no stage_status.json (kernel crashed or timed out)
+CLA05_12_2026_10_38	sujalml/cla05-12-2026-10-38	hisar_3mts_uncertainty_quantification	w1_hisar3_s6711_sujal	2026-12-05 10:38	gpu	DONE_FAILED full 350 min; failed stages -; ran 3/12
+CLA05_12_2026_10_39	daneshselwal/cla05-12-2026-10-39	hisar_3mts_uncertainty_quantification	w1_hisar3_s345_selwal	2026-12-05 10:39	gpu	DONE_FAILED full no stage_status.json (kernel crashed or timed out)
+CLA05_12_2026_23_16	sujalml/cla05-12-2026-23-16	hisar_3mts_uncertainty_quantification	hisar3_345_w2	2026-12-05 23:16	gpu	DONE_FAILED full no stage_status.json (kernel crashed or timed out)
+CLA05_12_2026_23_38	daneshjangra/cla05-12-2026-23-38	planet_data_hisar_uncertainty_quantification	planet_9_w2	2026-12-05 23:38	gpu	DONE_FAILED full 801 min; failed stages -; ran 2/12
+CLA06_12_2026_01_45	daneshselwal/cla06-12-2026-01-45	hisar_3mts_uncertainty_quantification	hisar3_12_w2	2026-12-06 01:45	gpu	DONE_FAILED full 808 min; failed stages -; ran 3/12
+CLA06_12_2026_01_46	sujalml/cla06-12-2026-01-46	hisar_3mts_uncertainty_quantification	hisar3_8910_w2	2026-12-06 01:46	gpu	DONE_FAILED full 1050 min; failed stages -; ran 4/12
+CLA06_12_2026_03_32	daneshjangra/cla06-12-2026-03-32	planet_data_hisar_uncertainty_quantification	planet_345_w2	2026-12-06 03:32	gpu	DONE_FAILED full 1101 min; failed stages -; ran 4/12
+CLA06_12_2026_07_16	daneshselwal/cla06-12-2026-07-16	hisar_3mts_uncertainty_quantification	hisar3_345_cdn	2026-12-06 07:16	gpu	DONE_FAILED full 1065 min; failed stages -; ran 4/12

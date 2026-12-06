@@ -173,7 +173,7 @@ status, T0, ran_this_session = list(prior_status), time.time(), 0
 for st, rel in PIPELINE:
     if st not in STAGES: continue
     el_m = (time.time() - T0) / 60
-    if ran_this_session > 0 and ((st == 8 and el_m > 390) or ({cpu!r} and el_m > 360) or el_m > 570):
+    if ran_this_session > 0 and ((st == 8 and el_m > 390) or ({cpu!r} and el_m > 360) or el_m > 450):
         print(f"DEFERRED before stage {{st}} at {{el_m:.1f}} min to stay safely under Kaggle 12h limit; checkpointing outputs.")
         break
     src = SRC / rel
@@ -196,6 +196,7 @@ for st, rel in PIPELINE:
 if USES_COLAB:
     for q in (W / "data").iterdir():
         if q.is_symlink(): q.unlink()
+for _cp in list(W.rglob("chunk_outputs/*.npz")): _cp.unlink()
 if SMOKE:   # smoke runs keep notebooks + tables only (no model weights) to keep the output small
     for p in W.rglob("*.keras"): p.unlink()
     for p in W.rglob("*.h5"): p.unlink()
