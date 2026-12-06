@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "Classification Uncertainty Quantification for Remote Sensing Imagery"
+abstract: >-
+  A reproducible benchmark of uncertainty quantification for pixel-wise land-cover
+  classification of hyperspectral, multispectral and SAR imagery: split, adaptive,
+  class-conditional, clustered, spatial and multi-head conformal prediction, credal
+  deep ensembles (CreDE), CREDIT and diffusion-based DAPM, applied to AlexNet, GFNet
+  and ViT-UNet backbones on 11 datasets under a leakage-free spatial block split.
+authors:
+  - family-names: Selwal
+    given-names: Danesh
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis"
+url: "https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/"
+version: "2.0.0"
+date-released: "2026-12-06"
+keywords:
+  - uncertainty quantification
+  - conformal prediction
+  - remote sensing
+  - hyperspectral imaging
+  - land cover classification
+  - deep ensembles

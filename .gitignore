@@ -1,45 +1,48 @@
-# Ignore large model artifact directories and model weights
-**/models/
-**/models/**
+# ---------------------------------------------------------------------------
+# Heavy artefacts live on Hugging Face, not in git
+#   https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification
+# ---------------------------------------------------------------------------
 *.keras
 *.h5
+*.npz
+*.npy
+*.xlsx
+*.tar
 *.tar.gz
 *.zip
-*.tar
 *.gz
+**/models/*.keras
 
-# Ignore local tools and original data
-tools/
+# Raw datasets (download instructions in each examples/<dataset>/README.md)
 data/
-legacy_and_temp_files/
-
-# Ignore localized data in suites (prevent pushing large files)
-classification_uncertainty_quantification/data/
 examples/*/data/
 
-# Notebook checkpoints and caches
-.ipynb_checkpoints/
-**/.ipynb_checkpoints/
+# Python / notebooks
 __pycache__/
 *.py[cod]
-bin/
-markdowns/
-*.docx
-.DS_Store
-
-# Kaggle staging, environment, and credentials protection
-kaggle_staging/
-**/kaggle_staging/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+.venv/
+venv/
 .env
 *.env
 .env.*
+
+# Docs build output
+site/
+
+# Kaggle job staging and credentials
+.kaggle_jobs/
+kaggle_staging/
 *token*
-*.token
 *.key
 tokens/
 
-# Oversize report workbook hosted on HF Hub (DaneshSelwal/Classification-Hisar3-Models/reports/)
-examples/hisar_3mts_uncertainty_quantification/results/uncertainty_results/conformal_reports_all_models.xlsx
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
 
-# generated Kaggle kernels (tools/kaggle/run_plan.py)
-.kaggle_jobs/
+# Hugging Face upload staging (mirror of the HF repo)
+.hf_staging/
+docs/assets/

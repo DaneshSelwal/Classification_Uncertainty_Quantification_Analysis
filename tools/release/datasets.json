@@ -1,0 +1,202 @@
+{
+  "_note": "One entry per dataset suite. Scene size, bands, classes and labelled pixels are read from the executed v2.0 runs. 'kernels' = the Kaggle kernels whose outputs make up the run (first = the one that ran stage 0).",
+  "hisar_3mts_uncertainty_quantification": {
+    "slug": "hisar-3",
+    "name": "Hisar-3",
+    "role": "main",
+    "scene": [
+      1733,
+      2647
+    ],
+    "bands": 4,
+    "classes": 8,
+    "labelled": 497400,
+    "kind": "Multispectral (4 bands), Hisar, Haryana, India",
+    "kaggle_dataset": "daneshselwal/hisar3-dataset-k03",
+    "run": "CLA06_12_2026_07_16",
+    "kernels": [
+      "daneshselwal/cla05-12-2026-10-36",
+      "daneshselwal/cla06-12-2026-01-45",
+      "sujalml/cla05-12-2026-10-38",
+      "sujalml/cla06-12-2026-01-46",
+      "daneshselwal/cla06-12-2026-07-16"
+    ]
+  },
+  "planet_data_hisar_uncertainty_quantification": {
+    "slug": "planet-hisar",
+    "name": "Planet Hisar",
+    "role": "replication",
+    "scene": [
+      1733,
+      2647
+    ],
+    "bands": 4,
+    "classes": 8,
+    "labelled": 497400,
+    "kind": "Same Hisar scene as Hisar-3, delivered as CSV (independent data pipeline)",
+    "kaggle_dataset": "daneshselwal/planethisar-dataset-k09",
+    "run": "CLA06_12_2026_03_32",
+    "kernels": []
+  },
+  "indian_pines_uncertainty_quantification": {
+    "slug": "indian-pines",
+    "name": "Indian Pines",
+    "role": "example",
+    "scene": [
+      145,
+      145
+    ],
+    "bands": 220,
+    "classes": 16,
+    "labelled": 10249,
+    "kind": "Hyperspectral (AVIRIS), Indiana, USA",
+    "source": "Baumgardner, M. F., Biehl, L. L., Landgrebe, D. A. (2015). 220 Band AVIRIS Hyperspectral Image Data Set: June 12, 1992 Indian Pine Test Site 3. Purdue University Research Repository. doi:10.4231/R7RX991C",
+    "kaggle_dataset": "daneshselwal/ip-dataset-k01",
+    "run": "CLA23_11_2026_01_04",
+    "kernels": [
+      "daneshselwal/cla23-11-2026-01-04"
+    ]
+  },
+  "pavia_university_uncertainty_quantification": {
+    "slug": "pavia-university",
+    "name": "Pavia University",
+    "role": "example",
+    "scene": [
+      610,
+      340
+    ],
+    "bands": 103,
+    "classes": 9,
+    "labelled": 42776,
+    "kind": "Hyperspectral (ROSIS), Pavia, Italy",
+    "source": "Grupo de Inteligencia Computacional (GIC), Universidad del País Vasco — Hyperspectral Remote Sensing Scenes",
+    "kaggle_dataset": "daneshselwal/pavia-dataset-k02",
+    "run": "CLA28_11_2026_19_40",
+    "kernels": [
+      "sujalml/cla28-11-2026-19-40"
+    ]
+  },
+  "pavia_uncertainty_quantification": {
+    "slug": "pavia-centre",
+    "name": "Pavia Centre",
+    "role": "example",
+    "scene": [
+      1096,
+      715
+    ],
+    "bands": 102,
+    "classes": 9,
+    "labelled": 148152,
+    "kind": "Hyperspectral (ROSIS), Pavia, Italy",
+    "source": "Grupo de Inteligencia Computacional (GIC), Universidad del País Vasco — Hyperspectral Remote Sensing Scenes",
+    "kaggle_dataset": "daneshselwal/pavia-centre-dataset-k05",
+    "run": "CLA30_11_2026_13_49",
+    "kernels": []
+  },
+  "dias_uncertainty_quantification": {
+    "slug": "dias",
+    "name": "DIAS (65 bands)",
+    "role": "example",
+    "scene": [
+      512,
+      512
+    ],
+    "bands": 65,
+    "classes": 8,
+    "labelled": 53893,
+    "kind": "Hyperspectral (65 bands)",
+    "kaggle_dataset": "daneshselwal/dias-dataset-k01",
+    "run": "CLA30_11_2026_09_02",
+    "kernels": []
+  },
+  "6_band_uncertainty_quantification": {
+    "slug": "6-band",
+    "name": "6-Band Multispectral",
+    "role": "example",
+    "scene": [
+      330,
+      307
+    ],
+    "bands": 6,
+    "classes": 7,
+    "labelled": 17239,
+    "kind": "Multispectral (6 bands)",
+    "kaggle_dataset": "daneshselwal/dias-6-bands-data",
+    "run": "CLA29_11_2026_05_34",
+    "kernels": [
+      "daneshjangra/cla29-11-2026-05-34"
+    ]
+  },
+  "multispectral_uncertainty_quantification": {
+    "slug": "etm-108",
+    "name": "ETM 108 Multispectral",
+    "role": "example",
+    "scene": [
+      330,
+      307
+    ],
+    "bands": 108,
+    "classes": 7,
+    "labelled": 17239,
+    "kind": "Multispectral stack (108 features, Landsat ETM+), same scene as 6-Band",
+    "kaggle_dataset": "daneshselwal/etm108-dataset-k07",
+    "run": "CLA28_11_2026_19_39",
+    "kernels": [
+      "daneshjangra/cla28-11-2026-19-39"
+    ]
+  },
+  "372_band_uncertainty_quantification": {
+    "slug": "372-band",
+    "name": "372-Band Hyperspectral",
+    "role": "example",
+    "scene": [
+      1101,
+      566
+    ],
+    "bands": 372,
+    "classes": 13,
+    "labelled": 7849,
+    "kind": "Hyperspectral (372 bands)",
+    "kaggle_dataset": "daneshselwal/band372-dataset-k06",
+    "run": "CLA29_11_2026_05_08",
+    "kernels": [
+      "sujalml/cla29-11-2026-05-08"
+    ]
+  },
+  "achla_multi_temporal_uncertainty_quantification": {
+    "slug": "achla-sar",
+    "name": "Achla Multi-Temporal SAR",
+    "role": "example",
+    "scene": [
+      964,
+      1028
+    ],
+    "bands": 32,
+    "classes": 12,
+    "labelled": 9367,
+    "kind": "Multi-temporal SAR (VV + VH polarisation, December to March)",
+    "kaggle_dataset": "daneshselwal/achla-dataset-k08",
+    "run": "CLA28_11_2026_22_52",
+    "kernels": [
+      "daneshjangra/cla28-11-2026-22-52"
+    ]
+  },
+  "hissar_25_uncertainty_quantification": {
+    "slug": "hissar-25",
+    "name": "Hissar-25",
+    "role": "example",
+    "scene": [
+      722,
+      1014
+    ],
+    "bands": 4,
+    "classes": 8,
+    "labelled": 44827,
+    "kind": "Multispectral (4 bands), Hisar region",
+    "kaggle_dataset": "daneshselwal/hissar25-dataset-k04",
+    "run": "CLA28_11_2026_19_42",
+    "kernels": [
+      "daneshjangra/cla28-11-2026-19-42"
+    ]
+  }
+}

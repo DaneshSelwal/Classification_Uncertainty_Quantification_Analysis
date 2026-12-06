@@ -1,0 +1,65 @@
+site_name: Classification Uncertainty Quantification
+site_description: Reproducible benchmark of uncertainty quantification for remote-sensing land-cover classification
+site_author: Danesh Selwal
+site_url: https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/
+repo_url: https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis
+repo_name: Classification_Uncertainty_Quantification_Analysis
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Danesh Selwal — Apache-2.0
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: teal
+      accent: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: teal
+      accent: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex: {generic: true}
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Overview: index.md
+  - Pipeline & methods: methods.md
+  - Results across datasets: benchmark.md
+  - Main study:
+      - Hisar-3: datasets/hisar-3.md
+      - Planet Hisar (replication): datasets/planet-hisar.md
+  - Example datasets:
+      - Indian Pines: datasets/indian-pines.md
+      - Pavia University: datasets/pavia-university.md
+      - Pavia Centre: datasets/pavia-centre.md
+      - DIAS (65 bands): datasets/dias.md
+      - 6-Band Multispectral: datasets/6-band.md
+      - ETM 108 Multispectral: datasets/etm-108.md
+      - 372-Band Hyperspectral: datasets/372-band.md
+      - Achla Multi-Temporal SAR: datasets/achla-sar.md
+      - Hissar-25: datasets/hissar-25.md
+  - Reproducibility: reproducibility.md
+  - v2.0 corrections: fixes.md

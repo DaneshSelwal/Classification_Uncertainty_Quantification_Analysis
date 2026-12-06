@@ -1,371 +1,101 @@
-# Advanced Classification Uncertainty Quantification: Remote Sensing & Hyperspectral Analysis
+# Classification Uncertainty Quantification for Remote Sensing
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.10%2B-orange?style=for-the-badge&logo=tensorflow&logoColor=white)](https://img.shields.io/badge/TensorFlow-2.10%2B-orange?style=for-the-badge&logo=tensorflow&logoColor=white)
-[![Uncertainty](https://img.shields.io/badge/Uncertainty-Conformal%20%7C%20Ensemble%20%7C%20Bayesian-green?style=for-the-badge)](https://img.shields.io/badge/Uncertainty-Conformal%20%7C%20Ensemble%20%7C%20Bayesian-green?style=for-the-badge)
-[![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
+[![Website](https://img.shields.io/badge/website-results-teal)](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/)
+[![Models on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20models-Hugging%20Face-yellow)](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification)
+[![Checks](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/actions/workflows/checks.yml/badge.svg)](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/actions/workflows/checks.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-Welcome to the **Classification Uncertainty Quantification (UQ) Analysis** framework. This repository provides a comprehensive, modular pipeline for quantifying predictive uncertainty in complex classification tasks, specifically optimized for high-dimensional remote sensing and multispectral imagery.
+Pixel-wise land-cover classification of hyperspectral, multispectral and SAR imagery **with a calibrated
+uncertainty for every pixel**. Three backbones (AlexNet-style CNN, GFNet, ViT-UNet) are combined with nine
+families of uncertainty methods and evaluated on 11 datasets under one leakage-free spatial split:
 
-Beyond traditional point-wise accuracy, this framework implements state-of-the-art methods including **Conformal Prediction**, **Credal Deep Ensembles**, and **Deep Adaptive Predictive Modeling**, ensuring every classification decision is backed by a statistically valid measure of confidence.
+| Family | Methods |
+|---|---|
+| Conformal prediction | Split CP, RAPS, class-conditional CP, clustered CP, RC3P |
+| Spatial conformal prediction | SACP, spatial Multi-CP |
+| Multi-head conformal prediction | Multi-CP (RAPS / SAPS scores, Bonferroni joint set) |
+| Credal / ensemble | CreDE (credal deep ensemble), CREDIT (distilled credal student) |
+| Generative | DAPM (domain-adversarial diffusion, flip-rate uncertainty) |
 
----
+**→ Results, figures and the full method description: [project website](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/)**
 
-## 📑 Table of Contents
+## Main study: Hisar-3
 
-1. [📌 Project Overview](#-project-overview)
-2. [📂 Repository Structure](#-repository-structure)
-3. [📊 Dataset & Usage](#-dataset--usage)
-4. [🛠️ Workflow & Methodology](#-workflow--methodology)
-    * [Method 1: Baseline Uncertainty](#method-1-baseline-uncertainty)
-    * [Method 2: CREDIT (Calibration-Aware)](#method-2-credit-calibration-aware)
-    * [Method 3: DAPM (Deep Adaptive Modeling)](#method-3-dapm-deep-adaptive-modeling)
-    * [Method 4: Ensemble (CreDE)](#method-4-ensemble-crede)
-    * [Method 5: MultiCP (Multi-head Conformal)](#method-5-multicp-multi-head-conformal)
-    * [Method 6: SACP (Self-Adaptive Conformal)](#method-6-sacp-self-adaptive-conformal)
-    * [Method 7: SCMCP (Spatial MultiCP)](#method-7-scmcp-spatial-multicp)
-    * [Method 8: Focal Loss & CB Focal Loss](#method-8-focal-loss--cb-focal-loss)
-    * [Method 9: EDL (Evidential Deep Learning)](#method-9-edl-evidential-deep-learning)
-    * [Method 10: CDL (Credal Deep Learning)](#method-10-cdl-credal-deep-learning)
-    * [Method 11: MambaHSI](#method-11-mambahsi)
-5. [🚀 Getting Started](#-getting-started)
-6. [📚 Resources & References](#-resources--references)
+The main result is the **Hisar-3** scene (1733×2647 pixels, 4 bands, 8 classes, 497,400 labelled pixels): it has the
+largest held-out evaluation set (62,188 pixels, every class ≥ 901 pixels), and split CP, RAPS and class-conditional
+CP reach coverage within 0.004 of the 0.95 target for all three backbones. The same scene, delivered as CSV and processed through an
+independent data pipeline ([Planet Hisar](examples/planet_data_hisar_uncertainty_quantification/)), reproduces it.
+See [`examples/hisar_3mts_uncertainty_quantification/`](examples/hisar_3mts_uncertainty_quantification/).
 
----
-
-## 📌 Project Overview
-
-This framework addresses the critical need for reliability in machine learning models deployed for Earth Observation and spatial analysis. By integrating multiple UQ paradigms, it allows researchers to:
-
-* **Identify Out-of-Distribution (OOD) Pixels**: Detect areas where the model is likely to fail.
-* **Calibrate Probabilistic Outputs**: Ensure that a 90% confidence score actually corresponds to 90% accuracy.
-* **Generate Valid Prediction Sets**: Use Conformal Prediction to produce sets of classes that contain the true label with a user-specified probability (e.g., 95%).
-* **Analyze Spatial Uncertainty**: Visualize uncertainty maps across entire scenes (Hyperspectral/Multispectral).
-
-**Key Features:**
-* **Deep Architectures**: AlexNet CNN, GFNet (Global Filter Network), and ViT-UNet (Vision Transformer).
-* **Modular Design**: Each method is self-contained with its own training logic, detailed theory/summary logs in `.md` format, and result visualization.
-* **Remote Sensing Ready**: Built-in support for multispectral data structures.
-
----
-
-## 📂 Repository Structure
-
-The project is organized into a modular architecture optimized for portability and experimental reproducibility. The main source code is organized within the `Classification/` directory:
+## Repository layout
 
 ```text
-.
-├── Classification/    # 📂 Main Project Folder (Upload this to MyDrive/)
-│   ├── baseline/      # 📂 Standard UQ (MC Dropout, Temp Scaling)
-│   ├── credit/        # 📂 CREDIT: Calibration-aware training
-│   ├── dapm/          # 📂 DAPM: Deep Adaptive Predictive Modeling
-│   ├── data/          # 📊 Raw Datasets (data.csv, multispectral/)
-│   ├── dofa/          # 📂 DOFA: Dynamic Wavelength Tokenization
-│   ├── ensemble/      # 📂 CreDE: Credal Deep Ensembles
-│   ├── georsclip/     # 📂 GeoRSCLIP: Geospatial Vision-Language Foundation Model (New)
-│   ├── mambahsi/      # 📂 MambaHSI Architecture for classification
-│   ├── multicp/       # 📂 MultiCP: Multi-head Conformal Prediction
-│   ├── multicp_sacp/  # 📂 SCMCP: Spatial MultiCP
-│   ├── sacp/          # 📂 SACP: Self-Adaptive Conformal Prediction
-│   ├── spatialgcn/    # 📂 SpatialGCN: Spatial Graph Convolutional Networks (New)
-│   └── trials/        # 🧪 Experimental Methods
-│       ├── cb_focal_loss/
-│       ├── cdl/
-│       ├── conformal_reg/
-│       ├── edl/
-│       ├── edl_v2/
-│       └── focal_loss/
-├── examples/          # 📁 11 Benchmark Dataset Suites (11/11 Completed — 132/132 Core Stages Verified OK)
-│   ├── indian_pines_uncertainty_quantification/
-│   ├── pavia_university_uncertainty_quantification/
-│   ├── dias_uncertainty_quantification/
-│   ├── 6_band_uncertainty_quantification/
-│   ├── hisar_3mts_uncertainty_quantification/
-│   ├── hissar_25_uncertainty_quantification/
-│   ├── pavia_uncertainty_quantification/
-│   ├── 372_band_uncertainty_quantification/
-│   ├── multispectral_uncertainty_quantification/
-│   ├── achla_multi_temporal_uncertainty_quantification/
-│   └── planet_data_hisar_uncertainty_quantification/
-├── kaggle_staging/    # 🚀 Automated Kaggle GPU/CPU runner staging & packaging
-│   ├── create_staged_runners.py # Builds all 18 unified GPU (k11-k14, k19-k23) & CPU (k15-k18, k24-k28) runners
-│   ├── verify_staging.py        # Verifies 928 staging, packaging & token-hygiene checks
-│   ├── ip-suite-runner-k11/     # ... through planethisar-suite-runner-k23/ (9 GPU runners)
-│   └── ip-cpu-runner-k15/       # ... through planethisar-cpu-runner-k28/ (9 CPU runners)
-├── scripts/           # 🧪 Automated verification, symbol-repair, and synchronization tools
-│   ├── fix_all_missing_symbols.py # Cross-suite AST symbol completeness & import fixer
-│   └── verify_suites.py         # 449-check notebook schema, AST & regression verifier across 11 suites
-├── kaggle_name_mapping.json # 🗂️ Obfuscation mapping for all 9 datasets (k01-k09) & 18 runners
-└── README.md          # 📑 Documentation
+examples/<dataset>/                  one folder per dataset (11)
+├── baseline/ sacp/ ensemble/ credit/ multi_cp/ dapm/ multicp_sacp/
+│                                    the 12 pipeline notebooks (stage 00–11)
+├── results/
+│   ├── executed_notebooks/          the notebooks exactly as they ran on Kaggle, with all outputs
+│   ├── tables/                      every CSV / JSON result table of the run
+│   ├── figures/                     figures saved by the run + images extracted from notebooks and reports
+│   ├── run_status.json              stage-by-stage status and run time
+│   └── MANIFEST.json                SHA-256 of every result file (GitHub and Hugging Face)
+└── README.md                        dataset card with the key numbers (generated from the tables)
+docs/                                website source (GitHub Pages)
+provenance/                          every Kaggle run: registry, final run plan, smoke runs
+tools/                               notebook checks, Kaggle runner, release scripts
 ```
 
----
+Model weights (`.keras`), Excel reports, large per-pixel tables and the Kaggle logs are on
+**[Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification)**, one folder per dataset.
 
-## 🌐 Dataset Suites & Uncertainty Quantification Benchmarks
+## Datasets
 
-Each dataset suite in `examples/<dataset_suite>/` contains full standalone Jupyter notebooks, run configurations, evaluation logs, and visualization reports. Large trained model weights (`.keras`) are decoupled and hosted on Hugging Face Hub to keep the git repository lightweight and fast.
-
-| Dataset Suite | Scene Dimensions | Bands | Classes | Primary Backbones | UQ Methods Evaluated | Hugging Face Model Repository |
-|---|---|---|---|---|---|---|
-| [**Indian Pines**](examples/indian_pines_uncertainty_quantification/) | $145 \times 145$ | 220 | 16 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-IndianPines-Models`](https://huggingface.co/DaneshSelwal/Classification-IndianPines-Models) |
-| [**Pavia University**](examples/pavia_university_uncertainty_quantification/) | $610 \times 340$ | 103 | 9 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-PaviaUniversity-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaUniversity-Models) |
-| [**DIAS (65-Band)**](examples/dias_uncertainty_quantification/) | $512 \times 512$ | 65 | 11 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-DIAS-65Bands`](https://huggingface.co/DaneshSelwal/Classification-DIAS-65Bands) |
-| [**6-Band Multispectral**](examples/6_band_uncertainty_quantification/) | $330 \times 307$ | 6 | 6 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM + Foundation Models | [`Classification-6Bands-Models`](https://huggingface.co/DaneshSelwal/Classification-6Bands-Models) |
-| [**Hisar-3**](examples/hisar_3mts_uncertainty_quantification/) | $1733 \times 2647$ | 4 | 8 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-Hisar3-Models`](https://huggingface.co/DaneshSelwal/Classification-Hisar3-Models) |
-| [**Hissar-25**](examples/hissar_25_uncertainty_quantification/) | $722 \times 1014$ | 4 | 8 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-Hissar25-Models`](https://huggingface.co/DaneshSelwal/Classification-Hissar25-Models) |
-| [**Pavia Centre**](examples/pavia_uncertainty_quantification/) | $1096 \times 715$ | 102 | 9 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-PaviaCentre-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaCentre-Models) |
-| [**372-Band Hyperspectral**](examples/372_band_uncertainty_quantification/) | $1101 \times 566$ | 372 | 13 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-372Band-Models`](https://huggingface.co/DaneshSelwal/Classification-372Band-Models) |
-| [**ETM 108 Multispectral**](examples/multispectral_uncertainty_quantification/) | $330 \times 307$ | 108 | 7 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-ETM108-Models`](https://huggingface.co/DaneshSelwal/Classification-ETM108-Models) |
-| [**Achla Multi-Temporal SAR**](examples/achla_multi_temporal_uncertainty_quantification/) | $964 \times 1028$ | 32 | 12 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-AchlaSAR-Models`](https://huggingface.co/DaneshSelwal/Classification-AchlaSAR-Models) |
-| [**Planet Hisar CSV**](examples/planet_data_hisar_uncertainty_quantification/) | $1733 \times 2647$ | 4 | 8 | AlexNet, GFNet, ViT-UNet | Split-CP, Multi-CP, SACP, SCMCP, CREDIT, CreDE, DAPM | [`Classification-PlanetHisar-Models`](https://huggingface.co/DaneshSelwal/Classification-PlanetHisar-Models) |
-
-### 🚀 Kaggle Execution Runners, Datasets & Model Repositories
-
-Each dataset suite is paired with a private Kaggle dataset, remote execution runners (unified GPU/CPU suite runners or dedicated method kernels), and a public Hugging Face Hub model repository for zero-weight git cleanliness.
-
-| Suite | Local Directory | Kaggle Dataset | Verified v2.0 Run (`12/12 OK`) | Runtime | Hugging Face Model Repo | Hosted Checkpoints & Artifacts on HF |
-|---|---|---|---|---|---|---|
-| **Indian Pines** | [`indian_pines_uncertainty_quantification/`](examples/indian_pines_uncertainty_quantification/) | [`daneshselwal/ip-dataset-k01`](https://www.kaggle.com/datasets/daneshselwal/ip-dataset-k01) | [`daneshselwal/cla23-11-2026-01-04`](https://www.kaggle.com/code/daneshselwal/cla23-11-2026-01-04) (`CLA23_11_2026_01_04`) | `216 min` | [`Classification-IndianPines-Models`](https://huggingface.co/DaneshSelwal/Classification-IndianPines-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **Pavia University** | [`pavia_university_uncertainty_quantification/`](examples/pavia_university_uncertainty_quantification/) | [`daneshselwal/pavia-dataset-k02`](https://www.kaggle.com/datasets/daneshselwal/pavia-dataset-k02) | [`sujalml/cla28-11-2026-19-40`](https://www.kaggle.com/code/sujalml/cla28-11-2026-19-40) (`CLA28_11_2026_19_40`) | `557 min` | [`Classification-PaviaUniversity-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaUniversity-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **DIAS (65-Band)** | [`dias_uncertainty_quantification/`](examples/dias_uncertainty_quantification/) | [`daneshselwal/dias-dataset-k01`](https://www.kaggle.com/datasets/daneshselwal/dias-dataset-k01) | [`daneshjangra/cla30-11-2026-09-02`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-09-02) (`CLA30_11_2026_09_02`) | `1232 min` | [`Classification-DIAS-65Bands`](https://huggingface.co/DaneshSelwal/Classification-DIAS-65Bands) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **6-Band Multispectral** | [`6_band_uncertainty_quantification/`](examples/6_band_uncertainty_quantification/) | [`daneshselwal/dias-6-bands-data`](https://www.kaggle.com/datasets/daneshselwal/dias-6-bands-data) | [`daneshjangra/cla29-11-2026-05-34`](https://www.kaggle.com/code/daneshjangra/cla29-11-2026-05-34) (`CLA29_11_2026_05_34`) | `275 min` | [`Classification-6Bands-Models`](https://huggingface.co/DaneshSelwal/Classification-6Bands-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM + Foundation Models |
-| **Hisar-3** | [`hisar_3mts_uncertainty_quantification/`](examples/hisar_3mts_uncertainty_quantification/) | [`daneshselwal/hisar3-dataset-k03`](https://www.kaggle.com/datasets/daneshselwal/hisar3-dataset-k03) | [`daneshselwal/cla06-12-2026-07-16`](https://www.kaggle.com/code/daneshselwal/cla06-12-2026-07-16) (`CLA06_12_2026_07_16`) | `2032 min` | [`Classification-Hisar3-Models`](https://huggingface.co/DaneshSelwal/Classification-Hisar3-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **Hissar-25** | [`hissar_25_uncertainty_quantification/`](examples/hissar_25_uncertainty_quantification/) | [`daneshselwal/hissar25-dataset-k04`](https://www.kaggle.com/datasets/daneshselwal/hissar25-dataset-k04) | [`daneshjangra/cla28-11-2026-19-42`](https://www.kaggle.com/code/daneshjangra/cla28-11-2026-19-42) (`CLA28_11_2026_19_42`) | `692 min` | [`Classification-Hissar25-Models`](https://huggingface.co/DaneshSelwal/Classification-Hissar25-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **Pavia Centre** | [`pavia_uncertainty_quantification/`](examples/pavia_uncertainty_quantification/) | [`daneshselwal/pavia-centre-dataset-k05`](https://www.kaggle.com/datasets/daneshselwal/pavia-centre-dataset-k05) | [`daneshjangra/cla30-11-2026-13-49`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-13-49) (`CLA30_11_2026_13_49`) | `2415 min` | [`Classification-PaviaCentre-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaCentre-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **372-Band** | [`372_band_uncertainty_quantification/`](examples/372_band_uncertainty_quantification/) | [`daneshselwal/band372-dataset-k06`](https://www.kaggle.com/datasets/daneshselwal/band372-dataset-k06) | [`sujalml/cla29-11-2026-05-08`](https://www.kaggle.com/code/sujalml/cla29-11-2026-05-08) (`CLA29_11_2026_05_08`) | `550 min` | [`Classification-372Band-Models`](https://huggingface.co/DaneshSelwal/Classification-372Band-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **ETM 108** | [`multispectral_uncertainty_quantification/`](examples/multispectral_uncertainty_quantification/) | [`daneshselwal/etm108-dataset-k07`](https://www.kaggle.com/datasets/daneshselwal/etm108-dataset-k07) | [`daneshjangra/cla28-11-2026-19-39`](https://www.kaggle.com/code/daneshjangra/cla28-11-2026-19-39) (`CLA28_11_2026_19_39`) | `186 min` | [`Classification-ETM108-Models`](https://huggingface.co/DaneshSelwal/Classification-ETM108-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **Achla SAR** | [`achla_multi_temporal_uncertainty_quantification/`](examples/achla_multi_temporal_uncertainty_quantification/) | [`daneshselwal/achla-dataset-k08`](https://www.kaggle.com/datasets/daneshselwal/achla-dataset-k08) | [`daneshjangra/cla28-11-2026-22-52`](https://www.kaggle.com/code/daneshjangra/cla28-11-2026-22-52) (`CLA28_11_2026_22_52`) | `391 min` | [`Classification-AchlaSAR-Models`](https://huggingface.co/DaneshSelwal/Classification-AchlaSAR-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-| **Planet Hisar CSV** | [`planet_data_hisar_uncertainty_quantification/`](examples/planet_data_hisar_uncertainty_quantification/) | [`daneshselwal/planethisar-dataset-k09`](https://www.kaggle.com/datasets/daneshselwal/planethisar-dataset-k09) | [`daneshjangra/cla06-12-2026-03-32`](https://www.kaggle.com/code/daneshjangra/cla06-12-2026-03-32) (`CLA06_12_2026_03_32`) | `2063 min` | [`Classification-PlanetHisar-Models`](https://huggingface.co/DaneshSelwal/Classification-PlanetHisar-Models) | Full v2.0 models, ensembles, MultiHead, CREDIT, DAPM & UQ reports |
-
-### 📊 Dataset-Wise Notebook Execution Progress (11 Benchmark Suites)
-
-```text
-Codebase, AST & Notebook Checks[████████████████████] 100%  (All 11 suites / 132 core notebooks verified — check_notebooks.py OK)
-Cloud Datasets & HF Synced     [████████████████████] 100%  (11 / 11 suites provisioned — GitHub + HF Backup + 11 HF Model Repos)
-Core Stage Completion          [████████████████████] 100%  (132 / 132 core stages verified OK across all 11 suites; 0 errors)
-```
-
-| Dataset Suite | Status | Execution Progress | Done / Total | Verified v2.0 Consolidated Run (`CLAdate_month_year_hr_min`) | Model Checkpoints & Reports on HF Hub |
+| Dataset | Type | Scene | Bands | Classes | Role |
 |---|---|---|---|---|---|
-| [**Indian Pines**](examples/indian_pines_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA23_11_2026_01_04`](https://www.kaggle.com/code/daneshselwal/cla23-11-2026-01-04) (`216 min`, `12/12 OK`) | [`Classification-IndianPines-Models`](https://huggingface.co/DaneshSelwal/Classification-IndianPines-Models) (`v2.0` Synced) |
-| [**Pavia University**](examples/pavia_university_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA28_11_2026_19_40`](https://www.kaggle.com/code/sujalml/cla28-11-2026-19-40) (`557 min`, `12/12 OK`) | [`Classification-PaviaUniversity-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaUniversity-Models) (`v2.0` Synced) |
-| [**DIAS (65-Band)**](examples/dias_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA30_11_2026_09_02`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-09-02) (`1232 min`, `12/12 OK`) | [`Classification-DIAS-65Bands`](https://huggingface.co/DaneshSelwal/Classification-DIAS-65Bands) (`v2.0` Synced) |
-| [**6-Band Multispectral**](examples/6_band_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done (+ 4 Ext) | [`CLA29_11_2026_05_34`](https://www.kaggle.com/code/daneshjangra/cla29-11-2026-05-34) (`275 min`, `12/12 OK`) | [`Classification-6Bands-Models`](https://huggingface.co/DaneshSelwal/Classification-6Bands-Models) (`v2.0` Synced) |
-| [**372-Band**](examples/372_band_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA29_11_2026_05_08`](https://www.kaggle.com/code/sujalml/cla29-11-2026-05-08) (`550 min`, `12/12 OK`) | [`Classification-372Band-Models`](https://huggingface.co/DaneshSelwal/Classification-372Band-Models) (`v2.0` Synced) |
-| [**ETM 108**](examples/multispectral_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA28_11_2026_19_39`](https://www.kaggle.com/code/daneshjangra/cla28-11-2026-19-39) (`186 min`, `12/12 OK`) | [`Classification-ETM108-Models`](https://huggingface.co/DaneshSelwal/Classification-ETM108-Models) (`v2.0` Synced) |
-| [**Hissar-25**](examples/hissar_25_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA28_11_2026_19_42`](https://www.kaggle.com/code/daneshjangra/cla28-11-2026-19-42) (`692 min`, `12/12 OK`) | [`Classification-Hissar25-Models`](https://huggingface.co/DaneshSelwal/Classification-Hissar25-Models) (`v2.0` Synced) |
-| [**Pavia Centre**](examples/pavia_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA30_11_2026_13_49`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-13-49) (`2415 min`, `12/12 OK`) | [`Classification-PaviaCentre-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaCentre-Models) (`v2.0` Synced) |
-| [**Hisar-3**](examples/hisar_3mts_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA06_12_2026_07_16`](https://www.kaggle.com/code/daneshselwal/cla06-12-2026-07-16) (`2032 min`, `12/12 OK`) | [`Classification-Hisar3-Models`](https://huggingface.co/DaneshSelwal/Classification-Hisar3-Models) (`v2.0` Synced) |
-| [**Achla SAR**](examples/achla_multi_temporal_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA28_11_2026_22_52`](https://www.kaggle.com/code/daneshjangra/cla28-11-2026-22-52) (`391 min`, `12/12 OK`) | [`Classification-AchlaSAR-Models`](https://huggingface.co/DaneshSelwal/Classification-AchlaSAR-Models) (`v2.0` Synced) |
-| [**Planet Hisar CSV**](examples/planet_data_hisar_uncertainty_quantification/) | ✅ Completed | `████████████████████` **100%** | `12 / 12` Done | [`CLA06_12_2026_03_32`](https://www.kaggle.com/code/daneshjangra/cla06-12-2026-03-32) (`2063 min`, `12/12 OK`) | [`Classification-PlanetHisar-Models`](https://huggingface.co/DaneshSelwal/Classification-PlanetHisar-Models) (`v2.0` Synced) |
+| [Hisar-3](examples/hisar_3mts_uncertainty_quantification/) | multispectral | 1733×2647 | 4 | 8 | **main study** |
+| [Planet Hisar](examples/planet_data_hisar_uncertainty_quantification/) | multispectral (same scene, CSV) | 1733×2647 | 4 | 8 | replication |
+| [Indian Pines](examples/indian_pines_uncertainty_quantification/) | hyperspectral (AVIRIS) | 145×145 | 220 | 16 | example |
+| [Pavia University](examples/pavia_university_uncertainty_quantification/) | hyperspectral (ROSIS) | 610×340 | 103 | 9 | example |
+| [Pavia Centre](examples/pavia_uncertainty_quantification/) | hyperspectral (ROSIS) | 1096×715 | 102 | 9 | example |
+| [DIAS](examples/dias_uncertainty_quantification/) | hyperspectral | 512×512 | 65 | 8 | example |
+| [6-Band](examples/6_band_uncertainty_quantification/) | multispectral | 330×307 | 6 | 7 | example |
+| [ETM 108](examples/multispectral_uncertainty_quantification/) | multispectral stack | 330×307 | 108 | 7 | example |
+| [372-Band](examples/372_band_uncertainty_quantification/) | hyperspectral | 1101×566 | 372 | 13 | example |
+| [Achla SAR](examples/achla_multi_temporal_uncertainty_quantification/) | multi-temporal SAR | 964×1028 | 32 | 12 | example |
+| [Hissar-25](examples/hissar_25_uncertainty_quantification/) | multispectral | 722×1014 | 4 | 8 | example |
 
-<details>
-<summary>View 12-Stage × 11-Dataset Notebook Status Matrix (click to expand)</summary>
-
-| Stage | Notebook | Indian Pines | Pavia Uni | DIAS 65B | 6-Band | Hisar-3 | Hissar-25 | Pavia Centre | 372-Band | ETM 108 | Achla SAR | Planet Hisar |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **0** | `baseline/model_training.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **1** | `baseline/model_uncertainty_comparison.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **2** | `sacp/model_sacp_comparison.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **3** | `ensemble/model_training_ensembles.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **4** | `credit/model_training_credit.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **5** | `ensemble/model_uncertainty_credal_ensemble.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **6** | `multi_cp/model_training_multihead.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **7** | `multi_cp/model_uncertainty_multicp.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **8** | `dapm/model_training_dapm_full.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **9** | `dapm/model_uncertainty_dapm_full.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **10** | `dapm/Model_uncertainty_dapm_cp.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-| **11** | `multicp_sacp/Model_uncertainty_multicp_sacp.ipynb` | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done | ✅ Done |
-
-</details>
-
-#### 🔬 6-Band Multispectral Extended Methods & Foundation Models
-
-In addition to the 12 core uncertainty quantification stages, the **6-Band Multispectral** suite integrates advanced remote sensing foundation models and spatial representation learning:
-
-| Extended Method | Directory | Description & Architecture | Kaggle Runner | Status |
-|---|---|---|---|---|
-| **DOFA** | [`examples/6_band_uncertainty_quantification/dofa/`](examples/6_band_uncertainty_quantification/dofa/) | Dynamic Optical-SAR Foundation Model feature extraction & classification | [`cuq6-dofa-k12`](https://www.kaggle.com/code/daneshselwal/cuq6-dofa-k12) / [`cuq6-dofa-uq-k13`](https://www.kaggle.com/code/daneshselwal/cuq6-dofa-uq-k13) | ✅ Complete |
-| **GeoRSCLIP** | [`examples/6_band_uncertainty_quantification/georsclip/`](examples/6_band_uncertainty_quantification/georsclip/) | Vision-Language pre-trained remote sensing CLIP backbone & UQ | [`cuq6-georsclip-k14`](https://www.kaggle.com/code/daneshselwal/cuq6-georsclip-k14) / [`cuq6-georsclip-uq-k15`](https://www.kaggle.com/code/daneshselwal/cuq6-georsclip-uq-k15) | ✅ Complete |
-| **Mamba-HSI** | [`examples/6_band_uncertainty_quantification/mambahsi/`](examples/6_band_uncertainty_quantification/mambahsi/) | State-Space Model (SSM) selective scanning for spectral-spatial tokens | [`cuq6-mambahsi-k10`](https://www.kaggle.com/code/daneshselwal/cuq6-mambahsi-k10) / [`cuq6-mambahsi-uq-k11`](https://www.kaggle.com/code/daneshselwal/cuq6-mambahsi-uq-k11) | ✅ Complete |
-| **SpatialGCN** | [`examples/6_band_uncertainty_quantification/spatialgcn/`](examples/6_band_uncertainty_quantification/spatialgcn/) | Graph Convolutional Network modeling spatial adjacency & spectral topology | [`cuq6-spatialgcn-k16`](https://www.kaggle.com/code/daneshselwal/cuq6-spatialgcn-k16) / [`cuq6-spatialgcn-uq-k17`](https://www.kaggle.com/code/daneshselwal/cuq6-spatialgcn-uq-k17) | ✅ Complete |
-| **Trials** | [`examples/6_band_uncertainty_quantification/trials/`](examples/6_band_uncertainty_quantification/trials/) | Hyperparameter tuning trials, architecture search, and calibration ablation logs | — | ✅ Documented |
-
-### 📋 12-Stage Uncertainty Quantification Pipeline (Per Suite)
-
-Baseline backbone weights (`AlexNet_CNN`, `GFNet`, `ViT_UNet`) trained by [`baseline/model_training.ipynb`](examples/indian_pines_uncertainty_quantification/baseline/model_training.ipynb) are hosted on Hugging Face Hub and automatically pulled at runner startup (or trained in Stage 0 and auto-uploaded on `k19`–`k23`), followed by the 11 downstream stages executed via Papermill (CPU runners skip Stage 3 and pull `models/ensembles/*.keras` from Hugging Face):
-
-| Stage | Notebook Path (relative to suite dir) | Role & Method | Runner Scope |
-|---|---|---|---|
-| **0 (Pretrained)** | `baseline/model_training.ipynb` | Train & export `AlexNet_CNN`, `GFNet`, `ViT_UNet` backbones (hosted on HF) | GPU (`k19`–`k23`) / HF Pre-staged |
-| **1** | `baseline/model_uncertainty_comparison.ipynb` | Baseline Conformal Prediction comparison (`SplitCP`, `CcCP`, `RC3P`, `ClCP`, `RAPS`) | GPU & CPU |
-| **2** | `sacp/model_sacp_comparison.ipynb` | Spatial-Aware Conformal Prediction (`SACP`) evaluation | GPU & CPU |
-| **3** | `ensemble/model_training_ensembles.ipynb` | Deep Credal Ensemble training ($M=5$ per backbone; reuses HF weights if present) | GPU only |
-| **4** | `credit/model_training_credit.ipynb` | CREDIT distillation training and credal uncertainty evaluation | GPU & CPU |
-| **5** | `ensemble/model_uncertainty_credal_ensemble.ipynb` | CreDE credal ensemble uncertainty quantification | GPU & CPU |
-| **6** | `multi_cp/model_training_multihead.ipynb` | Multi-head backbone training for Multi-CP | GPU & CPU |
-| **7** | `multi_cp/model_uncertainty_multicp.ipynb` | Multi-Head Conformal Prediction (`Multi-CP`) evaluation | GPU & CPU |
-| **8** | `dapm/model_training_dapm_full.ipynb` | Dynamic Adaptive Prediction Mapping (`DAPM`) training | GPU & CPU |
-| **9** | `dapm/model_uncertainty_dapm_full.ipynb` | `DAPM` domain-adaptive uncertainty quantification | GPU & CPU |
-| **10** | `dapm/Model_uncertainty_dapm_cp.ipynb` | `DAPM` Conformal Prediction evaluation | GPU & CPU |
-| **11** | `multicp_sacp/Model_uncertainty_multicp_sacp.ipynb` | Spatial MultiCP (`SCMCP`) evaluation | GPU & CPU |
-
-#### Staging & Verification Commands
+## Quick start
 
 ```bash
-python scripts/verify_suites.py                  # Runs 449 structural, AST & regression checks across all 11 suites
-python kaggle_staging/create_staged_runners.py   # Rebuilds all 18 Kaggle GPU/CPU runner notebooks (multi-account ready)
-python kaggle_staging/verify_staging.py          # Runs 928 staging, packaging & token-hygiene checks
+git clone https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis.git
+cd Classification_Uncertainty_Quantification_Analysis
+pip install -r requirements.txt
+
+# trained models of one dataset (no training needed)
+huggingface-cli download DaneshSelwal/Classification-Uncertainty-Quantification \
+    --include "indian_pines_uncertainty_quantification/models/*" --local-dir hf
+
+# static checks of all 132 pipeline notebooks (seconds, no GPU)
+python tools/check_notebooks.py
 ```
 
-### Pipeline Architecture
-1. **Scene Ingestion & Geometry Normalization**: Robust percentile scaling `[2.0, 98.0]` per spectral band.
-2. **Patch Extraction**: $9 \times 9 \times B$ spatial-spectral patches with background zero-exclusion.
-3. **Deep Backbones**: Lightweight AlexNet CNN, Global Filter Network (GFNet) frequency domain mixer, and Vision Transformer UNet (ViT-UNet).
-4. **Statistical Uncertainty**: Conformal Prediction guarantees marginal and class-conditional coverage ($1 - \alpha$), Spatial-Aware CP ensures contiguous certainty maps, and Credal Deep Ensembles capture epistemic ambiguity.
-5. **Evaluation Metrics**: Overall Accuracy (OA), Average Accuracy (AA), Cohen's Kappa ($\kappa$), Expected Calibration Error (ECE), Negative Log-Likelihood (NLL), Brier score, Prediction Set Efficiency, and Empirical Coverage.
+The notebooks were run on Kaggle (Python 3.13, TensorFlow 2.21, Keras 3.13); how, and how to rerun them, is
+described in [Reproducibility](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/reproducibility/).
 
+## Version 2.0
 
----
+This release contains only the corrected **v2.0** pipeline. The v1 code was audited and 32 issues were fixed
+(spatial leakage, checkpoint selection on test data, conformal quantiles, the Multi-CP joint set, the uncertainty
+decomposition, the GFNet FFT axes, …); see [v2.0 corrections](docs/fixes.md). The earlier state of the repository
+is kept under the git tag [`v1-archive`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/tree/v1-archive).
 
-## 📊 Dataset & Usage
+The notebooks repeat their helper code (each stage is self-contained so it can run alone on Kaggle); moving the
+shared code into a Python package is planned.
 
-**This is a Template Pipeline.**
+## Citation
 
-To use this repository with your own classification data:
+See [`CITATION.cff`](CITATION.cff).
 
-1. **Prepare Data**: Ensure your features and labels are in `.csv` or `.npy` format.
-2. **Path Configuration**:
-    * Place your data in the `Classification/data/` directory.
-    * Notebooks use relative paths (e.g., `../data/data.csv`) for compatibility with Google Colab and local environments.
-3. **Model Selection**: Choose from AlexNet, GFNet, or ViT-UNet by modifying the configuration in the respective notebooks.
+## License
 
----
-
-## 🛠️ Workflow & Methodology
-
-> **Note**: Each method subfolder in `Classification/` includes a comprehensive `.md` file detailing the mathematical framework, implementation logic, and experimental logs.
-
----
-
-### Method 1: Baseline Uncertainty
-**Location**: `Classification/baseline`
-Establishes the performance and uncertainty floor using standard Bayesian approximations.
-* **Techniques**: Monte Carlo Dropout, Temperature Scaling.
-* **Models**: AlexNet, GFNet, ViT-UNet.
-
-### Method 2: CREDIT
-**Location**: `Classification/credit`
-Confidence-Calibrated Robustness for Deep Image Classification.
-* **Focus**: Improving the alignment between model confidence and actual performance.
-* **Output**: Calibrated spatial uncertainty maps.
-
-### Method 3: DAPM
-**Location**: `Classification/dapm`
-Deep Adaptive Predictive Modeling for classification under distribution shift.
-* **Architecture**: Includes Encoder, Diffusion, and Multi-head decoders.
-* **Result**: High-resolution p-value distributions and uncertainty masks.
-
-### Method 4: Ensemble (CreDE)
-**Location**: `Classification/ensemble`
-Credal Deep Ensembles (CreDE) for robust uncertainty.
-* **Process**: Training multiple model instances to capture epistemic uncertainty.
-* **Metrics**: Credal entropy and variance-based measures.
-
-### Method 5: MultiCP
-**Location**: `Classification/multicp`
-Multi-head Conformal Prediction.
-* **Goal**: Distribution-free uncertainty sets with finite-sample validity.
-* **Output**: Performance measures across different significance levels ($\alpha$).
-
-### Method 6: SACP
-**Location**: `Classification/sacp`
-Self-Adaptive Conformal Prediction.
-* **Advantage**: Online calibration and adaptation across varying spatial windows (ws=3, 5, 7, 9).
-* **Summary**: Combined per-class coverage reports for all models.
-
-### Method 7: SCMCP (Spatial MultiCP)
-**Location**: `Classification/multicp_sacp`
-Spatial Multi-Head Conformal Prediction.
-* **Core**: Combines spatial probability smoothing with multi-head conformal intersection.
-* **Feature**: Produces tight, spatially-coherent uncertainty regions by intersecting calibrated sets from $K$ heads after local smoothing.
-
-### Method 8: Focal Loss & CB Focal Loss
-**Location**: `Classification/trials/focal_loss` & `Classification/trials/cb_focal_loss`
-* **Focus**: Addressing class imbalance using standard and Class-Balanced Focal Loss.
-* **Output**: Improved minority class prediction with respective uncertainty estimates.
-
-### Method 9: EDL (Evidential Deep Learning)
-**Location**: `Classification/trials/edl` & `Classification/trials/edl_v2`
-* **Core**: Uses Subjective Logic to place a Dirichlet distribution over class probabilities.
-* **Goal**: Directly quantifies epistemic and aleatoric uncertainty without sampling.
-
-### Method 10: CDL (Credal Deep Learning)
-**Location**: `Classification/trials/cdl`
-* **Goal**: Robust uncertainty quantification using imprecise probabilities and credal sets.
-
-### Method 11: MambaHSI
-**Location**: `Classification/mambahsi`
-* **Architecture**: State-of-the-art Mamba state-space models adapted for Hyperspectral Imagery (HSI).
-* **Focus**: Efficient long-range spatial-spectral dependencies modeling.
-
----
-
-### Method 12: DOFA
-**Location**: `Classification/dofa`
-Dynamic Wavelength Tokenization.
-* **Architecture**: DOFA Spectral and DOFA Hiera Fusion for robust multispectral tokenization.
-* **Focus**: Analyzing prediction stability across continuous spectral channels.
-
----
-
-### Method 13: GeoRSCLIP
-**Location**: `Classification/georsclip`
-Geospatial Vision-Language Foundation Model.
-* **Architecture**: Text-head fine-tuning on GeoRSCLIP representations.
-* **Focus**: Leveraging multimodal pre-training for remote sensing tasks.
-
-### Method 14: SpatialGCN
-**Location**: `Classification/spatialgcn`
-Spatial Graph Convolutional Networks.
-* **Architecture**: GCN processing on spatial grid topologies.
-* **Focus**: Capturing complex spatial dependencies in classification maps.
-
----
-
-## 🚀 Getting Started (Colab-First)
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis
-   ```
-2. **Upload to Google Drive**:
-   Upload the `Classification/` folder to your `MyDrive/` directory.
-3. **Run in Colab**:
-   Navigate to any phase (e.g., `baseline/Model_training.ipynb`) and open with Google Colab.
-   * Notebooks are pre-configured to mount `/content/drive` and find data in `/content/drive/MyDrive/Classification/data/`.
-4. **Execution Order**:
-   **Data Prep** $\rightarrow$ **Baseline Training** $\rightarrow$ **Advanced UQ Methods** $\rightarrow$ **Visualization**.
-
----
-
-## 📚 Resources & References
-
-This project leverages state-of-the-art research in Uncertainty Quantification and Remote Sensing. Below are the key resources and research papers utilized in this pipeline:
-
-### 📖 Research Papers
-
-* **Weighted Aggregation of Conformity Scores**: *Weighted Aggregation of Conformity Scores for Classification*. [ArXiv:2407.10230](https://arxiv.org/abs/2407.10230)
-* **Uncertainty Sets for Image Classifiers**: *Uncertainty Sets for Image Classifiers using Conformal Prediction*. [ArXiv:2009.14193](https://arxiv.org/abs/2009.14193)
-* **Conformal Prediction via Label Ranking**: *Conformal Prediction for Deep Classifier via Label Ranking*. [ArXiv:2310.06430](https://arxiv.org/abs/2310.06430)
-* **Credal Ensemble Distillation**: *Credal Ensemble Distillation for Uncertainty Quantification*. [ArXiv:2511.13766](https://arxiv.org/abs/2511.13766)
-* **Calibration of Modern Neural Networks**: *On Calibration of Modern Neural Networks*. [ICML 2017](https://arxiv.org/abs/1706.04599)
-* **Deep Ensembles**: Lakshminarayanan, B., et al. (2017). *Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles*. [NeurIPS 2017](https://arxiv.org/abs/1612.01474)
-
-### 🛠️ Libraries & Frameworks
-
-* **SACP (Self-Adaptive CP)**: [GitHub](https://github.com/J4ckLiu/SACP)
-* **TensorFlow / Keras**: Deep learning frameworks utilized for modeling architectures like AlexNet, GFNet, and ViT-UNet.
-
----
-_This repository is developed under the guidance of Dr. Mahesh Pal._
+[Apache-2.0](LICENSE). The input datasets keep their own licences (see each dataset page).
