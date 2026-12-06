@@ -1,0 +1,156 @@
+{
+ "suite": "hissar_25_uncertainty_quantification",
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig01_scene.png",
+   "section": "scene",
+   "caption": "The Hissar-25 scene (722\u00d71014 pixels, 4 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 8 classes. The colours in (c) are the class colours used in every map below."
+  },
+  {
+   "n": 2,
+   "file": "fig02_classification_maps.png",
+   "section": "classification",
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them with smoothing at too low a resolution to read every pixel back exactly, so no per-class pixel counts are given for this dataset."
+  },
+  {
+   "n": 3,
+   "file": "fig03_conformal_summary.png",
+   "section": "conformal",
+   "caption": "Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative)."
+  },
+  {
+   "n": 4,
+   "file": "fig04_conformal_per_class.png",
+   "section": "conformal",
+   "caption": "Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this."
+  },
+  {
+   "n": 5,
+   "file": "fig05_conformal_maps.png",
+   "section": "conformal",
+   "caption": "Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5\u00d75 window, which smooths the conformal scores over neighbouring pixels."
+  },
+  {
+   "n": 6,
+   "file": "fig06_sacp_windows.png",
+   "section": "sacp",
+   "caption": "Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage."
+  },
+  {
+   "n": 7,
+   "file": "fig07_multicp_maps.png",
+   "section": "multicp",
+   "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
+  },
+  {
+   "n": 8,
+   "file": "fig08_multicp_pixel_counts.png",
+   "section": "multicp",
+   "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
+  },
+  {
+   "n": 9,
+   "file": "fig09_credal_decomposition.png",
+   "section": "credal",
+   "caption": "Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge)."
+  },
+  {
+   "n": 10,
+   "file": "fig10_credal_maps.png",
+   "section": "credal",
+   "caption": "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble). The run saved these maps with smoothing, so they were read back using the purest pixel of each scene pixel; along class boundaries a pixel may differ from the run's map."
+  },
+  {
+   "n": 11,
+   "file": "fig11_dapm_maps.png",
+   "section": "dapm",
+   "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
+  }
+ ],
+ "stats": {
+  "labelled_per_class": {
+   "Class 0": 1107,
+   "Class 1": 3978,
+   "Class 2": 8180,
+   "Class 3": 680,
+   "Class 4": 7193,
+   "Class 5": 2515,
+   "Class 6": 3960,
+   "Class 7": 17064
+  },
+  "labelled_total": 44677,
+  "conformal_uncertain_share": {
+   "SACP 5\u00d75": {
+    "AlexNet": 0.6942131488796734,
+    "GFNet": 0.4327626525048217,
+    "ViT": 0.5691796838717785
+   }
+  },
+  "conformal_maps_cropped": false,
+  "multicp_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 0,
+    "Class 1": 169041,
+    "Class 2": 51650,
+    "Class 3": 0,
+    "Class 4": 184105,
+    "Class 5": 0,
+    "Class 6": 3953,
+    "Class 7": 97435,
+    "uncertain": 225924
+   },
+   "GFNet": {
+    "Class 0": 373,
+    "Class 1": 174501,
+    "Class 2": 53001,
+    "Class 3": 9639,
+    "Class 4": 103996,
+    "Class 5": 8686,
+    "Class 6": 19697,
+    "Class 7": 195576,
+    "uncertain": 166639
+   },
+   "ViT": {
+    "Class 0": 0,
+    "Class 1": 123655,
+    "Class 2": 20819,
+    "Class 3": 0,
+    "Class 4": 103184,
+    "Class 5": 0,
+    "Class 6": 0,
+    "Class 7": 224937,
+    "uncertain": 259513
+   }
+  },
+  "multicp_uncertain_share": {
+   "AlexNet": 0.3085938140274386,
+   "GFNet": 0.22761532451496228,
+   "ViT": 0.35447365689215254
+  },
+  "credal_high_eu_share": {
+   "CREDIT": {
+    "ViT": 0.8582312992072207
+   },
+   "CreDE": {
+    "AlexNet": 0.03242554377223033,
+    "GFNet": 0.09415823894835189
+   }
+  },
+  "dapm_uncertain_share": {
+   "AlexNet": 0.24060111349691576,
+   "GFNet": 0.009491768973976517,
+   "ViT": 0.3566591267955001
+  }
+ },
+ "class_names": [
+  "Class 0",
+  "Class 1",
+  "Class 2",
+  "Class 3",
+  "Class 4",
+  "Class 5",
+  "Class 6",
+  "Class 7"
+ ]
+}

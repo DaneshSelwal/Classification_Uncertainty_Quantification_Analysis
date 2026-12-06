@@ -13,7 +13,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Achla Multi-Temporal SAR](datasets/achla-sar.md) | 964×1028 | 32 | 12 | publishing… |  |  |
 | [DIAS (65 bands)](datasets/dias.md) | 512×512 | 65 | 8 | publishing… |  |  |
 | [ETM 108 Multispectral](datasets/etm-108.md) | 330×307 | 108 | 7 | 0.739 | 0.862 | 0.852 |
-| [Hissar-25](datasets/hissar-25.md) | 722×1014 | 4 | 8 | publishing… |  |  |
+| [Hissar-25](datasets/hissar-25.md) | 722×1014 | 4 | 8 | 0.783 | 0.857 | 0.815 |
 | [Indian Pines](datasets/indian-pines.md) | 145×145 | 220 | 16 | 0.403 | 0.688 | 0.646 |
 | [Pavia Centre](datasets/pavia-centre.md) | 1096×715 | 102 | 9 | publishing… |  |  |
 | [Pavia University](datasets/pavia-university.md) | 610×340 | 103 | 9 | 0.808 | 0.951 | 0.958 |
@@ -31,6 +31,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [ETM 108 Multispectral](datasets/etm-108.md) | Split CP | 0.949 / 2.83 | 0.975 / 2.20 | 0.970 / 5.02 |
 | [ETM 108 Multispectral](datasets/etm-108.md) | RAPS | 0.945 / 3.39 | 0.959 / 1.69 | 0.965 / 4.58 |
 | [ETM 108 Multispectral](datasets/etm-108.md) | Class-conditional CP | 0.942 / 3.41 | 0.947 / 3.44 | 0.959 / 4.09 |
+| [Hissar-25](datasets/hissar-25.md) | Split CP | 0.919 / 2.50 | 0.948 / 1.90 | 0.938 / 1.55 |
+| [Hissar-25](datasets/hissar-25.md) | RAPS | 0.922 / 2.36 | 0.941 / 1.94 | 0.938 / 1.65 |
+| [Hissar-25](datasets/hissar-25.md) | Class-conditional CP | 0.907 / 2.73 | 0.945 / 3.72 | 0.913 / 1.66 |
 | [Indian Pines](datasets/indian-pines.md) | Split CP | 0.947 / 6.92 | 0.957 / 12.42 | 0.955 / 9.41 |
 | [Indian Pines](datasets/indian-pines.md) | RAPS | 0.967 / 8.02 | 0.954 / 12.77 | 0.976 / 10.30 |
 | [Indian Pines](datasets/indian-pines.md) | Class-conditional CP | 0.885 / 8.81 | 0.960 / 8.29 | 0.943 / 8.73 |

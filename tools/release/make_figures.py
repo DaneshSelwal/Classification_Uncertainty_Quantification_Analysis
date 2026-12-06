@@ -368,6 +368,7 @@ class Report:
             if g is not None:
                 grids[s] = g - 1                     # back to class index (-1 never occurs: every pixel is predicted)
         if not grids:
+            self.baseline_panels(acc)
             return
         self.base = grids
         fig, axes = map_axes(len(grids) + 1, width=13)
@@ -399,6 +400,32 @@ class Report:
                   "How many of the scene's pixels each backbone assigns to every class, counted on the maps above "
                   "(bars), against the number of labelled reference pixels of that class (black ticks). "
                   "The bars are larger than the ticks because the maps also cover the unlabelled background.")
+
+    def baseline_panels(self, acc: dict):
+        """Fallback: the maps cannot be read back pixel by pixel (saved with smoothing at < 2 image pixels per
+        scene pixel, or smaller than the scene), so show the run's own map panels cut out unchanged."""
+        crops = {}
+        for key, s in MODELS:
+            cands = sorted((self.res / "figures").rglob(f"{key}_initial_classification.png"),
+                           key=lambda p: -Image.open(p).size[0])
+            g = crop(cands[0]) if cands else None
+            if g is not None:
+                crops[s] = g
+        if not crops or getattr(self, "gt", None) is None:
+            return
+        fig, axes = map_axes(len(crops) + 1, width=13)
+        show(axes[0, 0], self.gt, ["#000000"] + self.cols, "Reference labels")
+        for ax, (s, g) in zip(axes[0, 1:], crops.items()):
+            a = acc.get(s, {}).get("accuracy")
+            ax.imshow(g, interpolation="nearest", aspect=(self.H / self.W) / (g.shape[0] / g.shape[1]))
+            ax.set_title(f"{s}" + (f" — accuracy {a:.3f}" if a and not math.isnan(a) else ""), color=INK, pad=6)
+        class_legend(fig, self.names, self.cols, ncol=6, y=0.06)
+        self.save(fig, "classification_maps", "classification",
+                  "Full-scene classification maps of the three baseline backbones next to the reference labels. "
+                  "Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is "
+                  "measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out "
+                  "unchanged: the run saved them with smoothing at too low a resolution to read every pixel back "
+                  "exactly, so no per-class pixel counts are given for this dataset.")
 
     # 3 ---------------------------------------------------------------- conformal prediction
     def conformal(self):
