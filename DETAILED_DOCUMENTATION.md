@@ -946,20 +946,21 @@ $$\text{NLL} = -\frac{1}{N}\sum_{i=1}^{N}\log p_i(y_i|x_i)$$
 
 ## 22. Examples Directory
 
-The `examples/` directory contains **10 pre-configured dataset suites**, each mirroring the full `Classification/` directory structure (baseline, credit, dapm, ensemble, multi_cp, sacp, data). These serve as ready-to-use templates for different remote sensing datasets:
+The `examples/` directory contains **11 benchmark dataset suites (`132 / 132` pipeline stages verified `DONE_OK`)**, each mirroring the full 12-stage `Classification/` UQ pipeline (`baseline`, `sacp`, `ensemble`, `credit`, `multi_cp`, `dapm`, `multicp_sacp`) across diverse hyperspectral, multispectral, and multi-temporal SAR scenes:
 
-| Example Suite | Description |
-|---------------|-------------|
-| `indian_pines_uncertainty_quantification` | Classic AVIRIS hyperspectral benchmark (224 bands, 16 classes) |
-| `pavia_uncertainty_quantification` | ROSIS Pavia Centre urban scene |
-| `pavia_university_uncertainty_quantification` | ROSIS Pavia University campus |
-| `6_band_uncertainty_quantification` | 6-band multispectral (template-compatible) |
-| `372_band_uncertainty_quantification` | Full hyperspectral (372 bands) |
-| `dias_uncertainty_quantification` | DIAS satellite data |
-| `hisar_3mts_uncertainty_quantification` | Hisar 3-month temporal composite |
-| `hissar_25_uncertainty_quantification` | Hisar 25-band multispectral |
-| `multispectral_uncertainty_quantification` | Generic multispectral template |
-| `planet_data_hisar_uncertainty_quantification` | PlanetScope commercial satellite data (Hisar) |
+| Example Suite | Scene / Bands / Classes | Verified v2.0 Run (`12/12 OK`) | Hugging Face Model Repository |
+|---------------|-------------------------|--------------------------------|-------------------------------|
+| `indian_pines_uncertainty_quantification` | AVIRIS ($145 \times 145$, 220 bands, 16 classes) | `CLA23_11_2026_01_04` (216 min) | [`Classification-IndianPines-Models`](https://huggingface.co/DaneshSelwal/Classification-IndianPines-Models) |
+| `multispectral_uncertainty_quantification` | ETM 108 ($330 \times 307$, 108 bands, 7 classes) | `CLA28_11_2026_19_39` (186 min) | [`Classification-ETM108-Models`](https://huggingface.co/DaneshSelwal/Classification-ETM108-Models) |
+| `pavia_university_uncertainty_quantification` | ROSIS Pavia University ($610 \times 340$, 103 bands, 9 classes) | `CLA28_11_2026_19_40` (557 min) | [`Classification-PaviaUniversity-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaUniversity-Models) |
+| `achla_multi_temporal_uncertainty_quantification` | Achla Multi-Temporal SAR ($964 \times 1028$, 32 bands, 12 classes) | `CLA28_11_2026_22_52` (391 min) | [`Classification-AchlaSAR-Models`](https://huggingface.co/DaneshSelwal/Classification-AchlaSAR-Models) |
+| `6_band_uncertainty_quantification` | 6-Band Multispectral ($330 \times 307$, 6 bands, 6 classes + Foundation Models) | `CLA29_11_2026_05_34` (275 min) | [`Classification-6Bands-Models`](https://huggingface.co/DaneshSelwal/Classification-6Bands-Models) |
+| `hissar_25_uncertainty_quantification` | Hissar-25 ($722 \times 1014$, 4 bands, 8 classes) | `CLA28_11_2026_19_42` (692 min) | [`Classification-Hissar25-Models`](https://huggingface.co/DaneshSelwal/Classification-Hissar25-Models) |
+| `372_band_uncertainty_quantification` | 372-Band Hyperspectral ($1101 \times 566$, 372 bands, 13 classes) | `CLA29_11_2026_05_08` (550 min) | [`Classification-372Band-Models`](https://huggingface.co/DaneshSelwal/Classification-372Band-Models) |
+| `dias_uncertainty_quantification` | DIAS Hyperspectral ($512 \times 512$, 65 bands, 11 classes) | `CLA30_11_2026_09_02` (1232 min) | [`Classification-DIAS-65Bands`](https://huggingface.co/DaneshSelwal/Classification-DIAS-65Bands) |
+| `pavia_uncertainty_quantification` | ROSIS Pavia Centre ($1096 \times 715$, 102 bands, 9 classes) | `CLA30_11_2026_13_49` (2415 min) | [`Classification-PaviaCentre-Models`](https://huggingface.co/DaneshSelwal/Classification-PaviaCentre-Models) |
+| `planet_data_hisar_uncertainty_quantification` | PlanetScope Hisar ($1733 \times 2647$, 4 bands, 8 classes) | `CLA06_12_2026_03_32` (2063 min) | [`Classification-PlanetHisar-Models`](https://huggingface.co/DaneshSelwal/Classification-PlanetHisar-Models) |
+| `hisar_3mts_uncertainty_quantification` | Hisar 3-Date Multi-Temporal ($1733 \times 2647$, 4 bands, 8 classes) | `CLA06_12_2026_07_16` (2032 min) | [`Classification-Hisar3-Models`](https://huggingface.co/DaneshSelwal/Classification-Hisar3-Models) |
 
 Each suite has its own `data/` subdirectory and method-specific notebooks pre-configured for that dataset's band count and class structure.
 
