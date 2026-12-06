@@ -16,7 +16,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Hissar-25](datasets/hissar-25.md) | 722×1014 | 4 | 8 | publishing… |  |  |
 | [Indian Pines](datasets/indian-pines.md) | 145×145 | 220 | 16 | 0.403 | 0.688 | 0.646 |
 | [Pavia Centre](datasets/pavia-centre.md) | 1096×715 | 102 | 9 | publishing… |  |  |
-| [Pavia University](datasets/pavia-university.md) | 610×340 | 103 | 9 | publishing… |  |  |
+| [Pavia University](datasets/pavia-university.md) | 610×340 | 103 | 9 | 0.808 | 0.951 | 0.958 |
 
 ## Conformal prediction: empirical coverage / average set size
 
@@ -34,6 +34,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Indian Pines](datasets/indian-pines.md) | Split CP | 0.947 / 6.92 | 0.957 / 12.42 | 0.955 / 9.41 |
 | [Indian Pines](datasets/indian-pines.md) | RAPS | 0.967 / 8.02 | 0.954 / 12.77 | 0.976 / 10.30 |
 | [Indian Pines](datasets/indian-pines.md) | Class-conditional CP | 0.885 / 8.81 | 0.960 / 8.29 | 0.943 / 8.73 |
+| [Pavia University](datasets/pavia-university.md) | Split CP | 0.919 / 1.45 | 0.913 / 0.96 | 0.906 / 0.94 |
+| [Pavia University](datasets/pavia-university.md) | RAPS | 0.919 / 1.38 | 0.913 / 1.00 | 0.932 / 1.02 |
+| [Pavia University](datasets/pavia-university.md) | Class-conditional CP | 0.919 / 1.48 | 0.922 / 0.99 | 0.932 / 1.55 |
 
 !!! note "Reading coverage"
     The guarantee P(y ∈ set) ≥ 0.95 assumes calibration and evaluation pixels are exchangeable. Under the spatial block split they come from different blocks, so a small shortfall below 0.95 on a scene with strong spatial structure is a genuine finding, not a bug.

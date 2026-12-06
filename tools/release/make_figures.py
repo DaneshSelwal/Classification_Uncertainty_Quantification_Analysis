@@ -132,11 +132,31 @@ def recover(path: Path | None, palette: list[str], H: int, W: int, panel: int = 
     p = np.array([rgb(c) for c in palette], dtype=np.int32)
     d = ((g[..., None, :] - p) ** 2).sum(-1)
     ok = float((d.min(-1) <= 40 ** 2).mean())
-    if ok < 0.99:
-        if not quiet:
-            print(f"  ! {path.name}: only {ok:.1%} of cells match the palette, not used")
-        return None
-    return d.argmin(-1)
+    if ok >= 0.99:
+        return d.argmin(-1)
+    if (x1 - x0) / W >= 1.5 and (y1 - y0) / H >= 1.5:
+        # the run saved the map with smoothing: cell centres on class boundaries are blends of two colours.
+        # Use, in every cell's block of image pixels, the pixel closest to a palette colour.
+        ye = np.linspace(y0, y1, H + 1).astype(int)
+        xe = np.linspace(x0, x1, W + 1).astype(int)
+        best = np.full((H, W), np.iinfo(np.int32).max)
+        idx = np.zeros((H, W), dtype=np.int64)
+        for dy in range(int(np.diff(ye).max())):
+            yy = np.minimum(ye[:-1] + dy, ye[1:] - 1)
+            for dx in range(int(np.diff(xe).max())):
+                xx = np.minimum(xe[:-1] + dx, xe[1:] - 1)
+                dd = ((a[yy][:, xx].astype(np.int32)[..., None, :] - p) ** 2).sum(-1)
+                m, k = dd.min(-1), dd.argmin(-1)
+                better = m < best
+                best[better], idx[better] = m[better], k[better]
+        ok2 = float((best <= 40 ** 2).mean())
+        if ok2 >= 0.99:
+            APPROX.append(path.name)
+            return idx
+        ok = max(ok, ok2)
+    if not quiet:
+        print(f"  ! {path.name}: only {ok:.1%} of cells match the palette, not used")
+    return None
 
 
 # ------------------------------------------------------------------ data helpers
@@ -200,7 +220,8 @@ def one(res: Path, pattern: str) -> Path | None:
 
 
 # ------------------------------------------------------------------ drawing helpers
-ASPECT = [1.0]     # height / width of the current scene, set by Report
+ASPECT = [1.0]
+APPROX: list[str] = []   # images read with the boundary-tolerant method since the last saved figure     # height / width of the current scene, set by Report
 
 
 def map_axes(n: int, extra_rows: int = 0, width: float = 12.0):
@@ -279,6 +300,13 @@ class Report:
     def save(self, fig, name: str, section: str, caption: str):
         n = len(self.figs) + 1
         fname = f"fig{n:02d}_{name}.png"
+        if name == "classification_maps":
+            self.baseline_approx = bool(APPROX)
+        if APPROX or (name == "class_area" and getattr(self, "baseline_approx", False)):
+            caption += (" The run saved these maps with smoothing, so they were read back using the purest pixel "
+                        "of each scene pixel; along class boundaries a pixel may differ from the run's map"
+                        + (" and the counts are approximate (within a few per cent)." if name == "class_area" else "."))
+            APPROX.clear()
         fig.savefig(self.out / fname)
         plt.close(fig)
         self.figs.append({"n": n, "file": fname, "section": section, "caption": caption})

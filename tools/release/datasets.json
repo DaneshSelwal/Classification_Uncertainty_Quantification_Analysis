@@ -98,7 +98,19 @@
     "run": "CLA28_11_2026_19_40",
     "kernels": [
       "sujalml/cla28-11-2026-19-40"
-    ]
+    ],
+    "class_names": [
+      "Asphalt",
+      "Meadows",
+      "Gravel",
+      "Trees",
+      "Painted metal sheets",
+      "Bare Soil",
+      "Bitumen",
+      "Self-Blocking Bricks",
+      "Shadows"
+    ],
+    "class_names_note": "Standard ROSIS Pavia University legend; per-class labelled counts in the run (6631, 18649, 2099, 3064, 1345, 5029, 1330, 3682, 947) match it exactly."
   },
   "pavia_uncertainty_quantification": {
     "slug": "pavia-centre",
