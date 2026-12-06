@@ -1,0 +1,4715 @@
+{
+ "note": "SHA-256 of every result file of this run. 'github' files are in the GitHub repo, all files are on Hugging Face.",
+ "files": [
+  {
+   "path": "executed_notebooks/00_baseline_training.ipynb",
+   "sha256": "3a95a83c53d5e8c7a2687d067cc713df0199e568f518095fcc021b1954372744",
+   "bytes": 7218234,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/01_conformal_prediction.ipynb",
+   "sha256": "4156db0e2b9c12208d673dd3cb33a3291440b6264423c8ec25cbaecbcd708c6b",
+   "bytes": 140398,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/02_sacp_spatial_conformal.ipynb",
+   "sha256": "2fd163bbc158aa096b5367fbbacfd73c65d3fe19c43614e6b9fd7d298a9d4b6f",
+   "bytes": 266720,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/03_deep_ensemble_training.ipynb",
+   "sha256": "64e6fe5d5f9d785977b2ff8101423bed0c0888e576884d7114d1606417a28607",
+   "bytes": 4106131,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/04_credit_training.ipynb",
+   "sha256": "b2c68a3c4c86fb9b891cc38e33a94443deb2b48b2b5255570391963ea9704a5e",
+   "bytes": 1318158,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/05_crede_credal_ensemble.ipynb",
+   "sha256": "c694106781a6d9a86cba7f67f160e6f7faab4248db29732096f8c0a33246e2b7",
+   "bytes": 101255,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/06_multihead_training.ipynb",
+   "sha256": "6382a418a827859185e88497b24fc7ea2c8ec0c94d8755bd61220079da00d334",
+   "bytes": 3743101,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/07_multi_cp.ipynb",
+   "sha256": "8cde316ceadd7a2def71c8e15b943a901b54593471a1623a06e4499c066aa2c4",
+   "bytes": 11096369,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/08_dapm_training.ipynb",
+   "sha256": "8fc5fe8c7582c310d1496d255f396e738880e6af668f47cd2aad3e46b74d2a2c",
+   "bytes": 2960749,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/09_dapm_uncertainty.ipynb",
+   "sha256": "59347698cd0ceed4e0b93f580762ba5712698ad1976dd7005c9942c7b8248123",
+   "bytes": 347020,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/10_dapm_conformal.ipynb",
+   "sha256": "8ddf4408dd4d0fd25fbbb74220dfe14a0afc75d567444dd79f19a8658038dc76",
+   "bytes": 152334,
+   "github": true
+  },
+  {
+   "path": "executed_notebooks/11_spatial_multi_cp.ipynb",
+   "sha256": "3043f0d0836185a6956028f7916ba6e476698f4f841b1da421d2748fcd85f6e8",
+   "bytes": 44649643,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_CreDE_spatial_maps.png",
+   "sha256": "14808f8529275b7733cf8645f87b54dfa080460610809ad806ce909e57792fee",
+   "bytes": 886496,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_binary_uncertainty.png",
+   "sha256": "d9b4e2bfb01fd45d3d39ebd18bf9f49bf3d87e13ccdea6d49c863ae81f7c8eb4",
+   "bytes": 86961,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_binary_uncertainty_clean.png",
+   "sha256": "b167bd2487248c203bf316d54930b6dc168323fe626fabe89341e7e2f3aedbcb",
+   "bytes": 16941,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_head_sweep.png",
+   "sha256": "3b3025ee49d1e070ec59a2cae3fd2c83623579d940888fa256419cdc8af528ce",
+   "bytes": 195368,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_per_class_coverage.png",
+   "sha256": "469d7512f0f8a41f928dee526ae863e44293de024c7171c976d1d12ccd681766",
+   "bytes": 132907,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_pixel_counts.png",
+   "sha256": "2ec0017fdeffc3e91509f9d755b088cfc1d46757eaddf1d3d031705cb232ff7a",
+   "bytes": 117981,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_prediction_map.png",
+   "sha256": "7f2aa7c273f28679c93c3acf08852aa290af19706b072cb747902f24f001c6dc",
+   "bytes": 139939,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_prediction_map_clean.png",
+   "sha256": "073c30eef68a41d14aba62da2c015769d3ff81593a79b7c1c55d62e72d566bab",
+   "bytes": 19783,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_RAPS_voronoi.png",
+   "sha256": "8ac825c270b136a132f0710c86d0a594afcc333734b560ba6e1af94f298ff890",
+   "bytes": 454139,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_binary_uncertainty.png",
+   "sha256": "ced15afcc35f1a03718e2ae43ab2539a343b2e9b43f1378095d1062d851d1325",
+   "bytes": 87789,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_binary_uncertainty_clean.png",
+   "sha256": "933609a60f9914f5861cbb8e5d5f3806f66b775770a5c59d39977b0f86352c1b",
+   "bytes": 17440,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_head_sweep.png",
+   "sha256": "f58924e6374864abebab280ae57393ae015cef5b7d4a96899e8e44d553c680b7",
+   "bytes": 182063,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_per_class_coverage.png",
+   "sha256": "af81ed2987160b056ad161c9f4dff924e1f86cab280eb999542cf51c0091797d",
+   "bytes": 131479,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_pixel_counts.png",
+   "sha256": "1fb301f70ef54a0821295cd129c7401dda969fc88328a4eaece2c484ef96907f",
+   "bytes": 112572,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_prediction_map.png",
+   "sha256": "52847834203231b4b5e81b0781637ad0bd2cc897353e32af000739ec1120d898",
+   "bytes": 144855,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_prediction_map_clean.png",
+   "sha256": "66db4b057b36eada97ed4c47bde1bf42c9936d7861c6db6c167e4754e1592a60",
+   "bytes": 21542,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_SAPS_voronoi.png",
+   "sha256": "b46e9d571bd7c31bbcd00fff79b3cdf8fe74993a462841776164f968805cdb99",
+   "bytes": 385291,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_accuracy_loss_curve.png",
+   "sha256": "07b1a463bc58b5518d64572cd24dda382de717f59e9e089c4c5d4ed4034e11c8",
+   "bytes": 114872,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_lr_schedule.png",
+   "sha256": "1469454915c805476636790ad44217408b9c2eed550d245d57fbd9292a7cafb8",
+   "bytes": 34716,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_MultiHead_performance_measures.png",
+   "sha256": "28b0efac2f8656df885b7c021fa7d01a13616552c3bcaee9faa8d27c4da7d33a",
+   "bytes": 104156,
+   "github": true
+  },
+  {
+   "path": "figures/AlexNet_CNN_training_curves.png",
+   "sha256": "77ba6abfe4d4a880b5dc56f36024987137af93a117e81bbce745ecfd459c4d36",
+   "bytes": 174405,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_CreDE_spatial_maps.png",
+   "sha256": "034513b5b66a2aec77829ee6e6c7f735c861ad3e8a81037758c391c65d733660",
+   "bytes": 900360,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_binary_uncertainty.png",
+   "sha256": "0042d796fd0bf2835075e9302d470e32758bd18a6551631c771d1f5c2914d7cb",
+   "bytes": 94930,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_binary_uncertainty_clean.png",
+   "sha256": "ca6d27d45fa063f6e1680c714212ebbae311490f3877ba7e20257034272f1559",
+   "bytes": 23171,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_head_sweep.png",
+   "sha256": "72335be165558a334ccb2a5daa1db40674c0cda9b05c89fddea35285e5fc4405",
+   "bytes": 178965,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_per_class_coverage.png",
+   "sha256": "531d98df9438650a8a5a180f2091d274cba49915a915171974feb1b2d078eabd",
+   "bytes": 127423,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_pixel_counts.png",
+   "sha256": "b34b32efa6cbef906fc1d587a149943231d422501b4935db947575447269902f",
+   "bytes": 129337,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_prediction_map.png",
+   "sha256": "f3359fead01ef2972adfcdf9c69f5c87605050b01afc465536fb157c9a5c85af",
+   "bytes": 167039,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_prediction_map_clean.png",
+   "sha256": "c7598003427c50a16f3025396f8fb297b5146160ffe3d63c60402f862ffdd11d",
+   "bytes": 33039,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_RAPS_voronoi.png",
+   "sha256": "4f94ddc8f74a4f63f8e11be73e9f52eb907103a6135d92279fcbd057ef4cfd72",
+   "bytes": 477421,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_binary_uncertainty.png",
+   "sha256": "a032ac68f7734e1e9d08d99280a8039944b92bdce6261f3af9f5f9e8133d2844",
+   "bytes": 88329,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_binary_uncertainty_clean.png",
+   "sha256": "c1e87e9695ceb303c960e2a1701d505ddb3ef2c3753251b65e5191473b53a2c4",
+   "bytes": 19685,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_head_sweep.png",
+   "sha256": "d8396668b2a0c3d985bae382671b871b699b166efd69d022af183ead1249df3f",
+   "bytes": 162665,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_per_class_coverage.png",
+   "sha256": "cfce4b348d308a580dcb64ab4be551527fc9355cd0bc7897abc3865b99800868",
+   "bytes": 131772,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_pixel_counts.png",
+   "sha256": "05d37e35590adc742770de7660806dee72c706ba1a65737ecd9ed1c8a1849e39",
+   "bytes": 116592,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_prediction_map.png",
+   "sha256": "2555b33cc11306b4ff1db68902584deec64b14aef05b96ecdd234f11c63330a4",
+   "bytes": 154866,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_prediction_map_clean.png",
+   "sha256": "6f3392469b0770267b510625cc180f9ae488a370c5118a041db6b780eac26424",
+   "bytes": 26879,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_SAPS_voronoi.png",
+   "sha256": "e8be95bacbbf75ee56e0e9fa9e2b29d3a19782e75caea0fe9dc3346568e13390",
+   "bytes": 420402,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_accuracy_loss_curve.png",
+   "sha256": "80892df42a16a91247f2773e3677e780d6f82256d501fa69852d6e28f587a825",
+   "bytes": 111333,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_lr_schedule.png",
+   "sha256": "a24ba8930373275c8a5bc3d860a66a7748a4364f1c37d903e954adcbd79b5f86",
+   "bytes": 35261,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_MultiHead_performance_measures.png",
+   "sha256": "51654a4e252f9c9307a0acb3bac78f00c68af2e3a362744edfd36bb41a03bc87",
+   "bytes": 122354,
+   "github": true
+  },
+  {
+   "path": "figures/GFNet_training_curves.png",
+   "sha256": "bf93988b8bf1b335b5c0abb5eff02caec6b492ca5342c9f9914ab4b6eff9190e",
+   "bytes": 139347,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_CreDE_spatial_maps.png",
+   "sha256": "dd11cd19ecf79df598e8b9db6b5c059cecdf47d75b0e1e7a5f6fa25d5d5e7a00",
+   "bytes": 964107,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_binary_uncertainty.png",
+   "sha256": "e7761268a71c79b3503d9a83f7e8725cc87f0760f7f1a5e8ced5d2d6c87d7e19",
+   "bytes": 83737,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_binary_uncertainty_clean.png",
+   "sha256": "2f664cc1f7c8bca5051804a6ab4030d6af3b83532eb5779634692d8595f720b3",
+   "bytes": 16894,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_head_sweep.png",
+   "sha256": "698c54ecc10e5bf54049ad398e22e1810a7e84e30f94b8b158acac8629ba4ab6",
+   "bytes": 189547,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_per_class_coverage.png",
+   "sha256": "f09ef2a786dad4a5ff5ffe64a7948e662d4d9e7901f4847503c2b85a5ce03339",
+   "bytes": 130586,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_pixel_counts.png",
+   "sha256": "861bed36f7fe060598bdf278f064f226f16a1dd8bf0607dbb0dd9c4eaa6af95e",
+   "bytes": 116739,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_prediction_map.png",
+   "sha256": "c09b637bad4271ecf93e0a6994ebc175b756a60fbe45119422716c211e93ccc4",
+   "bytes": 139712,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_prediction_map_clean.png",
+   "sha256": "99c4f04c37fb1af84808e3b00da1940639e9c19cf4a8884874378c8c0589ee66",
+   "bytes": 20996,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_RAPS_voronoi.png",
+   "sha256": "6fc9697f4ae8ec53df4c596728ba872e47d855f3d20d136ea239922e8e724f81",
+   "bytes": 485222,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_binary_uncertainty.png",
+   "sha256": "308ca177bffce3247f1b2630aa26922abeb90470969f451cf6addee08493483c",
+   "bytes": 86709,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_binary_uncertainty_clean.png",
+   "sha256": "d01b5a033f5f037302ecde1a495bfb76ba057506f7a3706fe552202ff8281705",
+   "bytes": 18578,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_head_sweep.png",
+   "sha256": "78fa765bf6d2578a8e168e6fa2cf939c7d01bdb677898bf7c0b7d2dbafe404f8",
+   "bytes": 181320,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_per_class_coverage.png",
+   "sha256": "23c22ac06f47cf2e098730b4f837a7dd1e7d5d0a7818ff272ec1002e20e2bfcc",
+   "bytes": 132287,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_pixel_counts.png",
+   "sha256": "3359c14f98a2984abbed01962ebd464526bb10bc526c46615df48f1debab5394",
+   "bytes": 110047,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_prediction_map.png",
+   "sha256": "ba37eaedf91941048874a23b2df7e671f829a25b00439d9085c6d1085a6a819e",
+   "bytes": 145100,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_prediction_map_clean.png",
+   "sha256": "ed6d0c80f6e48ef61592c7cfb58056439141f8d28a8cad5ae4b99be963d436a5",
+   "bytes": 23471,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_SAPS_voronoi.png",
+   "sha256": "6708e6ef4fe6a9792e9634894207153e33a17c0328524aef651015fe54b99de6",
+   "bytes": 468547,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_accuracy_loss_curve.png",
+   "sha256": "bba5043a649d1622f6ba40b80c85db6df70932b075b44d8d0858885f5906b451",
+   "bytes": 131914,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_lr_schedule.png",
+   "sha256": "88cfdc93748c52a98f1859630cd799b641577f5617aa0d4d879c2d0ce2403260",
+   "bytes": 34926,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_MultiHead_performance_measures.png",
+   "sha256": "1fb342cf83a5ce6d1c0660e7435b195b439dae436719f27e6567e7b00034955e",
+   "bytes": 100923,
+   "github": true
+  },
+  {
+   "path": "figures/ViT_UNet_training_curves.png",
+   "sha256": "a1eb404c8770e375b6d4017cc6138cbd20a48025f8b46aca8bae96e528a82b84",
+   "bytes": 139399,
+   "github": true
+  },
+  {
+   "path": "figures/combined_initial_classification_overview.png",
+   "sha256": "8e963661b92bf4e75ee7941674bf7017639489cc711581937992f5c9cc5849d1",
+   "bytes": 323083,
+   "github": true
+  },
+  {
+   "path": "figures/confusion_matrices_side_by_side.png",
+   "sha256": "57eb3f11847f36ffb698366bb7157a34246743a5094b0e85e9b879400d53b401",
+   "bytes": 158810,
+   "github": true
+  },
+  {
+   "path": "figures/credit/results/AlexNet_CNN_CREDIT_spatial_maps.png",
+   "sha256": "b942ac4ad35ea10f7cf5673cbeb5d4388e941addb6d60141fd96cd8fc5b1759c",
+   "bytes": 861186,
+   "github": true
+  },
+  {
+   "path": "figures/credit/results/GFNet_CREDIT_spatial_maps.png",
+   "sha256": "74d8b3b07debb0f9e069400ba8463449a5bb3da766f91d4833db4310ff1ae061",
+   "bytes": 826252,
+   "github": true
+  },
+  {
+   "path": "figures/credit/results/ViT_UNet_CREDIT_spatial_maps.png",
+   "sha256": "17d132813e5309f8a25553761d107ffb84adb16d329e7f3e79351050f6fa6259",
+   "bytes": 883175,
+   "github": true
+  },
+  {
+   "path": "figures/credit/results/credit_confusion_matrices.png",
+   "sha256": "d850850ad931157d77bf639435888930292706499cd97febcaaeaa571290b0b1",
+   "bytes": 166139,
+   "github": true
+  },
+  {
+   "path": "figures/model_comparison_metrics.png",
+   "sha256": "d60560cedb024fae6ee7383f6736b9551aaa98c3e2d59ee8597119c71c3ff7a7",
+   "bytes": 272644,
+   "github": true
+  },
+  {
+   "path": "figures/models/AlexNet_CNN_classification.png",
+   "sha256": "e7cd7ad69c29e1e17e71404cfe303050dfa94a3a198b6239f1f92bc2fb2713d0",
+   "bytes": 61323,
+   "github": true
+  },
+  {
+   "path": "figures/models/GFNet_classification.png",
+   "sha256": "3b1054f773486720b01ffaa2b666b56630e30137b278b3c8b7b94b3496ab7230",
+   "bytes": 52024,
+   "github": true
+  },
+  {
+   "path": "figures/models/ViT_UNet_classification.png",
+   "sha256": "9830ef769b8863e17c6b6b6d414fbe4177acfe7191dbc20643c0f982bffa2975",
+   "bytes": 53325,
+   "github": true
+  },
+  {
+   "path": "figures/models/combined_initial_classification_overview.png",
+   "sha256": "78aa4381bab6b9780c448c0fadfbad37be97bc9073cf0ce2b7b4cda479d88963",
+   "bytes": 331532,
+   "github": true
+  },
+  {
+   "path": "figures/models/confusion_matrices_normalized.png",
+   "sha256": "14f835b027c7ca8166350dfe813403a6130e8a5ef3f89b0e622dbdbad3fd44d8",
+   "bytes": 139252,
+   "github": true
+  },
+  {
+   "path": "figures/models/confusion_matrices_raw.png",
+   "sha256": "2b2cb17aae3f8c3428c3a11ab29ff43fb1c05f77e99f01580f70cba9c23dc746",
+   "bytes": 128406,
+   "github": true
+  },
+  {
+   "path": "figures/models/ground_truth_label_map.png",
+   "sha256": "d7668b474bb42e726c30ddd013ba122b56ba71924d7f26fe659efdb63a2206e1",
+   "bytes": 30449,
+   "github": true
+  },
+  {
+   "path": "figures/models/model_comparison_bars.png",
+   "sha256": "797924f34bbfe900b0b60e59927573e48c633224b092dff45d6c1d9183e79a95",
+   "bytes": 64934,
+   "github": true
+  },
+  {
+   "path": "figures/models/per_class_accuracy.png",
+   "sha256": "df21aa7ace930f7c2c4b7b0fe00bf8584f3df92d5c28463661bc66cbd9024f66",
+   "bytes": 74713,
+   "github": true
+  },
+  {
+   "path": "figures/models/scene_rgb.png",
+   "sha256": "0b12a4b2dd97b289a60fea72dfed3ebe00d132288e02e188f2c595c77618cfc9",
+   "bytes": 123787,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell35_1.png",
+   "sha256": "4b7f623742d4b59e97b147c46079647ee58a46e4bfe97cd571120861ae468d0c",
+   "bytes": 105798,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell35_2.png",
+   "sha256": "975d8b7579f07127cb8d8e26595c233d2b03218d8b4e78f59b6ced962d8e4e83",
+   "bytes": 61711,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell35_3.png",
+   "sha256": "d745487e43e17ab75eca179c8241737098ba815dff9297c2a990a6a15149c6a6",
+   "bytes": 68587,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell37_1.png",
+   "sha256": "e94048c8d31c85d463105db19b7ed783d83f2e2cab439d981d5f04284cd5157e",
+   "bytes": 64364,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell39_1.png",
+   "sha256": "0969595de5b7de6f8fb5494cd140f683ef97a483d13d290555c0ac2a9ce8f26b",
+   "bytes": 28526,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell39_2.png",
+   "sha256": "baa3c28aedee2033fb01c86a7f82bca133bda49fd9dc7110d97fe0990d11360d",
+   "bytes": 60284,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/00_baseline_training/cell44_1.png",
+   "sha256": "b4cc2b4c6c66392dd6ba035cbe5a90cd6145d87a1c7a576b9429e99f6e59c721",
+   "bytes": 1033644,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/02_sacp_spatial_conformal/cell39_1.png",
+   "sha256": "5175c407ad2ecda3f413ea898d5bb2be97b5d77f47ecf22aa492acc1c911ff4d",
+   "bytes": 93833,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell12_1.png",
+   "sha256": "a02c3fdc6c5502b1fc71bca5e7f90968cb82372d8a77df44252a7a064aecbe4d",
+   "bytes": 22422,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_1.png",
+   "sha256": "1469454915c805476636790ad44217408b9c2eed550d245d57fbd9292a7cafb8",
+   "bytes": 34716,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_2.png",
+   "sha256": "07b1a463bc58b5518d64572cd24dda382de717f59e9e089c4c5d4ed4034e11c8",
+   "bytes": 114872,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_3.png",
+   "sha256": "28b0efac2f8656df885b7c021fa7d01a13616552c3bcaee9faa8d27c4da7d33a",
+   "bytes": 104156,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_4.png",
+   "sha256": "a24ba8930373275c8a5bc3d860a66a7748a4364f1c37d903e954adcbd79b5f86",
+   "bytes": 35261,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_5.png",
+   "sha256": "80892df42a16a91247f2773e3677e780d6f82256d501fa69852d6e28f587a825",
+   "bytes": 111333,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_6.png",
+   "sha256": "51654a4e252f9c9307a0acb3bac78f00c68af2e3a362744edfd36bb41a03bc87",
+   "bytes": 122354,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_7.png",
+   "sha256": "88cfdc93748c52a98f1859630cd799b641577f5617aa0d4d879c2d0ce2403260",
+   "bytes": 34926,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_8.png",
+   "sha256": "bba5043a649d1622f6ba40b80c85db6df70932b075b44d8d0858885f5906b451",
+   "bytes": 131914,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/06_multihead_training/cell44_9.png",
+   "sha256": "1fb342cf83a5ce6d1c0660e7435b195b439dae436719f27e6567e7b00034955e",
+   "bytes": 100923,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_1.png",
+   "sha256": "70fb657a47d6df3aa3f6286646d6de931f89e7060b8665b0ca7aed9646135a66",
+   "bytes": 78603,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_10.png",
+   "sha256": "06bd446f3717c798d0f2d608e0a08d6f9ebca49650c9fff94ab922efe702cf54",
+   "bytes": 505915,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_11.png",
+   "sha256": "a7c0fa5fb683ee1dc08387105e9ad5cec1ca51f0608fc9c16dc8d6e30153c1bb",
+   "bytes": 42876,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_12.png",
+   "sha256": "ad8f13975cb652e656834da94ad15abddd4d3f682386b7b11176df4b90b42810",
+   "bytes": 133082,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_13.png",
+   "sha256": "0a0c0849d4f29ac544e90e7bfa5e0c3d2be9ce91cc0dea0d8f6eab47f05b9a5b",
+   "bytes": 71786,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_14.png",
+   "sha256": "f84f72d170b4eb492ddd13b70b6c291e2927f7eaf5eff75fa7711e16a6b82efb",
+   "bytes": 51653,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_15.png",
+   "sha256": "16ff45fdb8d54f906d79d76e52dae270797d2dfca79c56224dc338fbc1fa3dc1",
+   "bytes": 609881,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_16.png",
+   "sha256": "0511145f9089ea0b05bba65f2126999d38835b4663bd8e22466ba7fcde0e7daa",
+   "bytes": 751755,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_17.png",
+   "sha256": "013334ee1a8948d1db9c302e35b26597bdb737ddcc910d721acf7fcf774244c7",
+   "bytes": 49149,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_18.png",
+   "sha256": "df36dcff8b4307badda943d9f25def544bbb2a9f3118d5a9d5f6f07461f31dbe",
+   "bytes": 163328,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_19.png",
+   "sha256": "cedf56376f4341d840bc1c481db5e8f88d2ec8fe2610b618f013a723d1c88964",
+   "bytes": 65519,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_2.png",
+   "sha256": "4ed0171f4ebc6477a2d99835cfd0180b29d8d7d1934d42bcd591072c32a4680b",
+   "bytes": 52617,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_20.png",
+   "sha256": "3ac79e6bde1483e8ab8c43e11d37ee9b97e0c211b49aeae2ac8885b7e59c8614",
+   "bytes": 52609,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_21.png",
+   "sha256": "c34852c1f33b8d9a7ac8cd0c21b0f30663512a668a213ca3d2a66f2990b5e1c3",
+   "bytes": 481466,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_22.png",
+   "sha256": "502b4cf102af58b3894832805e05478768f373141b9e9a2ec08277952b389ea9",
+   "bytes": 595982,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_23.png",
+   "sha256": "5677396d8d8e354d0173875fd539ec2d0217277b468244ae77be6c24c40d1b73",
+   "bytes": 44300,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_24.png",
+   "sha256": "04c363160cb6f32a8750dae34aace8078230be74e9958833772852369e98403e",
+   "bytes": 143306,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_25.png",
+   "sha256": "81569f41a1b3c81fb532cc96389c4d8546053f099c9456799498a31d771364c9",
+   "bytes": 74466,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_26.png",
+   "sha256": "a2c34cbb37f4ee8f7b4e4f1cca0f2872a9779ef077f5cc93f32e426581b464d5",
+   "bytes": 52259,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_27.png",
+   "sha256": "bdfd733905ee0ed24b0314a7697d1e670d473337df62a72624196b8a5293b31b",
+   "bytes": 439431,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_28.png",
+   "sha256": "2b26b48cc85b5bc09319feadff633762a292ed7a6daa76f9ce095d4f41546600",
+   "bytes": 492755,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_29.png",
+   "sha256": "936a9d1fcf44a2c46a7caba1adbfdf04378b10f1f8a5ae2b591d6b342164d344",
+   "bytes": 44651,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_3.png",
+   "sha256": "f0e37331f178a44a5efb70cc7cff659af3d7f4bdbbbae1cb3c61bdb236ed0665",
+   "bytes": 446500,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_30.png",
+   "sha256": "a5c30cd186d932084c5379dd68afefbfad90116072239416268a8c9f3d07be49",
+   "bytes": 164648,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_31.png",
+   "sha256": "d3f7f7bee0089a5711052c24ba8ded5403560427ccf776846f4efe02380409dd",
+   "bytes": 73508,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_32.png",
+   "sha256": "d84a3f2f6802349da99983af8b4e24cd4945691470f195130d81b81c3ac4aeb2",
+   "bytes": 53224,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_33.png",
+   "sha256": "d644c5c558318cc98ef93d604f22039731a3119bac02865a90a67effbbd65cd5",
+   "bytes": 475939,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_34.png",
+   "sha256": "a2594194be0b6c2887fca602f0051783626779230bc7799881dbc4de300d9db4",
+   "bytes": 560379,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_35.png",
+   "sha256": "278d154bd32a0e9bf73e606733f0f0c4826a646399d3fbeb72111bd42bea2f6a",
+   "bytes": 42154,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_36.png",
+   "sha256": "496ac805295945aac7ac3a3b142aca09e471def6c89bd25baa6a478827dc2548",
+   "bytes": 158938,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_4.png",
+   "sha256": "91f467941bd7408f6dd14022ffeccdd93c584a122b9aac7d0625638e156f4af8",
+   "bytes": 474763,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_5.png",
+   "sha256": "00ffcfa47fc7cff449fbd2adc776c79a6ff5c0eaf5b21520baf1f94524e817b0",
+   "bytes": 44908,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_6.png",
+   "sha256": "8cef53ffd670d39fafb0bffce144b06a7ae59d4152757a11daa5a23c6056a7c1",
+   "bytes": 156152,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_7.png",
+   "sha256": "008f8327b8f947efc7fe41e8bdf5c141ac7da786bbe429fb7faa56eeef96fff4",
+   "bytes": 72524,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_8.png",
+   "sha256": "9f93b82b0264fe227631e16a9f32bd84f88bcb2058b55a326314148c4d533802",
+   "bytes": 53171,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/07_multi_cp/cell32_9.png",
+   "sha256": "c69ea40d1f29de17736d5355271867183e29d70f3be839da1680e985c3696647",
+   "bytes": 440844,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/08_dapm_training/cell30_1.png",
+   "sha256": "cfac2bfe3369144e10d0db338957d18f7a696217b1f0d604ad93479d353b2749",
+   "bytes": 44988,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/08_dapm_training/cell38_1.png",
+   "sha256": "c30adcebb490fbe6da24bdc0e9e458f03a5ba90a4586f1d81d75819163e3b8e3",
+   "bytes": 81372,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/08_dapm_training/cell40_1.png",
+   "sha256": "732af4cf4490d9f4f68ade7aef530af3c676ced298c1d34fd0d029e3b0842a23",
+   "bytes": 83484,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/08_dapm_training/cell42_1.png",
+   "sha256": "88aff6ab91588a0c206c15af4393ac45cd3399febae83b1f4e3ad899dfc51e8d",
+   "bytes": 48333,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/08_dapm_training/cell44_1.png",
+   "sha256": "6c6074d63d8af0ebb70a55e0efdbc34eed831da6c6d2c0741758adbf2ad963d4",
+   "bytes": 38943,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/08_dapm_training/cell46_1.png",
+   "sha256": "0348c3aee8e1b1a696b9630e5d11cd2ed71bc8afb9f780c00bb2d2736bfcb872",
+   "bytes": 427493,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/09_dapm_uncertainty/cell27_1.png",
+   "sha256": "2c103745a95afee250c1b33b370f249d9b591750148e475cbe6aa01f912be6f9",
+   "bytes": 72012,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/09_dapm_uncertainty/cell27_2.png",
+   "sha256": "33cb2a5f061572cf6566c3c8064a07d5cdf0614086d10d37fbe12c0cd76ed904",
+   "bytes": 29399,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/09_dapm_uncertainty/cell27_3.png",
+   "sha256": "4e736b5440023860f18babfa84df6053a7399a4a3700c0e70933a797c9581f0b",
+   "bytes": 34631,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_1.png",
+   "sha256": "5c178b30f970dc0f624660a893dabd0066ff9ad3b1e9adc551dfac3758414256",
+   "bytes": 59888,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_10.png",
+   "sha256": "7fbe5f128e5619d97572320295a46e7c251dd8df67e82f96b6b85ee160fdef57",
+   "bytes": 542378,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_100.png",
+   "sha256": "32e0787a939a6d08e909d68289057dfa95e3af3edf62f876cb704d134844f93e",
+   "bytes": 537430,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_101.png",
+   "sha256": "ba2c24db58878d4e7461673c3dc959876818974a810ac6aaace089c8a19e4e98",
+   "bytes": 37183,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_102.png",
+   "sha256": "7b9d09554ddd1e5c141d06bd0bada692935b1a0b1ff9f75cff8cd67a3650cac5",
+   "bytes": 151905,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_103.png",
+   "sha256": "eb91377dddeb9ef87fadb55489a7b7335eed5994a4025d4f00bff3b98e63449d",
+   "bytes": 62842,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_104.png",
+   "sha256": "47594a39e154d592e1385d715b6bdbd4e0ebcc0d33aa2a5b9ba43d7e7b3773a6",
+   "bytes": 38847,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_105.png",
+   "sha256": "20f0dbacaba61090bd93b5a6af24ebdcc05a1325779ac765155f4140acb2003e",
+   "bytes": 492112,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_106.png",
+   "sha256": "bc24bc3f5826d26fa22ea2cd0c8aeb0e947ce079e6aa026314c41566c0c2299a",
+   "bytes": 584170,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_107.png",
+   "sha256": "1c4e561d38b928fa750fa7cff3d96cba8f4f7aadbca258197a444301c18a44ce",
+   "bytes": 32088,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_108.png",
+   "sha256": "35cf093f55652c0c3cf8a38cf395ea54e2bb20548ad7738aa3c7342ab283f065",
+   "bytes": 142484,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_109.png",
+   "sha256": "f172ebf84a088b94095b32ce23aa399c52d5406b5c3fc4f248025884eaf93214",
+   "bytes": 63218,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_11.png",
+   "sha256": "74fa0a3f5ee3845d316200ea4ac234bfb5652ece721b32c19e821d8f5d31338e",
+   "bytes": 34673,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_110.png",
+   "sha256": "26952bdfc567a083c39a79e4efdb351cf8191a62aab56fa9d99ab8e0c2121390",
+   "bytes": 38474,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_111.png",
+   "sha256": "eaeb8eabff1c01e6e8936d946c861055d244576c0ecbee792f68c0e27814d431",
+   "bytes": 478841,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_112.png",
+   "sha256": "e97fef297984acb04df89c5d2a2ea98abe60fdeb4dd33530009ba1ff8ce87181",
+   "bytes": 721008,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_113.png",
+   "sha256": "6778525150e1f86a959b599f968e190d325713e182c844ef83d4fe5b784744f3",
+   "bytes": 40299,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_114.png",
+   "sha256": "f6b91f6018db2359da83cf558befaa864bff2011d1b79691a91f4d6dd8ccaba4",
+   "bytes": 152331,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_115.png",
+   "sha256": "e2a6d1076220b08131ff2ca908de9546ef9c0f3a1104967a1ca65200efca9286",
+   "bytes": 59411,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_116.png",
+   "sha256": "bd333fc2bdc792d721459202c4b85bca4b1613d56d18fe8f508d7f2e764d162b",
+   "bytes": 39341,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_117.png",
+   "sha256": "bbbf0d3bbe2a3b71f9f62efb06a7b19c12fd6ebfaff344867a3da88d5a97c0c2",
+   "bytes": 489787,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_118.png",
+   "sha256": "94cc5937332feac848ead64562c84bf2e9ad028c545c5c51b01ca9ad37c65030",
+   "bytes": 706191,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_119.png",
+   "sha256": "40020a3f91eed04e7746797454d0643782c869d81dc5788baf25d1e4c2bee0b8",
+   "bytes": 39944,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_12.png",
+   "sha256": "32a9662236c583f2052a38a1ef470ec134a5225ae5a5a3f8d7451c6f9152b933",
+   "bytes": 129972,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_120.png",
+   "sha256": "8849f9a6501b944070496c09e489a33f1946f887bc04cdbcfc137c76cd5b423f",
+   "bytes": 131194,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_121.png",
+   "sha256": "8200c1ab47bb309cc7889e78d6f56f1c5e0d30dc3d32d1d5f7bc01161a75deef",
+   "bytes": 53112,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_122.png",
+   "sha256": "74e46574a16ef8fb23e54ead30d60eda93ce2e9e8e155a7bb4d53ea317b3230e",
+   "bytes": 38198,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_123.png",
+   "sha256": "7cfb9909ab06699ebbba21feb518472857f8531109f097d9a260bd47a0bc5aca",
+   "bytes": 624851,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_124.png",
+   "sha256": "db3762f6ab16afcbefe0c72aeeecd57b6d346b4ecc5ec49eb5f912507a1174a9",
+   "bytes": 1008556,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_125.png",
+   "sha256": "6e75a32f68ac5a7b2d4f80692f5db8e4bbe9e0930c474f140ab11f3a1bede9c9",
+   "bytes": 41415,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_126.png",
+   "sha256": "097b985752c3e56fc357d557f44a4952c4f4c164ef85aa91927e8b2ba536777d",
+   "bytes": 153711,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_127.png",
+   "sha256": "0b887815c44f283374b8391e4b5f6ff3a74e9c666241a78f5a08253f8443e733",
+   "bytes": 51647,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_128.png",
+   "sha256": "aab2d649934978bdca40aff27a0272148a3c36a53785628ef9723c8129d57e96",
+   "bytes": 39103,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_129.png",
+   "sha256": "b47d1b797221478e6086037da0b435e58237aacf3ab0c494ad5a513e0bfff8be",
+   "bytes": 397816,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_13.png",
+   "sha256": "a2a108ed67d961c4747c0b38400520c93a7bda9b9c8bb338863f670e343ee78c",
+   "bytes": 56759,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_130.png",
+   "sha256": "a47139155b7042450edb12e00055a98266c20c60802dccd57fd3b5f22a13b8eb",
+   "bytes": 539066,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_131.png",
+   "sha256": "e94197d9511bcef1b50875bbdd495ab11ded0cf58d42ee6675567e211d354c4f",
+   "bytes": 43052,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_132.png",
+   "sha256": "0c930fb975134e9251758198bc862e1aadb1da86dd6b0ec9904bb871cb65ef12",
+   "bytes": 145540,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_133.png",
+   "sha256": "57d3f40f275ab61f30d6636ee877fe21246791bee92b69c6159577902c39b718",
+   "bytes": 56464,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_134.png",
+   "sha256": "de247b36ccc91bd4d1b34e41ca471437c010c984bd649590d1333a8c081a6a18",
+   "bytes": 38700,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_135.png",
+   "sha256": "539e077822a801b45e0defa92e0a7ea6a335494987e1a99ed5802489349ec481",
+   "bytes": 538918,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_136.png",
+   "sha256": "1e9f45928ba0829f2434c566b54adfe0da2665ca325bbbba3db8d6a2c271051f",
+   "bytes": 552844,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_137.png",
+   "sha256": "6cef7875360729b6c5526ec1aa00e3ab3614897dcfef47d9321819b0b1017d57",
+   "bytes": 37229,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_138.png",
+   "sha256": "0b73aa597efd56ab7d4546e73d551d3776a39de7400b525c2b39d67dbea731d6",
+   "bytes": 153884,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_139.png",
+   "sha256": "957b3e3464ed44d9fd2a28d77af8edf8ba8e0a5a73908e9bb6bf47c14939321f",
+   "bytes": 67539,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_14.png",
+   "sha256": "ea912922472dfdb1b0a2a40732de640ddf17bde0bbe72811299c7425b53fdb74",
+   "bytes": 38539,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_140.png",
+   "sha256": "d7cadc9a85565b35d9fbd756931529baa94ce3fe9eca7b0b921121a99140d523",
+   "bytes": 39258,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_141.png",
+   "sha256": "21ece14b408e995b17a6a04b2612acee03367834e4e7cd7cd1214fd2f6dffb5d",
+   "bytes": 487970,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_142.png",
+   "sha256": "e4869fd0ae70dcf2f2b9f3b144fa7035bcb4612b3a91ee22aacc0f3e0e08b47d",
+   "bytes": 578552,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_143.png",
+   "sha256": "a5222c6b0ece37730dc268a83ab5d04ef2c36b5e57b48ad116aac6adfc5895ec",
+   "bytes": 34057,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_144.png",
+   "sha256": "38163c0238a86457a450f690b4821780a4f5a77805a97f0e84ad147213b5129c",
+   "bytes": 144623,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_15.png",
+   "sha256": "4102cbe8a3768d18a4217bc15ee23520aca5f96b92a4f4ffceacc732558b9733",
+   "bytes": 662405,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_16.png",
+   "sha256": "c596927866f748cabc0d540aadedccb97e030530de076dc0347e765ed62918ac",
+   "bytes": 787252,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_17.png",
+   "sha256": "747b6f840cbd070aab8a5bd0c607525a5084925cba012e4c42c077c8e421ed91",
+   "bytes": 39200,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_18.png",
+   "sha256": "87a36764894ee270958dd0741ae838497a508e307ed0b9c6c50cfb75cf2b030d",
+   "bytes": 147786,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_19.png",
+   "sha256": "68ff971985ed3fd998da256cffed3c6f82b24a3462c164cbfbdf8c3f5fc46e33",
+   "bytes": 52779,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_2.png",
+   "sha256": "4cd031c921a5e297def02c4e0c6b540547a1f321a80f324bd0db62fca7eaca1c",
+   "bytes": 38493,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_20.png",
+   "sha256": "f1944f573e7cc62556f4c15570506604067b062ddd1af1f4a733d802163d28b0",
+   "bytes": 39727,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_21.png",
+   "sha256": "842e4476e0aad351938fbd5ac8b34ed6c1a25977d6b953fe78ec9ee56497a802",
+   "bytes": 328120,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_22.png",
+   "sha256": "31fe3e342efab9cbd64b398288c4293fdb36210c006ed4ed9d9c2db1d997f6c4",
+   "bytes": 546443,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_23.png",
+   "sha256": "97d281ebdff5e0f6e7bfc1c82ec5c31b6f4d678a1c12cf9758e6533747b4b7d5",
+   "bytes": 43135,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_24.png",
+   "sha256": "6fd97a648dc7cebe0927ebdbd58a3a959863903247029ed645d5cb0b466afb02",
+   "bytes": 135894,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_25.png",
+   "sha256": "27904a1ca218b063fd14a53af5a8018bf46becef7ddd01f41f3168109d7b15fd",
+   "bytes": 61450,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_26.png",
+   "sha256": "d0dbfdff04220f808362e2c5b1ea151efb919535bdf6336f587169c6263de8f7",
+   "bytes": 38239,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_27.png",
+   "sha256": "08642758b899348cbed95361cea28153e52df0d3d7458918230e6cd6c249b104",
+   "bytes": 432243,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_28.png",
+   "sha256": "53c46b8170b97d523d6af304bfc9dc9ed913f765afb3eeee5275a9d7467756fd",
+   "bytes": 443014,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_29.png",
+   "sha256": "1e37d52000b6ad6aa6da94332967c60a682690f3b127e42493db41333ce169a7",
+   "bytes": 35809,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_3.png",
+   "sha256": "9065d7955ace1506fe237c878b4f0d9b570703b640ff6d1f73d74b4232aa8d79",
+   "bytes": 478440,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_30.png",
+   "sha256": "4279a7ed9c55651186c2beaceca492cf29b2c8d53716181219093a580198c13e",
+   "bytes": 154539,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_31.png",
+   "sha256": "ff00396abea9ce500764c791aff666511dd623b21d65d0327534c269f36833cb",
+   "bytes": 64676,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_32.png",
+   "sha256": "0822d2cee6c390e51944a8ab6a35edd0f919b113d04e917cb3a9ba62c661f588",
+   "bytes": 39294,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_33.png",
+   "sha256": "0d7f1a733f6646fa618690fab3ebff98b4d6e30d376ecda14f94be29133166a3",
+   "bytes": 462473,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_34.png",
+   "sha256": "ce90302b090e2a82ac524a4f7454469806fc1b859162a214812604c5d3b1044f",
+   "bytes": 538338,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_35.png",
+   "sha256": "ef10a5cb7bf38e724fb9df6ffdc64b8da7534f8f166310c1e7eed179003e290b",
+   "bytes": 31956,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_36.png",
+   "sha256": "53248049721308868bad5ab24fb4090a0e6912dbad530fb1ab5b2b008748e91d",
+   "bytes": 147629,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_37.png",
+   "sha256": "98f4e6a7d9c41f84f7905e45862a6c95233d580221dfa13b995258606fbf1fed",
+   "bytes": 62126,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_38.png",
+   "sha256": "cd2b0cc70723fed116b4ef954420ef28f85b567a70600bbb63a06bc99523434c",
+   "bytes": 37710,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_39.png",
+   "sha256": "a152efaab2594b945547c73cfc3a8ddc634adb2871ba945c8d1cba98824955a3",
+   "bytes": 409611,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_4.png",
+   "sha256": "a5b623ca18c3839915ac02fb1811409a39eaaaf751d360dce987faf13e8023f1",
+   "bytes": 489812,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_40.png",
+   "sha256": "4c253c2680b9281c35ec57f3b96d4affba328aa5077bd950f60d5f5347cf9464",
+   "bytes": 649958,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_41.png",
+   "sha256": "40afb45230d93bb46312cb740ff0db8882cbce61a07a82b692ce1cbfe64b45c0",
+   "bytes": 39844,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_42.png",
+   "sha256": "f03485533a07b71d4a7a3e7d272075aab2068efa807bf2cd096b9e71f7bae217",
+   "bytes": 153795,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_43.png",
+   "sha256": "d2673a19bbb35666e78e2da69a85488fe707017dfb62d44e0e87b1fb6c091a9e",
+   "bytes": 60204,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_44.png",
+   "sha256": "d825bf674cef450baf5944d340f07ae7b4af469eeeb7c1e6617e21eb5eb2ec5e",
+   "bytes": 39510,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_45.png",
+   "sha256": "0f2c4e99ef953fb97fb9cbd2689c8933e1b38910afa6d73ffb69716ccd51b743",
+   "bytes": 385606,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_46.png",
+   "sha256": "c1b4b5edb2cdc714cd2b1af6cdc16e796ad62122c6fa25fc917cbb9157a8ee49",
+   "bytes": 629548,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_47.png",
+   "sha256": "169b1ac7366026bcfbca1e0474dad414816748becc19653a2563c4406b2f8e02",
+   "bytes": 39720,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_48.png",
+   "sha256": "747b08517413cdea541432735d8d4b9a3ec114de687b5c8bf048929b871388d2",
+   "bytes": 137800,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_49.png",
+   "sha256": "ae9dd2a83d5f9a6860d848f408fabfd62bb4c069577732abe4a5c4c4c92ccaed",
+   "bytes": 57574,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_5.png",
+   "sha256": "741d7a0554f6b9929d274858eb5a038ade40baea94f886327e5045a91591459a",
+   "bytes": 35956,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_50.png",
+   "sha256": "a55b2d9d6bd316ed9d16a19ffaa175981c6e202c116f5c49092545e4ab2d6ebd",
+   "bytes": 38249,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_51.png",
+   "sha256": "013fdc62f9aa001772dfe5342221d16aba9c408abb31106378f5cc81767f577c",
+   "bytes": 655009,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_52.png",
+   "sha256": "526b6657af6cc0a804d6ea1156586e46a8c8a2e02b4c3cd845f67efe0e7f7edf",
+   "bytes": 740890,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_53.png",
+   "sha256": "ee37fb3d5d0a57b0c200a40a09b2f054aa35d4a950d5fc3007bddf7435fe5793",
+   "bytes": 40082,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_54.png",
+   "sha256": "c9af02aca5ed418004a6f6f3d1dfb1576c6a548461e529a15e05ca7ea53cd299",
+   "bytes": 152442,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_55.png",
+   "sha256": "61925e3d930cfaed5b64021d982de366a8a7562ab9f1c7a8c35f9d18248318eb",
+   "bytes": 55673,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_56.png",
+   "sha256": "4339d994ed66d9fab53b5fa4fee66ff1e0271cf6349b059a8c60a61307fe683a",
+   "bytes": 39153,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_57.png",
+   "sha256": "3039d7269a5e46664b8854e2b657cb3614d7071cab2da2bc51e097136e9b4a58",
+   "bytes": 350508,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_58.png",
+   "sha256": "4ee2b631b6098b3cbba45375c0e8a5a120dec50acf95d2ca0d8391f63f51aa4d",
+   "bytes": 554150,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_59.png",
+   "sha256": "3105924f9ff196e3e99324d3d3cac72ce978a4556000fbbedc3e9a9895d14e85",
+   "bytes": 42904,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_6.png",
+   "sha256": "9a66f9a2040461d668992dfbfa3a6e5ad76d792a52991bb3bbd538f8b33aaa99",
+   "bytes": 147655,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_60.png",
+   "sha256": "a034769a59778d273f681b0b5405f8fd5d3389a170a52ef62ca77733d1a5f2dc",
+   "bytes": 138656,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_61.png",
+   "sha256": "d35ab21a419f0bdd89665056bff19705ac47007fbaab67c4c9ff832c2b609a76",
+   "bytes": 60665,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_62.png",
+   "sha256": "de136e3d6fda1598a874f62394bd14986fdf6e900100bf6fb5d73efbfad4042a",
+   "bytes": 38251,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_63.png",
+   "sha256": "e191d66e0fe90eb3a2a4a26a089b8865e57b0c884e504ffad09df94ec72feae2",
+   "bytes": 482465,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_64.png",
+   "sha256": "6658613492f28cf47e111c5adf97a7bf854b82ef74e9142607b9fbbaeca57b25",
+   "bytes": 501542,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_65.png",
+   "sha256": "e06ce12c6dca93759f94618e312a2812d80c2fb87a787cdd8c00262b34a91596",
+   "bytes": 35873,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_66.png",
+   "sha256": "d494d26413314182bd0480e866eaee1f94a97e5ed2ba16201ba983cebd461357",
+   "bytes": 153994,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_67.png",
+   "sha256": "0f56d4c2e53ceef85bb84bbed4e9082e71ea62f8899347076999125e5fc061ec",
+   "bytes": 61757,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_68.png",
+   "sha256": "adffce22cb4baefd4f297a007a9e063ebc91bc96a03daa75799b6b5ab06188ca",
+   "bytes": 38535,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_69.png",
+   "sha256": "3bc514c50da1f5ac0895aefe00ab90a3a3cfbd66c30cb404cfd9ebdab31d44b2",
+   "bytes": 471745,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_7.png",
+   "sha256": "6320ae5eab1c6a1e7a08ab682ec69d1472439a50e8c598086b6d48aff567c6a6",
+   "bytes": 64895,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_70.png",
+   "sha256": "5a9d422a78a34417a2470482a4cff1b83c56356e256d7d3cd99f40f885a19beb",
+   "bytes": 562468,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_71.png",
+   "sha256": "63a4815402452f07c65e4fdd017f7411b44f4991752e38573dcc76c5fb57b057",
+   "bytes": 32244,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_72.png",
+   "sha256": "395e4664e57a4e5c62a9eaacfc5682fb6790c8a33532adf402c1c8121d47aa35",
+   "bytes": 149650,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_73.png",
+   "sha256": "297e2772cb85922b99855fb7af18bd2907827632994808f355757b3bccb4666b",
+   "bytes": 60121,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_74.png",
+   "sha256": "b3ba6b779cb439d954efc3bfbe81230dfd748a8dd83d601f7d0103824cec61b1",
+   "bytes": 37504,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_75.png",
+   "sha256": "942334044b37c72add24287d09148cbfd84e93e66941cd57f9b3b284f050fee6",
+   "bytes": 438929,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_76.png",
+   "sha256": "e4ab2c9756b1347f502328f12426033db8061eb6e7e3ab4fba0959c158b22808",
+   "bytes": 680016,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_77.png",
+   "sha256": "2ad7689a13988a626206e9695ccfbc3f1f3af0e261a9a580e4b6885133854375",
+   "bytes": 39426,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_78.png",
+   "sha256": "6d79cc1ba20db040834409269bd6464f4997f1845395653c6907339e83f8fd24",
+   "bytes": 152004,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_79.png",
+   "sha256": "a602e0cdb0a0f6548ee0b6e42d9fc9d5e1d68be25a31a2f3fb6fcbe055dc7511",
+   "bytes": 62187,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_8.png",
+   "sha256": "da05e4c16eb7101ce5f5d5c66d1cf4cf044013ee6136a2e6ebe3540fd08c769e",
+   "bytes": 39278,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_80.png",
+   "sha256": "81bd458161c928d67cb161adb985f5c3bcd0605e792399d7bad9c5a19187db76",
+   "bytes": 38781,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_81.png",
+   "sha256": "1ba504ca90fdb308269be1d10c14b41f9092bf25defdf0f4ae65104aa450c251",
+   "bytes": 449895,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_82.png",
+   "sha256": "bde220f5e78663be115bd0a1d1b47effcee8a221490f75dd00b31b4c16a2fe6a",
+   "bytes": 697473,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_83.png",
+   "sha256": "43cae297f208838cf2dba52710e557837e5fac0c4a3ec8bdfd302791cf197d33",
+   "bytes": 39673,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_84.png",
+   "sha256": "4f5bbcc00143c3a102211380790abdf9ae9afe17b38b6fb9190c95a18b3b7de6",
+   "bytes": 131092,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_85.png",
+   "sha256": "57da6dcfddd4719039aac9754cf15db6ddbf2d475ee692894f55c8e9c9a213ba",
+   "bytes": 52970,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_86.png",
+   "sha256": "3f8638b30dbb027b1b88552bbd88f6908365a3044605da7a42e05d79586cf17f",
+   "bytes": 37994,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_87.png",
+   "sha256": "af4b5088a1dc00abcc3ad27875e9fca530dc68d636acd639c49d790a2ed4e545",
+   "bytes": 633187,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_88.png",
+   "sha256": "75be8fb46f0d99b65ac0bd5958f8d56c4016ecdc50527bd796858812045035ec",
+   "bytes": 694129,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_89.png",
+   "sha256": "e6eb564cb5fbb135bd774315600de15985111418f1deab0b502f2adbceb8e376",
+   "bytes": 41179,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_9.png",
+   "sha256": "509f16a39c2b250e7309d5bd54b017843b6c7383da407ef10647f22dea8c1eab",
+   "bytes": 475943,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_90.png",
+   "sha256": "32fbd78a43f1b98e363cf77966f33ec1ecc7e354d9b1eb06bec62b2b7aa68d33",
+   "bytes": 148292,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_91.png",
+   "sha256": "a98a5a5b7071ca67ec4cadfc9e53e0689203d9a53a70fecf824cd4c91d371b2d",
+   "bytes": 51251,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_92.png",
+   "sha256": "ec588d1178ae6bfde4751a561d41eb2018d6bb0f64ca22b8917b99239564fecd",
+   "bytes": 38784,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_93.png",
+   "sha256": "556482679cd9bb2dd3bb6ffda08e25ab94cd902ac96045b9b0185f168fe60155",
+   "bytes": 372933,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_94.png",
+   "sha256": "e3e8ea80483520408c58baff417065ecce9f3b31dcdcad020998a6633193a754",
+   "bytes": 561004,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_95.png",
+   "sha256": "e2d6de5e13d9a5ba0c6957cb94d82d473928e598eade57a22d3ef9199c23f8d5",
+   "bytes": 42735,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_96.png",
+   "sha256": "e8f1ded8e1fe1872eaa6e3fd67c2a0886afc3a7189cdadce1c3206d2d449c190",
+   "bytes": 140695,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_97.png",
+   "sha256": "416288852786fca8183e1c12454692908348186555dcd1da699540430a1e9a24",
+   "bytes": 59497,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_98.png",
+   "sha256": "0a50b2373b4a9836e2ec4c2fab410832f7419d4bc761439d54f9366fa4290a30",
+   "bytes": 38135,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell48_99.png",
+   "sha256": "d32dfd0e2e69af08b824a53d7087e53833ba7fbd133d1fe18a4c345b8983ce25",
+   "bytes": 516514,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell50_1.png",
+   "sha256": "f9048be87ed9bf01e16d4f3c09641f51165857b8118ce9a6cc6b42dc4cc22037",
+   "bytes": 99186,
+   "github": true
+  },
+  {
+   "path": "figures/notebooks/11_spatial_multi_cp/cell50_2.png",
+   "sha256": "81ac50dcdf693b4b41c97d191594f861d46120f9f3480c49f0c6352536a253d0",
+   "bytes": 94142,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CREDIT_Results/Plots_1.png",
+   "sha256": "d850850ad931157d77bf639435888930292706499cd97febcaaeaa571290b0b1",
+   "bytes": 166139,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CREDIT_Results/Plots_2.png",
+   "sha256": "b942ac4ad35ea10f7cf5673cbeb5d4388e941addb6d60141fd96cd8fc5b1759c",
+   "bytes": 861186,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CREDIT_Results/Plots_3.png",
+   "sha256": "74d8b3b07debb0f9e069400ba8463449a5bb3da766f91d4833db4310ff1ae061",
+   "bytes": 826252,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CREDIT_Results/Plots_4.png",
+   "sha256": "17d132813e5309f8a25553761d107ffb84adb16d329e7f3e79351050f6fa6259",
+   "bytes": 883175,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CreDE_Results/Plots_1.png",
+   "sha256": "14808f8529275b7733cf8645f87b54dfa080460610809ad806ce909e57792fee",
+   "bytes": 886496,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CreDE_Results/Plots_2.png",
+   "sha256": "034513b5b66a2aec77829ee6e6c7f735c861ad3e8a81037758c391c65d733660",
+   "bytes": 900360,
+   "github": true
+  },
+  {
+   "path": "figures/reports/CreDE_Results/Plots_3.png",
+   "sha256": "dd11cd19ecf79df598e8b9db6b5c059cecdf47d75b0e1e7a5f6fa25d5d5e7a00",
+   "bytes": 964107,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_AlexNet_1.png",
+   "sha256": "c89cf9d605346fd1782cebf332675fb0fa8d019512260ec60c053ebaa68b0e76",
+   "bytes": 89973,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_AlexNet_2.png",
+   "sha256": "a5c43b14544dd8476eeb04f0bfb394627d73bdb0d7326197e3d6045b9881f5b5",
+   "bytes": 66448,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_AlexNet_3.png",
+   "sha256": "d1c97e4aa18fa6acbe4bb6eadb85c310036213ca66cddf291fe0df6df55143ff",
+   "bytes": 95956,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_AlexNet_4.png",
+   "sha256": "4c32ac5c24a37bad2d328986d45f2c2bf2cf6b34d35fe320687d72e8008ccd19",
+   "bytes": 95499,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_GFNet_1.png",
+   "sha256": "1a4529ad701fef515fa71bcd35c5e3dd433d18cbde568c73cf54cb8b2e7f18aa",
+   "bytes": 91986,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_GFNet_2.png",
+   "sha256": "332a0f47ccf25c1133e0ed175d5f8dd20d8108428b73ad09cf724708ccd9b70e",
+   "bytes": 74198,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_GFNet_3.png",
+   "sha256": "7b85a8d7043cba5bccc588a238038c49cebda908203ea4b887fd791c33aa481e",
+   "bytes": 110817,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_GFNet_4.png",
+   "sha256": "adaee595aa562b94bfec524bf561a49764ed66a0881bbeebf35a2b79eb4b5579",
+   "bytes": 90126,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_ViT_1.png",
+   "sha256": "958a7e574dc9eb9ddd3ce92b91655b617c52be8b2a474b7aafbc4667b7795827",
+   "bytes": 91217,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_ViT_2.png",
+   "sha256": "0d463bc4b2f30f28f1b7f35254c28c2fedd6cf8060053cefc34e477cecb9bcad",
+   "bytes": 51241,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_ViT_3.png",
+   "sha256": "7bb9e0680ba6f9f0bfa87741236e8bb49429bc661055abb31088faf2bfdb4482",
+   "bytes": 73853,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws3_all_models/SACP_ViT_4.png",
+   "sha256": "4f50387d2e67cc1039a32438c8b160d8682595fa3064e389cd4bc0dd3629c808",
+   "bytes": 83465,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_AlexNet_1.png",
+   "sha256": "e15e25f1d4be9b04f2b6f5739990efcb057f2ab8b815e181e1fc2a3cccbbbd61",
+   "bytes": 93389,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_AlexNet_2.png",
+   "sha256": "66f77563cb603cc08010fefc902145daf3a8274ce713074b49274b38e16e0e5d",
+   "bytes": 66418,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_AlexNet_3.png",
+   "sha256": "a418be5db0c0382e7753d698f0fdce8cad1e03df56a2d2713ff5408d463765f9",
+   "bytes": 95553,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_AlexNet_4.png",
+   "sha256": "bd4533e941bbe73579a0f0a596172a84b74770225638a076d5ff3fe3c468f6ae",
+   "bytes": 99559,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_GFNet_1.png",
+   "sha256": "1338ccd1947df03f4c5623ebf0ed9deb863dae971b3e01482c57b1e12a4639ba",
+   "bytes": 90696,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_GFNet_2.png",
+   "sha256": "ee8108cdced0f24e83606c5df6636b855abddb3199be4186020c6ae78d7b8e08",
+   "bytes": 74803,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_GFNet_3.png",
+   "sha256": "a79ec6ff7c0bdf15d0412f367c0806b23be3f49f678ee258734b78534c37f757",
+   "bytes": 112349,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_GFNet_4.png",
+   "sha256": "53db7287f1337dccf5d5f6013a22f415128b815b38a9c8ce09bbbeafc2ea1f53",
+   "bytes": 90203,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_ViT_1.png",
+   "sha256": "5ca4800c0ed5791d344f598a620f035cd7c8a2bee97d398812db5d12651163ca",
+   "bytes": 90202,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_ViT_2.png",
+   "sha256": "74c226515b34c952a87c7301e2f309ed6ff4aba0d07b6e7ed889eb496be9caf4",
+   "bytes": 51635,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_ViT_3.png",
+   "sha256": "611c6cbd18b9389cd4a22b3fab292d1bb15d91382273236382b63b52daba5b89",
+   "bytes": 74555,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_ViT_4.png",
+   "sha256": "adcec771c1467f1a37da3ede832dda6c2da5db277c2be5f2c68a6c54bea427b7",
+   "bytes": 85829,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_AlexNet_1.png",
+   "sha256": "55583f7d39e0b937412819d9945c70b1b0670002f9a3f1d1db79954006d4113a",
+   "bytes": 93596,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_AlexNet_2.png",
+   "sha256": "00938de74a42d10eae525637a5bbd78ec7f6d9695ce8554b2c228b5f27735640",
+   "bytes": 64196,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_AlexNet_3.png",
+   "sha256": "06047b676bd0188eb5e98bc00c3d07657a0f3e9e2c982080bd2ff3362c0f2bea",
+   "bytes": 91649,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_AlexNet_4.png",
+   "sha256": "645cb84cb0ae1334e625eee07da0b082215af5b7202daa6aa2b8f78ed582dd79",
+   "bytes": 99741,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_GFNet_1.png",
+   "sha256": "856cc648a1434d6a8b7ffec85bf3311d18cd99b8ddbb27db7d58d12461e4483c",
+   "bytes": 93147,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_GFNet_2.png",
+   "sha256": "48b99811d2fd484ec7b4649a36eaf9ca8931bdc7db3a1da66aff7a322980406e",
+   "bytes": 75106,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_GFNet_3.png",
+   "sha256": "12d0760e3941273544c330028c48d08615f6df0d064bda1d7961d77016601dbf",
+   "bytes": 112680,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_GFNet_4.png",
+   "sha256": "f6709eef101eb68c2c0d217c7f40ab22156d1db65b1513ece38ab17b91a20a7d",
+   "bytes": 89062,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_ViT_1.png",
+   "sha256": "274831c01b6a40f3da00c9bed68ff23189e864de36ddf58a8b487433750cb628",
+   "bytes": 90070,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_ViT_2.png",
+   "sha256": "27ec26883a69cc99f0f7d31feeba78b2d52913fa0ab2131305f335d92dfe7c54",
+   "bytes": 54329,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_ViT_3.png",
+   "sha256": "6bbc2d055fb9af1a76cf885db3cef81fdbe4ba046d8b68ccfc3b859294b2d588",
+   "bytes": 78792,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws7_all_models/SACP_ViT_4.png",
+   "sha256": "d71f98bd352be1f0cfc0dbec717d0c58163973bfd50b26e9ce086908becd6cfc",
+   "bytes": 87096,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_AlexNet_1.png",
+   "sha256": "dacc7f02a997984c5466358ecce3088952dd23efbabe8d66eda44ba347007a6e",
+   "bytes": 93352,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_AlexNet_2.png",
+   "sha256": "3432e41cf26716d5fe6d9348696c0c5f44c9374589717bfb5157dde4669f48eb",
+   "bytes": 63375,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_AlexNet_3.png",
+   "sha256": "49e7b007100188a3e6c4c98e83fc3fd55f814cc635ba5b6d1d0f4552f4681b2a",
+   "bytes": 90429,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_AlexNet_4.png",
+   "sha256": "5335027d41d29d4ccc5d3a2a623d25cd092ecc2024fc7dbf7a7cacd1d4a47402",
+   "bytes": 99890,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_GFNet_1.png",
+   "sha256": "429c4a411c5a7c1e6078284bf19fe8d8f0427f74b2e6791c20d074f85867c4c5",
+   "bytes": 93138,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_GFNet_2.png",
+   "sha256": "9e8e682d90ca604faea03b87d97ff94819cf47eca7ee8de9dc2fa6107a888397",
+   "bytes": 74480,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_GFNet_3.png",
+   "sha256": "9351dd4a36dd2c25809e367de6653ed22d2e52c4038971128fbff22246625964",
+   "bytes": 112114,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_GFNet_4.png",
+   "sha256": "6e388c45ea6a260c02b8053b76f22c23c54d1863347fae6502b288795dde4d39",
+   "bytes": 87706,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_ViT_1.png",
+   "sha256": "ff65d603b45b1ee7b74e48ed1ff29b6282e8f122c2446e43b3ae2cf956b75800",
+   "bytes": 89827,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_ViT_2.png",
+   "sha256": "2261df00438f524a5b62a0b723101bb782b937627ec8e25e4a81d17c810a905e",
+   "bytes": 57296,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_ViT_3.png",
+   "sha256": "51904a6f70c79a785f2839f3f477ee09ca20a44de4a745377c3c303eddb8f742",
+   "bytes": 83543,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_SACP_ws9_all_models/SACP_ViT_4.png",
+   "sha256": "f02207cf08cae00d040339ccae251d530c1501a338d2cc1573553513c09051ec",
+   "bytes": 83942,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_AlexNet_1.png",
+   "sha256": "1d3f697f9db6a83b17ded0672d80dcf462830990a213323031cb8bbaf0598f74",
+   "bytes": 98758,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_AlexNet_2.png",
+   "sha256": "6301f8c7e3a712e10b604d2e8393ada133b32573b7d80426936f54fc3d434113",
+   "bytes": 53423,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_AlexNet_3.png",
+   "sha256": "a4a2dc4631ef93f980580e0480e1bd5041cfc990e18646e88d0a64ee2861142e",
+   "bytes": 79224,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_AlexNet_4.png",
+   "sha256": "c76d70857447a3dc57b397744b28a50e9145f54c2bf8a5675f3b5537e5df99c5",
+   "bytes": 84016,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_GFNet_1.png",
+   "sha256": "d6aa41e0e8e97ed0e9e6547d6de00288c8f59df1738a64856c9424d61fca7a4d",
+   "bytes": 99554,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_GFNet_2.png",
+   "sha256": "24a7dce9052980b627f03c24a55a95146aa47b445f0028906cffa542138945f3",
+   "bytes": 62663,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_GFNet_3.png",
+   "sha256": "d5608d7cf5275684c89c793fd80041d1485ef9482def371430055ecd99edbe5b",
+   "bytes": 94313,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_GFNet_4.png",
+   "sha256": "818193440b6d11026e6f71c534fa3f73ecdcb80efa913809cffc422422aef394",
+   "bytes": 93925,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_ViT_1.png",
+   "sha256": "755144ad65f5099de702e60c30863e5e22cf191ab8492101fe96fd2c8ae0898d",
+   "bytes": 104398,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_ViT_2.png",
+   "sha256": "6a97c54b7c48142865cb543130252bb665b113b75c7628b3e27122942f8833c9",
+   "bytes": 59626,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_ViT_3.png",
+   "sha256": "7ec029a4c6db616f0b31918daeefd6f2acbd235ab93a61becfca529431d4f19a",
+   "bytes": 88367,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/ClassCond_ViT_4.png",
+   "sha256": "b960cdaad3ff0375dc6951830f824b2e08f72f8ed4fa0d442bf840d95d198bd4",
+   "bytes": 90853,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_AlexNet_1.png",
+   "sha256": "ffb47aa5efc9757a92b9fdd7e7f21f367f6d1ddf8d8cb99d9514ae4471254a5a",
+   "bytes": 92956,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_AlexNet_2.png",
+   "sha256": "4979610af4d5d13e073d59e1d9a18e90c7d048beca3d16e88773284f8ef5eeef",
+   "bytes": 69048,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_AlexNet_3.png",
+   "sha256": "bc13749da059d83f727779fcd76ada8298ee556ef0bfec68ae7fcdb4e8a9ab25",
+   "bytes": 56699,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_AlexNet_4.png",
+   "sha256": "c2fe9ad29b79258043d434874692bda3b79396afcc69cf54c5adc9efda0b90f1",
+   "bytes": 76880,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_GFNet_1.png",
+   "sha256": "026094cd521c9bd0a799c8b3ce9ba1ca6a342f6674674871f7ea2e33201f2c5c",
+   "bytes": 97409,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_GFNet_2.png",
+   "sha256": "1be7cb32a4a7cb0029f2fdc0d94c5838567603df8fa9814ecbe9380049115b4f",
+   "bytes": 67710,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_GFNet_3.png",
+   "sha256": "dc86faf3b0660014ca93e9b2c2e4bff1f21f6a299a07c33c0f23ab3522b12718",
+   "bytes": 51068,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_GFNet_4.png",
+   "sha256": "9911a0bb530cefa7b2fb49b56f09f09141dd0ddce155d77da1025c76de49a938",
+   "bytes": 77134,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_ViT_1.png",
+   "sha256": "b4c055ad0d87d6e93efdf945df15fc366d8353aff9a88a43ae449dfe923d55b9",
+   "bytes": 98660,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_ViT_2.png",
+   "sha256": "496e95fadffaa1f066a4d6b918672ad735a5e8122d171d0a6ef3e6737c2197cf",
+   "bytes": 62123,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_ViT_3.png",
+   "sha256": "48163c373eaed464ed998db177d150508231cae178aed94763cd4c45587fb473",
+   "bytes": 54174,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Clustered_ViT_4.png",
+   "sha256": "8e6e5600e2bc592974b0b9bd19943aad4fe83c56bb64d8d3fd96c646b3576d82",
+   "bytes": 79669,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Compare_Clustered_1.png",
+   "sha256": "df40f780ef59cc17ef4e4f19cdb1f89c9891dad5884d1f54e3fb88fdd51e8930",
+   "bytes": 99977,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Compare_Clustered_2.png",
+   "sha256": "b8038694ee55c80ee597ab2657756f7b3bae15d8123d9a96972c83817df9ffef",
+   "bytes": 52527,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Compare_RAPS_1.png",
+   "sha256": "abad85a6df525a5a1b1e77e8e69ddfa8fc73f98d0c06ec111d78dd73e3f0df70",
+   "bytes": 101426,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Compare_RAPS_2.png",
+   "sha256": "9d1ceb729b7dbf15b5733935402cf2459b0a1e1dec1aaf342c0319a74c248c27",
+   "bytes": 51808,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RAPS_AlexNet_1.png",
+   "sha256": "7ffad465f3d32a3c2bd8c9eb412630b06fe9be5147e937176beeb06b15ac873c",
+   "bytes": 89859,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RAPS_GFNet_1.png",
+   "sha256": "a9aa64db1626ab435999021ab45006ed6a62549ede1462ec5880e141d1e8139f",
+   "bytes": 94430,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RAPS_ViT_1.png",
+   "sha256": "3d681fa8ca0b36352243fb47e8fd6d5d2dd884279ccef8d1dd61b3692eebf0db",
+   "bytes": 87937,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_AlexNet_1.png",
+   "sha256": "4b8def50b35845f018e307c1d47b9f2848d05a498209782e51c370abc2136958",
+   "bytes": 91081,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_AlexNet_2.png",
+   "sha256": "f98dc6654d7795fe0449608864ca8b6cde5d818ed07f3781eb3cb22d56070ef7",
+   "bytes": 41399,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_AlexNet_3.png",
+   "sha256": "471fb2ecb8de60a10c3ade5b7b2e3c1e4a5ab5220949557f2b25d9d58e1a45d5",
+   "bytes": 67311,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_AlexNet_4.png",
+   "sha256": "a46d2241459971aa340ed84b2107471d459854f1a98756db19a09ce36fb67854",
+   "bytes": 76857,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_GFNet_1.png",
+   "sha256": "ca4d06961449dd36b733a12a19134b12c920f7ab77cd364dc4de933bb4199600",
+   "bytes": 91255,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_GFNet_2.png",
+   "sha256": "c4064878d2c7640ff96e332d2d6e8590bcd73935eb6894ab538672c20e9b392b",
+   "bytes": 50011,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_GFNet_3.png",
+   "sha256": "a0b6161d0dc9257896d33b1483aedbcb50c9d8130e1b12c1648d610df48f86e7",
+   "bytes": 82574,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_GFNet_4.png",
+   "sha256": "90ce220cc039bb74daa288c2330679457dbdf63255eb27f266849dcf13a581e8",
+   "bytes": 85324,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_ViT_1.png",
+   "sha256": "b0cd4739b03430ea9e64a22590d7a2cea17bd896c2ab2cdfcd0cf151d21cf214",
+   "bytes": 92821,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_ViT_2.png",
+   "sha256": "ef011c127b0edef0668900b5ec58b6b90bd1ba15a026a84275c47388315fd4b3",
+   "bytes": 47724,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_ViT_3.png",
+   "sha256": "43d65a09f6011472ac40a953b685dbb27084adf123bb283d3a31ec3727cbf2fc",
+   "bytes": 77352,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/RC3P_ViT_4.png",
+   "sha256": "328abe57bd879812c0c12fb6c3df1b2fb5378128f1600de46c9e48e26abb979e",
+   "bytes": 83774,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_AlexNet_1.png",
+   "sha256": "de336324ab3a3ce288a818ced05c58205cba5749d1f9caca630c9ebb933d9f95",
+   "bytes": 97543,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_AlexNet_2.png",
+   "sha256": "7d0b5e50c872d14586dde849938c912359423b46caa0d2d6f66b217f9cf23671",
+   "bytes": 65606,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_AlexNet_3.png",
+   "sha256": "82c92c4b1c8c9f784c2b6703ac82595bbb1ed455389c066fb14c9dad9d293a2f",
+   "bytes": 99773,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_AlexNet_4.png",
+   "sha256": "19f6cfed6bccd7c4255165b172112bfa251968ef5351ce26952c6f0ee4c19e9a",
+   "bytes": 100416,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_GFNet_1.png",
+   "sha256": "9b36894c4db3eef8360fb8632f74a5740746df92c442b7a4235f3b26b53dde99",
+   "bytes": 98623,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_GFNet_2.png",
+   "sha256": "d2960330bea08c6599ca72fdfdc57a6dc2f558702e97af4ffc63eb2ca670a9b5",
+   "bytes": 76223,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_GFNet_3.png",
+   "sha256": "14be079ef7b5c4e749399ebd8fcbafe4a3a1c47df15d725bbabf9b3a5435053c",
+   "bytes": 121191,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_GFNet_4.png",
+   "sha256": "ef91e7127871c534652f17eaa3e6fbcfa468743201d35048176ef9ea32b70b16",
+   "bytes": 94522,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_ViT_1.png",
+   "sha256": "be711c6f50ca5dd96fb59e600bd87d46dd30d9c755fb0252517562975bbe0b61",
+   "bytes": 97651,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_ViT_2.png",
+   "sha256": "6517eeb672d09490f3a6e6f9421e0abe084687ae789ee371e9d11c1627cbe899",
+   "bytes": 62628,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_ViT_3.png",
+   "sha256": "1db92911f06a2b3387a111fae6d8e1d6f0e566cc03fa5aad7fe932e30dd80a01",
+   "bytes": 98873,
+   "github": true
+  },
+  {
+   "path": "figures/reports/conformal_reports_all_models/Split_ViT_4.png",
+   "sha256": "72ffe99e71f781575f59e41133e4b18f355686e34f6f1bcd33a986e08cc0216a",
+   "bytes": 90439,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_AlexNet_1.png",
+   "sha256": "17d7f1ec9926202f8dbb19a42d3c8f177f487d93a8b72a34268a252c55427900",
+   "bytes": 101437,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_AlexNet_2.png",
+   "sha256": "f9d2afdd3d5d4a7a770002c994eb1651fb36c73081ffff592de4aafbba534fec",
+   "bytes": 72383,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_AlexNet_3.png",
+   "sha256": "85a1e39cfcf541a47361810ba78e7ea719d384bc975c64a66f60f93dda84cd2b",
+   "bytes": 110021,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_AlexNet_4.png",
+   "sha256": "fdfb14f73148f032d83e2ce7b384311371a80097445b1dfe6759f2a75d3f1a31",
+   "bytes": 100228,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_GFNet_1.png",
+   "sha256": "a8ff45e0ab6f7ccc0eeb6b59f042aedbed84c4f03c12c7ac8781ae518692765e",
+   "bytes": 99393,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_GFNet_2.png",
+   "sha256": "5d55707bf11d316dd10fc285b61777ac174c91bbb16b66ba232274defcacfebb",
+   "bytes": 69319,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_GFNet_3.png",
+   "sha256": "640dde2cd8187acdad82828728e92c9e168e3db8322f745207370b7526ab074b",
+   "bytes": 103123,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_GFNet_4.png",
+   "sha256": "78bb35fe1448aee27c403623c165828a61e79d542483dca56c47168b4ca77f45",
+   "bytes": 97984,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_ViT_1.png",
+   "sha256": "026e2b3d95621e7aa6fe1aa7816b95e1890a741a1f5f26642cd70b2d2b46ecee",
+   "bytes": 101904,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_ViT_2.png",
+   "sha256": "84913dbb8765f0a33f6d2fbcd277857d747267f8561731d350145c7cd8e86360",
+   "bytes": 56771,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_ViT_3.png",
+   "sha256": "3d19161ff4bbd7550cf711d73563f36ee41b12267104cfac0669c9a7ac56c735",
+   "bytes": 83468,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/ClassCond_ViT_4.png",
+   "sha256": "1d8f2866c8b8f1115daeccfa730210a1eebb4072d226abf71f8ee94ccbb98aa1",
+   "bytes": 86489,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_AlexNet_1.png",
+   "sha256": "4f3823f9fe878ce4cb06b0bee1e51768791371919d676be64ef89c033519f40a",
+   "bytes": 106271,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_AlexNet_2.png",
+   "sha256": "700b66a4dd95084d7f457468bfbe8f6e9cc7a47c17d639a1f5137b92ad073545",
+   "bytes": 63778,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_AlexNet_3.png",
+   "sha256": "057f3f359e6ca4b75a4a43d39f4f9eac547b76f38aea552b649fea8d035d8fa1",
+   "bytes": 56949,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_AlexNet_4.png",
+   "sha256": "b2c7f1ccbe3024d53a2dad6bcedffac83c99bacdfa37d2f95ae6989eb21b9770",
+   "bytes": 79186,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_GFNet_1.png",
+   "sha256": "8d6317ca83f1f27c6ae1ffb595e7acd16fae59478046787ae887f4ee5810b4d9",
+   "bytes": 104718,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_GFNet_2.png",
+   "sha256": "9f3f3c2416dde55df58cca012ac1bbdb27b4c7ff2c2d4055274683344be1259e",
+   "bytes": 68613,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_GFNet_3.png",
+   "sha256": "0446f166f1c68080cf26d7a28754203a42f938ac13f9c4602dfa508dc0ce4cb3",
+   "bytes": 57324,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_GFNet_4.png",
+   "sha256": "f9df5f8ef2631a02b0507fcf6eb8ace56148d606b5b1c5970a1ec2f9cdf9862f",
+   "bytes": 83720,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_ViT_1.png",
+   "sha256": "77d8079a704625eac482a36c855a45e96c198fcc033ebdbcee26e3bca1c67313",
+   "bytes": 105315,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_ViT_2.png",
+   "sha256": "a2c68a3097d87cc2e4d058847894898c601b032c7b824413dcbb7884994c630e",
+   "bytes": 67662,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_ViT_3.png",
+   "sha256": "6aeb0b57a9e9544740c0449a51839ff3f36c1a1fea82e797d6cffde7c794b3c4",
+   "bytes": 54926,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Clustered_ViT_4.png",
+   "sha256": "6ecfe56cf3336c534eb6f3b193a885719ce761d008773a12187b47b3d664d120",
+   "bytes": 80568,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Compare_Clustered_1.png",
+   "sha256": "44818cc4f4b2044b108c8379f38c7ad3888a9e1b17f6e3965409c8df3fdcabdf",
+   "bytes": 109075,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Compare_Clustered_2.png",
+   "sha256": "7add2cc07d5061b9d572114cd7af925340750ca7803c24ee9abce993f8756031",
+   "bytes": 54337,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Compare_RAPS_1.png",
+   "sha256": "cc07c6c826e9c843742b5aaa4b2fabada1587668be00aaaffc59b539c8314c25",
+   "bytes": 110722,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Compare_RAPS_2.png",
+   "sha256": "a8f61d36e860edaa3b9a46ded2f4cc30cdd7cfb90956a884e354b260acde42c1",
+   "bytes": 52017,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RAPS_AlexNet_1.png",
+   "sha256": "72dbd6dab310415ed2e056ec953551606acc2dbd5f51cea0242e963b48f11506",
+   "bytes": 89619,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RAPS_GFNet_1.png",
+   "sha256": "85b2066a1a9e9ee8b7fc9638074947b76484ef84b8654def2da8d5a3a688bd0a",
+   "bytes": 90943,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RAPS_ViT_1.png",
+   "sha256": "7c78370baf95745d8791c9dcec57e6b5d4fdfefe5027ff439ddfacf524356d08",
+   "bytes": 92323,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_AlexNet_1.png",
+   "sha256": "843b9170e366776a49f4ef1a528f9cd12462aeb6192b6b0c2f15338ca4b0477b",
+   "bytes": 93725,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_AlexNet_2.png",
+   "sha256": "dfeb6c0efb34ed8654284679f88ceb3bb4dcc5866815af424bb1f4e451f32c8f",
+   "bytes": 59546,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_AlexNet_3.png",
+   "sha256": "17bfbfdc68e639a39d451cb1bc615a6945bdae9a35e8609b155b2bded54b246f",
+   "bytes": 97804,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_AlexNet_4.png",
+   "sha256": "94fd6e116772437be569bc5422a58ceff60ba526e57ef042e500063b199aee10",
+   "bytes": 93433,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_GFNet_1.png",
+   "sha256": "0814a0a0ae74442881fdc3caf744cddd7581654ab677827f22a11017707a2eb0",
+   "bytes": 94308,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_GFNet_2.png",
+   "sha256": "2e895916e1534cf42275fc218b0f70ab05a8db3629b309afcc7aa256ddf38a9f",
+   "bytes": 57523,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_GFNet_3.png",
+   "sha256": "b9ce1ccb02dfbf6d7a0fc92e403120fea1e4938480d99d076dbecd8bae067752",
+   "bytes": 92191,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_GFNet_4.png",
+   "sha256": "8d01698690eea84260b842b71e04acd7028fb25c670e4b5fe500204acc110e30",
+   "bytes": 91139,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_ViT_1.png",
+   "sha256": "ad82f0316582bf7cca675b8dfe8519f8dd0bf43d2a2f427b29fc52b54a2cc64c",
+   "bytes": 92915,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_ViT_2.png",
+   "sha256": "e3231ec0c927650c1eafae702e89c4aeb12fa21746d80428f947a3bbecf5eb17",
+   "bytes": 42052,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_ViT_3.png",
+   "sha256": "d9a9c007c6a26331ad8a51a4055fd5793ce2e38ffb3f7af19b013429e087ed57",
+   "bytes": 68182,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/RC3P_ViT_4.png",
+   "sha256": "761f9fe58aca13ea1d0b1f268b8ca99e2cc4b80a5aa761f6c5f50af0966b79e3",
+   "bytes": 78146,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_AlexNet_1.png",
+   "sha256": "dd1f01d0dc053425e2be56bbfeaf103fd1bc0218b614f4a14a167cd51a71799e",
+   "bytes": 100395,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_AlexNet_2.png",
+   "sha256": "650e82ee7439a29354d27282db6a70e9c9e1e328caff0f313a3ffa9f46bec775",
+   "bytes": 71758,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_AlexNet_3.png",
+   "sha256": "07010eaea763dffa6977347ab14057df802b40524415caecd64d01d53556b2d5",
+   "bytes": 112948,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_AlexNet_4.png",
+   "sha256": "ea80d3255a7cb78d2ec26f3515c80e8efec38d8ee10ef71488b557319210e66c",
+   "bytes": 97388,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_GFNet_1.png",
+   "sha256": "db5ff3497774b23e817860863445c2d9f13722facc8fd7cb6b16cde3ba391ad3",
+   "bytes": 98951,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_GFNet_2.png",
+   "sha256": "ffff8ec4c2034f7f5c5c9061948ff36f185300ed5916c63e0f97ce27d0d24b5b",
+   "bytes": 67319,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_GFNet_3.png",
+   "sha256": "429f55739f205cce7ef81a35b8a61a5d11b1400d22a35aef632cc647f61cd04d",
+   "bytes": 103144,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_GFNet_4.png",
+   "sha256": "2aeb14fed62fb860c682e315b8f162fe404eae4732d06718ee64ae6ae6bf8821",
+   "bytes": 98691,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_ViT_1.png",
+   "sha256": "1156a2d11b009866f7240047de011a17be9f678036196e0d2627399842f6f73b",
+   "bytes": 98238,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_ViT_2.png",
+   "sha256": "7b899aede45476a1f4811a758c4c0671b6ca9344f456c8e5fda569892d370465",
+   "bytes": 49831,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_ViT_3.png",
+   "sha256": "de9de71f92c49669a43cb8d987ac6856b02f6e4fa78faacafe69b545ffeeb120",
+   "bytes": 76425,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_conformal_reports_all_models/Split_ViT_4.png",
+   "sha256": "9221466e08b0f5c568902c6aa028d7c384e391f202afea882b72a13f3bc8bb72",
+   "bytes": 84644,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/Compare_DAPM_1.png",
+   "sha256": "b88f15104d80bf34ed25730a68ba83a541fc88db87d0e9bf481805d13d827e2d",
+   "bytes": 153698,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/Compare_DAPM_2.png",
+   "sha256": "426f0591792afb0a23c9911ae2e6eb0faf659c12723679751bd3365dbb372e57",
+   "bytes": 55345,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/Compare_DAPM_3.png",
+   "sha256": "19f80afb330b34dba2c08e50ae393e1cd927a68cd271f864b8a37e94edde8d8e",
+   "bytes": 65009,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_1.png",
+   "sha256": "676efe0d3d325952a0037f4382c1e24b3eb8a001a5f559dfd0f039a0fb832a09",
+   "bytes": 66014,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_2.png",
+   "sha256": "727e651741cbf8cc489889c8411af0b88b1cab682360c9a11c89104243e34748",
+   "bytes": 121128,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_3.png",
+   "sha256": "e4b07f1c933c70e6595c66eba45adace7aeccca4bd184f4335b842f467689b45",
+   "bytes": 83025,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_4.png",
+   "sha256": "17e0ba58ac0bf6bd3223b3a2f47defa4dfe6e574aaf613242848aa9974652688",
+   "bytes": 57743,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_5.png",
+   "sha256": "5bee385063d19c53f054c83b7b4d432194000601339938d1ca8172c73414b90c",
+   "bytes": 58696,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_6.png",
+   "sha256": "657dfc56da01f4027e22b1005d5508041d39f3803251add9bbda856a2b136239",
+   "bytes": 59441,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_7.png",
+   "sha256": "4bbd62c714e194eabcb007e629c8e9367d0881127bb99d9310990d5073c8b689",
+   "bytes": 63269,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_8.png",
+   "sha256": "c30c05733a5b7b9b04427bc91393ddbffc71ce5cb21163badaf15eda9d663a08",
+   "bytes": 78142,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_1.png",
+   "sha256": "ec9b71a996837d9be14cf72bfba19dd2da06d63853a5c6ab235c17bc7a5b9a8f",
+   "bytes": 48761,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_2.png",
+   "sha256": "fb1790f1f5b2a97d5919a0ac06d98bc3782bf992a62e2ee648956c098398ebab",
+   "bytes": 107147,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_3.png",
+   "sha256": "91717e12c51952d3e86faa3d4d56168d0a4373ec084a9579921452a8f2328336",
+   "bytes": 79990,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_4.png",
+   "sha256": "6e672b3251179bba726050a6d67b7f3a3f8b1e506dff34257140899c834d39d7",
+   "bytes": 52800,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_5.png",
+   "sha256": "940b39b308e3b97b1c48b3a8aec46a2c488bef6436c688af56680b4d4965b781",
+   "bytes": 57407,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_6.png",
+   "sha256": "669051e019b232303aea80a3b66db3a08e6716fdd943a8b5dffcb67152b3d89b",
+   "bytes": 60340,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_7.png",
+   "sha256": "28a8d1632b03669d6426e76c39fd290f9979d9169ac6f050c6cf4625f0598056",
+   "bytes": 67239,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_8.png",
+   "sha256": "87ac8bfc53354cbfaec291338abc2aa3071ea435adf160b09dd3013a6428397e",
+   "bytes": 69240,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_1.png",
+   "sha256": "9746829142444814abf2c49d05678de1836989a56f90ffde4ea73581ebdc02b5",
+   "bytes": 42358,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_2.png",
+   "sha256": "f1968cca1d219baa216aaba3c78412efc1f0164a23a59594903ae73d127ddafe",
+   "bytes": 105088,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_3.png",
+   "sha256": "2bdcbe2226495e3230f4b4fe8cb75b9c8342f3efd59b4f186b8a90b99d8395ef",
+   "bytes": 70945,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_4.png",
+   "sha256": "79d24f15e8a55803b9998e419f88f84ef25bc9e16bc4ffc1de253b251dbb5973",
+   "bytes": 51966,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_5.png",
+   "sha256": "2a18b4effd063a5864c561989fee010ed9023f5852a90c2cf17dc8c3e7cd329d",
+   "bytes": 46342,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_6.png",
+   "sha256": "7fc7a9217ee6c42e753b8f41babc6951403131c17eb336b73ef4c16d0d0858e5",
+   "bytes": 58396,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_7.png",
+   "sha256": "e05b49718ef066a7eef907789d4b2e41b2b6f339ed088553790f9b69c6cbbb33",
+   "bytes": 66255,
+   "github": true
+  },
+  {
+   "path": "figures/reports/dapm_full_reports_all_models/DAPM_ViT_8.png",
+   "sha256": "b0a7625b1500f31a1a5bd4af7d2357087bbc998839185714d6c1f6e550b966fc",
+   "bytes": 69322,
+   "github": true
+  },
+  {
+   "path": "figures/reports/initial_classification_maps/Initial_Classification_Maps_1.png",
+   "sha256": "0b12a4b2dd97b289a60fea72dfed3ebe00d132288e02e188f2c595c77618cfc9",
+   "bytes": 123787,
+   "github": true
+  },
+  {
+   "path": "figures/reports/initial_classification_maps/Initial_Classification_Maps_2.png",
+   "sha256": "d7668b474bb42e726c30ddd013ba122b56ba71924d7f26fe659efdb63a2206e1",
+   "bytes": 30449,
+   "github": true
+  },
+  {
+   "path": "figures/reports/initial_classification_maps/Initial_Classification_Maps_3.png",
+   "sha256": "e7cd7ad69c29e1e17e71404cfe303050dfa94a3a198b6239f1f92bc2fb2713d0",
+   "bytes": 61323,
+   "github": true
+  },
+  {
+   "path": "figures/reports/initial_classification_maps/Initial_Classification_Maps_4.png",
+   "sha256": "3b1054f773486720b01ffaa2b666b56630e30137b278b3c8b7b94b3496ab7230",
+   "bytes": 52024,
+   "github": true
+  },
+  {
+   "path": "figures/reports/initial_classification_maps/Initial_Classification_Maps_5.png",
+   "sha256": "9830ef769b8863e17c6b6b6d414fbe4177acfe7191dbc20643c0f982bffa2975",
+   "bytes": 53325,
+   "github": true
+  },
+  {
+   "path": "figures/reports/initial_classification_maps/Initial_Classification_Maps_6.png",
+   "sha256": "78aa4381bab6b9780c448c0fadfbad37be97bc9073cf0ce2b7b4cda479d88963",
+   "bytes": 331532,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_RAPS_1.png",
+   "sha256": "3b3025ee49d1e070ec59a2cae3fd2c83623579d940888fa256419cdc8af528ce",
+   "bytes": 195368,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_RAPS_2.png",
+   "sha256": "469d7512f0f8a41f928dee526ae863e44293de024c7171c976d1d12ccd681766",
+   "bytes": 132907,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_RAPS_3.png",
+   "sha256": "d9b4e2bfb01fd45d3d39ebd18bf9f49bf3d87e13ccdea6d49c863ae81f7c8eb4",
+   "bytes": 86961,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_RAPS_4.png",
+   "sha256": "7f2aa7c273f28679c93c3acf08852aa290af19706b072cb747902f24f001c6dc",
+   "bytes": 139939,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_RAPS_5.png",
+   "sha256": "2ec0017fdeffc3e91509f9d755b088cfc1d46757eaddf1d3d031705cb232ff7a",
+   "bytes": 117981,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_RAPS_6.png",
+   "sha256": "8ac825c270b136a132f0710c86d0a594afcc333734b560ba6e1af94f298ff890",
+   "bytes": 454139,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_SAPS_1.png",
+   "sha256": "f58924e6374864abebab280ae57393ae015cef5b7d4a96899e8e44d553c680b7",
+   "bytes": 182063,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_SAPS_2.png",
+   "sha256": "af81ed2987160b056ad161c9f4dff924e1f86cab280eb999542cf51c0091797d",
+   "bytes": 131479,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_SAPS_3.png",
+   "sha256": "ced15afcc35f1a03718e2ae43ab2539a343b2e9b43f1378095d1062d851d1325",
+   "bytes": 87789,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_SAPS_4.png",
+   "sha256": "52847834203231b4b5e81b0781637ad0bd2cc897353e32af000739ec1120d898",
+   "bytes": 144855,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_SAPS_5.png",
+   "sha256": "1fb301f70ef54a0821295cd129c7401dda969fc88328a4eaece2c484ef96907f",
+   "bytes": 112572,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/AlexNet_CN_SAPS_6.png",
+   "sha256": "b46e9d571bd7c31bbcd00fff79b3cdf8fe74993a462841776164f968805cdb99",
+   "bytes": 385291,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_RAPS_1.png",
+   "sha256": "72335be165558a334ccb2a5daa1db40674c0cda9b05c89fddea35285e5fc4405",
+   "bytes": 178965,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_RAPS_2.png",
+   "sha256": "531d98df9438650a8a5a180f2091d274cba49915a915171974feb1b2d078eabd",
+   "bytes": 127423,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_RAPS_3.png",
+   "sha256": "0042d796fd0bf2835075e9302d470e32758bd18a6551631c771d1f5c2914d7cb",
+   "bytes": 94930,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_RAPS_4.png",
+   "sha256": "f3359fead01ef2972adfcdf9c69f5c87605050b01afc465536fb157c9a5c85af",
+   "bytes": 167039,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_RAPS_5.png",
+   "sha256": "b34b32efa6cbef906fc1d587a149943231d422501b4935db947575447269902f",
+   "bytes": 129337,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_RAPS_6.png",
+   "sha256": "4f94ddc8f74a4f63f8e11be73e9f52eb907103a6135d92279fcbd057ef4cfd72",
+   "bytes": 477421,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_SAPS_1.png",
+   "sha256": "d8396668b2a0c3d985bae382671b871b699b166efd69d022af183ead1249df3f",
+   "bytes": 162665,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_SAPS_2.png",
+   "sha256": "cfce4b348d308a580dcb64ab4be551527fc9355cd0bc7897abc3865b99800868",
+   "bytes": 131772,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_SAPS_3.png",
+   "sha256": "a032ac68f7734e1e9d08d99280a8039944b92bdce6261f3af9f5f9e8133d2844",
+   "bytes": 88329,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_SAPS_4.png",
+   "sha256": "2555b33cc11306b4ff1db68902584deec64b14aef05b96ecdd234f11c63330a4",
+   "bytes": 154866,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_SAPS_5.png",
+   "sha256": "05d37e35590adc742770de7660806dee72c706ba1a65737ecd9ed1c8a1849e39",
+   "bytes": 116592,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/GFNet_Mult_SAPS_6.png",
+   "sha256": "e8be95bacbbf75ee56e0e9fa9e2b29d3a19782e75caea0fe9dc3346568e13390",
+   "bytes": 420402,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_RAPS_1.png",
+   "sha256": "698c54ecc10e5bf54049ad398e22e1810a7e84e30f94b8b158acac8629ba4ab6",
+   "bytes": 189547,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_RAPS_2.png",
+   "sha256": "f09ef2a786dad4a5ff5ffe64a7948e662d4d9e7901f4847503c2b85a5ce03339",
+   "bytes": 130586,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_RAPS_3.png",
+   "sha256": "e7761268a71c79b3503d9a83f7e8725cc87f0760f7f1a5e8ced5d2d6c87d7e19",
+   "bytes": 83737,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_RAPS_4.png",
+   "sha256": "c09b637bad4271ecf93e0a6994ebc175b756a60fbe45119422716c211e93ccc4",
+   "bytes": 139712,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_RAPS_5.png",
+   "sha256": "861bed36f7fe060598bdf278f064f226f16a1dd8bf0607dbb0dd9c4eaa6af95e",
+   "bytes": 116739,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_RAPS_6.png",
+   "sha256": "6fc9697f4ae8ec53df4c596728ba872e47d855f3d20d136ea239922e8e724f81",
+   "bytes": 485222,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_SAPS_1.png",
+   "sha256": "78fa765bf6d2578a8e168e6fa2cf939c7d01bdb677898bf7c0b7d2dbafe404f8",
+   "bytes": 181320,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_SAPS_2.png",
+   "sha256": "23c22ac06f47cf2e098730b4f837a7dd1e7d5d0a7818ff272ec1002e20e2bfcc",
+   "bytes": 132287,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_SAPS_3.png",
+   "sha256": "308ca177bffce3247f1b2630aa26922abeb90470969f451cf6addee08493483c",
+   "bytes": 86709,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_SAPS_4.png",
+   "sha256": "ba37eaedf91941048874a23b2df7e671f829a25b00439d9085c6d1085a6a819e",
+   "bytes": 145100,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_SAPS_5.png",
+   "sha256": "3359c14f98a2984abbed01962ebd464526bb10bc526c46615df48f1debab5394",
+   "bytes": 110047,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_results/ViT_UNet_M_SAPS_6.png",
+   "sha256": "6708e6ef4fe6a9792e9634894207153e33a17c0328524aef651015fe54b99de6",
+   "bytes": 468547,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_RAPS_ws3_1.png",
+   "sha256": "65b6ad48a36db37e1e048987cfd2b1d5f5a2fc0ee11c5e72b9741407f0609007",
+   "bytes": 136132,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_RAPS_ws3_2.png",
+   "sha256": "07a3a422aa881792ddd16e9bf7939d8b9fc6ef7a6adff7c7f7beac60d3369cb6",
+   "bytes": 89232,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_RAPS_ws3_3.png",
+   "sha256": "a8433d29ab7639fbcfe51715bbd080127aa0cbc7fe0a55408227415f02ed4e85",
+   "bytes": 77041,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_RAPS_ws3_4.png",
+   "sha256": "a8520ce5279d0f69f0de25fe121ebebe551a0fd9b0ada7db169cc3f2412e1206",
+   "bytes": 121569,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_RAPS_ws3_5.png",
+   "sha256": "a677ea5502dbc8cb51fb5c039bef7dfe4d5b7427022288425c59b149093a29e4",
+   "bytes": 83135,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_RAPS_ws3_6.png",
+   "sha256": "8eb6d804f6f6edabf97b7ac2bfb4c6f70e9e1307f4d3428313242c79aad58728",
+   "bytes": 391026,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_SAPS_ws3_1.png",
+   "sha256": "b5976a9550063a4b2846ad6ec1424af9f82541bd4d2b300b6c448c0efe869ae4",
+   "bytes": 147374,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_SAPS_ws3_2.png",
+   "sha256": "d0b765054337143404e145c9fd7b8ac1bdc44e4a366ffd91914566b0a45c4615",
+   "bytes": 90713,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_SAPS_ws3_3.png",
+   "sha256": "e5fffe49ab79a81e4ee500bf381adcfedee021950a329cfe1a4d6d6ee94b3a4e",
+   "bytes": 78534,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_SAPS_ws3_4.png",
+   "sha256": "df80b8229d67ff6001bfc99a2c57309d61b06560b0cf8d875655e1c014546b62",
+   "bytes": 127402,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_SAPS_ws3_5.png",
+   "sha256": "85b354303ec0bb066ea7cbff9a8edcb4907b9f20defbc3b76c27ec7f777bc5e5",
+   "bytes": 80747,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/AlexNet_SAPS_ws3_6.png",
+   "sha256": "e85231277d383bc90d993a399aeb226cc59701d5733299c03c35ec62b9121733",
+   "bytes": 345074,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_RAPS_ws3_1.png",
+   "sha256": "5350b855d3804ef360a351bdae9a3ad1074d3f3274f9ce2d203f980fd33e7b26",
+   "bytes": 128585,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_RAPS_ws3_2.png",
+   "sha256": "1111c0b275251bba64fcf46c07e6d03d19e65c9d420e0c3cf7caf2af1139945e",
+   "bytes": 88086,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_RAPS_ws3_3.png",
+   "sha256": "b969b798be7d5573ebd6db7ae7b9253b6d8b2f398a77ffd57da18e5a05e6216b",
+   "bytes": 86694,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_RAPS_ws3_4.png",
+   "sha256": "b217d0d76c30e0a590515b02c809ea673fe469aa2f410a7b41ae39e551baa1ec",
+   "bytes": 149200,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_RAPS_ws3_5.png",
+   "sha256": "e538f13e8f2f4f7e7426cb86096347862f2867a264ec94a878729d05353eec8c",
+   "bytes": 88114,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_RAPS_ws3_6.png",
+   "sha256": "4fa016eee2af56e623d1f9d658ad0d642090dd3e483dbbec065a674d5f74d001",
+   "bytes": 392497,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_SAPS_ws3_1.png",
+   "sha256": "0bd194f5f9b725edf8baba2eda51f9988392af522c5f09d6c27340325650cc76",
+   "bytes": 121782,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_SAPS_ws3_2.png",
+   "sha256": "b51ba1fcd30416090b95cc4b418fcbd2370873d3405df7ebdc744dc403566771",
+   "bytes": 91370,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_SAPS_ws3_3.png",
+   "sha256": "58a862487be8876ccb29bf25f57e984d6c1c85b36f0947cf61235961e63e4824",
+   "bytes": 71774,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_SAPS_ws3_4.png",
+   "sha256": "7a46bcb72d2834429e45ccc208b6f6639829b31d9e0af16a8ee3a4379559c073",
+   "bytes": 137350,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_SAPS_ws3_5.png",
+   "sha256": "32482cfa3ce623fa4874a0b5efdaef2507ddf71928336fd2b3eff59761f77138",
+   "bytes": 96970,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/GFNet_SAPS_ws3_6.png",
+   "sha256": "2ee48a86c4f9b2380b4d37577a5e47cf802f0cbeca9203f153b27ce8f4a32b2c",
+   "bytes": 365477,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_RAPS_ws3_1.png",
+   "sha256": "353854ccc3a771ba94882809f619e6d194d7cb24e089d6d76a354e0057ced8ba",
+   "bytes": 142311,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_RAPS_ws3_2.png",
+   "sha256": "88070452770ef49180fabb4c0db9f2ba3092203f0e778a408866f266e4196efc",
+   "bytes": 87184,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_RAPS_ws3_3.png",
+   "sha256": "96ab978b28b627dea884af8b193e79f14d6cc0d700f9a4d550f0383ab5164d59",
+   "bytes": 72517,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_RAPS_ws3_4.png",
+   "sha256": "5e53f42cd00a8c9ddddd7229ad63994efc33554dea7965a846976368636f5bab",
+   "bytes": 113795,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_RAPS_ws3_5.png",
+   "sha256": "801357671025ca060f85ca53cd33fc6aaa8c5e9476df73696fe7fa38d9c51301",
+   "bytes": 81534,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_RAPS_ws3_6.png",
+   "sha256": "f3b256496b9c15c83ab3edba87cef070ad5f471ab095342bfe368f6868b14ccb",
+   "bytes": 408647,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_SAPS_ws3_1.png",
+   "sha256": "165c20f14a582a2feae62f741d8d20f28ea6aa0dc8c044783d30883f49e7d2c2",
+   "bytes": 150158,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_SAPS_ws3_2.png",
+   "sha256": "5444c8de09e22441923425566fbef47398a3c1bfcd6df27000ecb699e3504a58",
+   "bytes": 88608,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_SAPS_ws3_3.png",
+   "sha256": "d757e4fadbd5e932bf9404e916127b430bb17455c7f5d5290eafa6dff1fb5447",
+   "bytes": 75853,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_SAPS_ws3_4.png",
+   "sha256": "2c2e177ebd7de9162dd2f697dcff00bfaf9130ff9861d345f67852b26b99f929",
+   "bytes": 123505,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_SAPS_ws3_5.png",
+   "sha256": "bc649d2ff45dc736e1a61a64394797ced82e5343be34f12d9e88ab63d105e2b4",
+   "bytes": 75342,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws3_all_models/ViT_SAPS_ws3_6.png",
+   "sha256": "cca56f6d00133e02813cc700dd24e3fff6ea9d81e70816d4409f18be3e2a0b3f",
+   "bytes": 390437,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_RAPS_ws5_1.png",
+   "sha256": "d9c0fd62ae75f446f6c33199352d40515dcaf260a4d8d2d4ae023ba863ecc03e",
+   "bytes": 143477,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_RAPS_ws5_2.png",
+   "sha256": "20f8c9fccabbfff91229327f32cde5cac11f9a2b6ce8ecd7ed437864e2c89351",
+   "bytes": 87572,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_RAPS_ws5_3.png",
+   "sha256": "1df7bb4b2fca3dc6bc2ebc9de583c5fcb936f751a0887c8b5ef13dac0ab8c01f",
+   "bytes": 75036,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_RAPS_ws5_4.png",
+   "sha256": "932d7691627abd1324b172e7276fcbd4259dcdf9eacff72e1bfcd982e47cbb8c",
+   "bytes": 138585,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_RAPS_ws5_5.png",
+   "sha256": "ac184fed008c92282fe83d32ca118dd2a0dda9704e2e0b6eb084371f9d1e5f93",
+   "bytes": 90829,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_RAPS_ws5_6.png",
+   "sha256": "fef758aad3b7ecfd1d618d49bcf1c14577e04a4f93cf76a337e38001156fda14",
+   "bytes": 408944,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_SAPS_ws5_1.png",
+   "sha256": "39d8e895e5e28b9012c2f1c3d814de82130ef97f1098a5be180f467c69570244",
+   "bytes": 138646,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_SAPS_ws5_2.png",
+   "sha256": "70a31e4cfa747627565f84b8a274a5d908499b431f1d18530fe02d3e6eec4a90",
+   "bytes": 92179,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_SAPS_ws5_3.png",
+   "sha256": "1a3ed1b33deb2e86cac71db60c0e09a4d1a6edbf6d4e70d70d12d1970621daaf",
+   "bytes": 74079,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_SAPS_ws5_4.png",
+   "sha256": "c40ff773917df7036aa6e5710ff90600b4eccaa8715c359e1a53acee971e91ae",
+   "bytes": 137163,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_SAPS_ws5_5.png",
+   "sha256": "f7ed061b38a3012b995f85ad1a018fa3685240f12ffbeff420414ded04657518",
+   "bytes": 91025,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/AlexNet_SAPS_ws5_6.png",
+   "sha256": "e87f8eeb00a9a3d1f8f2572ecdf603c7493d81e369cf7c53b659473fa62fbd0c",
+   "bytes": 371759,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_RAPS_ws5_1.png",
+   "sha256": "f5a9677d21de81dd78edd033fd8fb331486ad53492179ebb839e6e8bc2b3a473",
+   "bytes": 132833,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_RAPS_ws5_2.png",
+   "sha256": "885f43c0276bef0a2d592187061c5ff443960514e1255d1e3e04638bcba28df9",
+   "bytes": 86223,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_RAPS_ws5_3.png",
+   "sha256": "c2a99040490f35ccf3566a209529cc731961e9c718400a17a3c731776b733d13",
+   "bytes": 84013,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_RAPS_ws5_4.png",
+   "sha256": "1383300942b889c46bc7b427813f8404ef3f7656fb4e57d0285af21ec17505c0",
+   "bytes": 142724,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_RAPS_ws5_5.png",
+   "sha256": "737942a7232ea1540013b522efae751323f4a5d78728e6ba4fcbc04287afa1ea",
+   "bytes": 92279,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_RAPS_ws5_6.png",
+   "sha256": "92140c6d61925e220e6575c456011593f6f02dcb5ddcfd3c74573ffbfb923d91",
+   "bytes": 404513,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_SAPS_ws5_1.png",
+   "sha256": "70656293b70bb61d955807d1bbe729dbb1756b70fb4f2fe5f0625771efc17f47",
+   "bytes": 127514,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_SAPS_ws5_2.png",
+   "sha256": "e083907c5c3ea16ec0e2b810a85e2f7f88a95d6888d3d5d04a8fc04bc0cb5044",
+   "bytes": 89784,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_SAPS_ws5_3.png",
+   "sha256": "90e55921dbe7bf3d6b911050f84e407fb1857dd4991496216fc4153a704c9150",
+   "bytes": 72820,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_SAPS_ws5_4.png",
+   "sha256": "0042c88d8f96d68c83fafef00457e28563f0a859a9af2cec7c13916f7058c2c0",
+   "bytes": 137707,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_SAPS_ws5_5.png",
+   "sha256": "dd1aa3cb5b6ea051dbadfc26637a1d3e2c156e2b31872381503803701a5464fa",
+   "bytes": 96832,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/GFNet_SAPS_ws5_6.png",
+   "sha256": "490c4671d054e8b18c5639fb587a6ec0ee37f8bdbacc230e4cc567b4f93bfe32",
+   "bytes": 368712,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_RAPS_ws5_1.png",
+   "sha256": "ea5f1b23be7777327801283631f4a89d70b5c269a63c44525913d27faa108150",
+   "bytes": 140130,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_RAPS_ws5_2.png",
+   "sha256": "85e131ba383c4d8e914ee6542130087725842c696694687075fedbf910b0e3b4",
+   "bytes": 87028,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_RAPS_ws5_3.png",
+   "sha256": "387b303338b2f2f776886e6aa29041253d2890e383df449bd30ad73a4f57e85a",
+   "bytes": 74720,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_RAPS_ws5_4.png",
+   "sha256": "abfd00fc906f30fbaa9cb1d6c6581847ab754ac7bb372da26752e1b81ab5d0e4",
+   "bytes": 118560,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_RAPS_ws5_5.png",
+   "sha256": "765a1d6777dddf22acab3cfae2934035d3c1f149241f2dc3d12c22eb7a05835b",
+   "bytes": 83022,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_RAPS_ws5_6.png",
+   "sha256": "ff418930b2c17f9793e6ab53f4f1656098f132927ef0be9fecbe9c01336319d8",
+   "bytes": 407747,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_SAPS_ws5_1.png",
+   "sha256": "595c46a310b63599441a231b1a34d3bcc8aeed38c9a50b6bbd0e869bf8020e6e",
+   "bytes": 142620,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_SAPS_ws5_2.png",
+   "sha256": "00fec1951de25de3f0c3569724b128ddeb18c4fdf2457a7847465356b1c1acf4",
+   "bytes": 87711,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_SAPS_ws5_3.png",
+   "sha256": "3c2ef9f8a565ba4b63f1783e36f33d860be4ed6bbec68553f7a633c71d9bacf1",
+   "bytes": 76261,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_SAPS_ws5_4.png",
+   "sha256": "d2b6b9e1318dde16b37bb46361523c19450da2f78cd1136ed6d38f2dca64b642",
+   "bytes": 126406,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_SAPS_ws5_5.png",
+   "sha256": "43cb94b613c4f468f7cc071f8fcee2ad261d4fa47ac1f862d6092611dd58070a",
+   "bytes": 75000,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws5_all_models/ViT_SAPS_ws5_6.png",
+   "sha256": "162d229f08a21297f85a3047851b3910281a0f2cedd02031197b7d1ce1d3c240",
+   "bytes": 396215,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_RAPS_ws7_1.png",
+   "sha256": "67c6d315c8b2ab1a22f5c3297ad8f2008e0077608dccb0beda6c3c8b93ba181a",
+   "bytes": 137535,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_RAPS_ws7_2.png",
+   "sha256": "53e939318352caff066bfe309ceed75c9bbeb6fb1bdea379e5e60c70432d675f",
+   "bytes": 86007,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_RAPS_ws7_3.png",
+   "sha256": "13683a4028b790e0139d113a55f442220d918b85b6fef059bcd07c8965529cd6",
+   "bytes": 76609,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_RAPS_ws7_4.png",
+   "sha256": "2d7e64aae367a8727b5e652925ae3a8ee0788e4ffd8e4d00442ab4b28bfa7db7",
+   "bytes": 141023,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_RAPS_ws7_5.png",
+   "sha256": "fbb4389709ba26992fb5dc8b3c2ced133b2a7c2a76cfb3bc4aae15b265b912d3",
+   "bytes": 90349,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_RAPS_ws7_6.png",
+   "sha256": "ac5541b19865e85ea7c9cf91369789937b74e0f98515a618c8f93bdb9baf60c2",
+   "bytes": 402417,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_SAPS_ws7_1.png",
+   "sha256": "a30065d92315d9cd50ae1f016f9d4f05925b07ed5b12a433dcb58d4e3d9edd07",
+   "bytes": 142297,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_SAPS_ws7_2.png",
+   "sha256": "5dcc902363d1e8f4e98d3a1c5356624c48e7a2baf66807934e1e632885f05270",
+   "bytes": 89828,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_SAPS_ws7_3.png",
+   "sha256": "3bc3698cec41381d0d611a7c9b583e028fab29f610809a50e43c94813795f924",
+   "bytes": 77488,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_SAPS_ws7_4.png",
+   "sha256": "46649ffc7a19d28aac42ec4275192df092c8af9520314623861e95d6396017ef",
+   "bytes": 141000,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_SAPS_ws7_5.png",
+   "sha256": "56583a0c0070d8d42cb3e75e34bca9b69148aa566cb7b8b70dc3a2483f834fcf",
+   "bytes": 90623,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/AlexNet_SAPS_ws7_6.png",
+   "sha256": "8b20091475e56d1aeac0d11dace2a5ffad0a6a3c7ad1459d548043d68af66565",
+   "bytes": 349025,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_RAPS_ws7_1.png",
+   "sha256": "bfc90cd67f925d45fdfbc2b037550e810af606118b17afc5d64403a1760dac69",
+   "bytes": 121302,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_RAPS_ws7_2.png",
+   "sha256": "02349e4e53f3b3477c169ca9fde84440d5ac09bb154c5554c11499ef702da5a9",
+   "bytes": 86157,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_RAPS_ws7_3.png",
+   "sha256": "09f1b604f6fdea35ec9fd983c9a15ceb913b184d50f49e91f4ddcdf1ec04dc6f",
+   "bytes": 81430,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_RAPS_ws7_4.png",
+   "sha256": "67c3c3754cf330a767f275db26b5079ad9b04b5d83535bd418a6faed9b0deeeb",
+   "bytes": 138818,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_RAPS_ws7_5.png",
+   "sha256": "46e104d7936638ee634b2f62e0b7b116818a95ddafc04d3b734e1b92d1429a18",
+   "bytes": 92997,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_RAPS_ws7_6.png",
+   "sha256": "5c8cf7dc782444f87f9f6c7ab5ae1ac44cbc2e3d5f4bc477743af5f69912f0fb",
+   "bytes": 393752,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_SAPS_ws7_1.png",
+   "sha256": "f5785b8a9f8c507558c0f0171431a940f5b7e8fdc2acd248b66efdcbbe13d8a5",
+   "bytes": 119031,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_SAPS_ws7_2.png",
+   "sha256": "7a6f6122a4084196407e5bf12cddd9b26fb2125092e385f8e4c72ee6054adf61",
+   "bytes": 87657,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_SAPS_ws7_3.png",
+   "sha256": "4bf1fd836455189dade443f24049a29c7422429401c5ea36b46472a32a7c8445",
+   "bytes": 73976,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_SAPS_ws7_4.png",
+   "sha256": "ac54e13fb7dd8c89884afbdd8cf1b869a4cca64d00839ec5cd974bbfddd858e0",
+   "bytes": 136586,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_SAPS_ws7_5.png",
+   "sha256": "f171c2eb3e9507480e9c22b70115bb3973153cd0f10dcaca87c4fa8f599bdecd",
+   "bytes": 95281,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/GFNet_SAPS_ws7_6.png",
+   "sha256": "673e298ce9147a0bd38aeb3b1d87d6b1a08882372d88e33b2a6dbc2f89dd5770",
+   "bytes": 375873,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_RAPS_ws7_1.png",
+   "sha256": "b6fa19ead5454e20c28f9ca5c0a6732f2b96e7a8bc3a1068e619a0fe5f42981a",
+   "bytes": 139210,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_RAPS_ws7_2.png",
+   "sha256": "ec6eac9d9709d849ec20ce9b5cee23bc970f7724e7894b5c2f4804d39cdeee99",
+   "bytes": 88800,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_RAPS_ws7_3.png",
+   "sha256": "e2f820448af9105bcf554443934f85347d484f97a95b141667b18ba19e4bfdd7",
+   "bytes": 75421,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_RAPS_ws7_4.png",
+   "sha256": "737fd4ff419ccdc455db59bf28ccfd9716e0428fb838be420274242be4bd5ae8",
+   "bytes": 121881,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_RAPS_ws7_5.png",
+   "sha256": "7f9c4a48f7f32999ce6e4d28e7162fde7e6bb1009c2f0e385e32fd81645958c3",
+   "bytes": 85472,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_RAPS_ws7_6.png",
+   "sha256": "3a64202efb29ad67f610dd2dc497f41da23b237713685256df66ca4401a0221d",
+   "bytes": 401096,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_SAPS_ws7_1.png",
+   "sha256": "6541155fd1a1a9a79cc5fba1a479beb7997fa4410b6d39d5550da2bd41993788",
+   "bytes": 145282,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_SAPS_ws7_2.png",
+   "sha256": "513569af08a38f0355248b1af2fe145466b9a36f18b264927aaab81bfb5e5b73",
+   "bytes": 88838,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_SAPS_ws7_3.png",
+   "sha256": "1d2c0dff1bcb780ac4f9b49aa7f8b599610c49bc120bd0bea680eb1afcc30727",
+   "bytes": 77164,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_SAPS_ws7_4.png",
+   "sha256": "7e0ef99e38745e27267fc9a9ade6f93b3490e48f0dec15b5c26caeb2d54f3dbb",
+   "bytes": 128843,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_SAPS_ws7_5.png",
+   "sha256": "c9e4f1c54b4e398f1a57df0bb21bb8220177c5e6987d17aa2ac19cd18e8998a4",
+   "bytes": 75293,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws7_all_models/ViT_SAPS_ws7_6.png",
+   "sha256": "13996b61cc90f48119fd3571969ca5bb5cfa44208cd01b1607150050a1022c2a",
+   "bytes": 375663,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_RAPS_ws9_1.png",
+   "sha256": "e27a6c90bb082028627537bd087ecc7a4a5e191c3b8e48b359c1497be2881de1",
+   "bytes": 145091,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_RAPS_ws9_2.png",
+   "sha256": "d076e8b25f4759afdd75d9c60422440bc01792307d2fee163fa75d5d5cfbb97c",
+   "bytes": 89369,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_RAPS_ws9_3.png",
+   "sha256": "73111210bc288936d171155870f45032eca532002dae27f9eec8cd35fef1728e",
+   "bytes": 79606,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_RAPS_ws9_4.png",
+   "sha256": "be9a944e72fb545a4f6a60c1debe7960a8f3d21ccb86f2625dde0d412a6ba13e",
+   "bytes": 143947,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_RAPS_ws9_5.png",
+   "sha256": "46e9810ea26db2b106dd8f76e96ce947f4ba72e20d4a77e1b91482cacd678ca4",
+   "bytes": 92412,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_RAPS_ws9_6.png",
+   "sha256": "3683ceebd6c054604e1fd20b6b19141d4ada6ffba04a979c0c90db6e79463fc8",
+   "bytes": 403895,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_SAPS_ws9_1.png",
+   "sha256": "b8aa4fe2dc698efe84b88c19366cf42da26c160bfffc1351514a816820fdaefa",
+   "bytes": 136018,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_SAPS_ws9_2.png",
+   "sha256": "5c02230dc9727abb9bd504a2b3138198e86ad773918c91c9c0b6726a3e5c2323",
+   "bytes": 90876,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_SAPS_ws9_3.png",
+   "sha256": "3be414679d6dfa0b947cec37da25dfff1e88ed1752ca94616a805f6d9fc92fdf",
+   "bytes": 80691,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_SAPS_ws9_4.png",
+   "sha256": "39c49d620f797f2e6011b2bb07e0c16e733e66b64634c82349ed17c6852272a8",
+   "bytes": 142995,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_SAPS_ws9_5.png",
+   "sha256": "18fb8bb95679a433983fcb1e652052fb4e045a446419323a8deeb607a5c414ea",
+   "bytes": 90945,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/AlexNet_SAPS_ws9_6.png",
+   "sha256": "c1d754402bd533d091614fb63b30949977a3511d87a8b22bb8c85cabb53de695",
+   "bytes": 351794,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_RAPS_ws9_1.png",
+   "sha256": "e70c68744d859cc8bc8c9ad6e3af1bce0ca50cee0f4f5fe64fa04289b45cd7d0",
+   "bytes": 122949,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_RAPS_ws9_2.png",
+   "sha256": "c48ec71a3f89567361a853862825560272600d11b508256b55f474917b6910e3",
+   "bytes": 86311,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_RAPS_ws9_3.png",
+   "sha256": "c1768032145c1a4a6ae1d2d09c8a89b26a63df1445c368e02fcf00be043d3914",
+   "bytes": 83511,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_RAPS_ws9_4.png",
+   "sha256": "19031893db6d7aca26076f83796a9ccb435124c01998eb4f11fe149b5e1ae5b2",
+   "bytes": 173026,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_RAPS_ws9_5.png",
+   "sha256": "7a0ca173017bacb61163a929771ee2fc1e9fe5b62a8e62b2e2a3b7572da95891",
+   "bytes": 93118,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_RAPS_ws9_6.png",
+   "sha256": "70749ec27410ac5caa5904ab47c54b1a0a639fe7c0ef766dee726cbc439ad60e",
+   "bytes": 404689,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_SAPS_ws9_1.png",
+   "sha256": "7218e5c4af4ef9385c12d0c26ce64b3070d6429485c5143373b9e13efa3469ff",
+   "bytes": 121496,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_SAPS_ws9_2.png",
+   "sha256": "efe751ef94f61da415ebe81342806eefaaa9f93f766158a6212f756498d904c8",
+   "bytes": 88776,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_SAPS_ws9_3.png",
+   "sha256": "de46da6bb18471b793fde57729ce2180bdc6c1f0b20e7e1db0efa7ed3577436e",
+   "bytes": 75451,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_SAPS_ws9_4.png",
+   "sha256": "7af45e19e001dceba879bfe6220cbc124fccaba1cc0a87d1ace9c6bd000caa6c",
+   "bytes": 132905,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_SAPS_ws9_5.png",
+   "sha256": "e9c41f45bef1c27bfd538bbcd4a219d418757f5e1644dc0f4a0dca7e6ef316c0",
+   "bytes": 97401,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/GFNet_SAPS_ws9_6.png",
+   "sha256": "e8f03f100b31c5ec5971c11e73457b18bc132ce21dafc259b662eba968f985ae",
+   "bytes": 387178,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_RAPS_ws9_1.png",
+   "sha256": "f9f013c14afc27c9123ddd69bf9f77b8db740359d39fed95032ecc2145a114ff",
+   "bytes": 128632,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_RAPS_ws9_2.png",
+   "sha256": "921aa38a58970249d54cb725d793961aa5058a6ec5a7a473fd4a6aca20115e2e",
+   "bytes": 87466,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_RAPS_ws9_3.png",
+   "sha256": "0206c1c669fa2316efee6f3ba5d551dceeb5891904b38559bc654294d32db172",
+   "bytes": 75923,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_RAPS_ws9_4.png",
+   "sha256": "672877c3a61083455605b31ddf6b111a046f35faa53f96cfc4b7fbb078156a54",
+   "bytes": 122912,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_RAPS_ws9_5.png",
+   "sha256": "476281d9ae6df358062bcd746a76b67815c4baaeb9966ae6d6e4fad08de967d4",
+   "bytes": 86113,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_RAPS_ws9_6.png",
+   "sha256": "5fe92d9f40194d64044edd01acb4a6dfe372a6b66e9251a75268b99423c89e04",
+   "bytes": 406167,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_SAPS_ws9_1.png",
+   "sha256": "3350b7a839d94dc33b9ce04d6990d539e0e97c4b563aaaf79d9109390f7c0171",
+   "bytes": 156132,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_SAPS_ws9_2.png",
+   "sha256": "708c116ca76abd8f40e7238dc7abe52abb7792a471653c4b3f6b5756962890fe",
+   "bytes": 89368,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_SAPS_ws9_3.png",
+   "sha256": "5f76b4ec3a8d1d2e81fcb7f09682d52d9cb71955079d3bb63e61adfe45319a4b",
+   "bytes": 77073,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_SAPS_ws9_4.png",
+   "sha256": "f662707c704f44a2aa00504e713cfcdd0c50a7371502a4e2330cd969b43a6cc0",
+   "bytes": 129675,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_SAPS_ws9_5.png",
+   "sha256": "49b26354877297dad1f3f06152e9c26f446968ea8c364ab8742c8e26cb52d721",
+   "bytes": 78576,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multicp_sacp_ws9_all_models/ViT_SAPS_ws9_6.png",
+   "sha256": "c95a2a700747e12019014d115ad2d35f9ff0305dbc3fc350d5095b773d091d9b",
+   "bytes": 387063,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/AlexNet_CNN_MultiHead_1.png",
+   "sha256": "477eed2935a8570ad6e1ecd4c73fea8b6a0559140007f07d8f9ed5f39dfed58b",
+   "bytes": 262706,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/AlexNet_CNN_MultiHead_2.png",
+   "sha256": "ba04705cebd0e59c56ae6bacf62f8c5b64c9e8ecbff9d7c8e92a454c23aaff13",
+   "bytes": 241486,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/AlexNet_CNN_MultiHead_3.png",
+   "sha256": "12d1bb48523fb9f5fd84fe0989e08ac6603440fd5b52f7bcfe32f8923bcbacb9",
+   "bytes": 75570,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/GFNet_MultiHead_1.png",
+   "sha256": "f481d6765a49b0923522cdde432f6e2ef3f3d6bbe193e58a1151fd6759cd892e",
+   "bytes": 253620,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/GFNet_MultiHead_2.png",
+   "sha256": "19f67e23c435845d6f697a823deaba8ddad79928bbcc52c6f98ec2b8caf95866",
+   "bytes": 281373,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/GFNet_MultiHead_3.png",
+   "sha256": "9a12a8ab2a28806b2462d535087ac24a671caf63243088a55b44ae3750e41cea",
+   "bytes": 78457,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/ViT_UNet_MultiHead_1.png",
+   "sha256": "2a5a12e35a10cf95fa3f2e3881a12d923d635853f14b31854d8eb9989719389a",
+   "bytes": 300435,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/ViT_UNet_MultiHead_2.png",
+   "sha256": "1d5f391a33e79a57a44a5f9fe977d7910683eed8e6bec83c68ccc1be5a9ad3ef",
+   "bytes": 231470,
+   "github": true
+  },
+  {
+   "path": "figures/reports/multihead_training_report/ViT_UNet_MultiHead_3.png",
+   "sha256": "a711b7f6709bc18f42db7a431cb8f6d6396f024524a22fd19cebcf58af882c63",
+   "bytes": 77505,
+   "github": true
+  },
+  {
+   "path": "figures/results/Results/75% ps_9 Performance Measure.png",
+   "sha256": "7eecf60db6824e6902ad93b10d93e385094cf45bbe1ce937d0e3ef879cf17748",
+   "bytes": 105814,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Certain_vs_Uncertain_Map.png",
+   "sha256": "676efe0d3d325952a0037f4382c1e24b3eb8a001a5f559dfd0f039a0fb832a09",
+   "bytes": 66014,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Class___Uncertain_Mask.png",
+   "sha256": "727e651741cbf8cc489889c8411af0b88b1cab682360c9a11c89104243e34748",
+   "bytes": 121128,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_P-Value_Distribution.png",
+   "sha256": "17e0ba58ac0bf6bd3223b3a2f47defa4dfe6e574aaf613242848aa9974652688",
+   "bytes": 57743,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Per-Class_Accuracy.png",
+   "sha256": "657dfc56da01f4027e22b1005d5508041d39f3803251add9bbda856a2b136239",
+   "bytes": 59441,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Per-Class_Mean_P-Value.png",
+   "sha256": "c30c05733a5b7b9b04427bc91393ddbffc71ce5cb21163badaf15eda9d663a08",
+   "bytes": 78142,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Per-Class_Uncertainty_Rate.png",
+   "sha256": "4bbd62c714e194eabcb007e629c8e9367d0881127bb99d9310990d5073c8b689",
+   "bytes": 63269,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Pixel_Counts.png",
+   "sha256": "e4b07f1c933c70e6595c66eba45adace7aeccca4bd184f4335b842f467689b45",
+   "bytes": 83025,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/AlexNet_CNN_Top1-Top2_Gap_Distribution.png",
+   "sha256": "5bee385063d19c53f054c83b7b4d432194000601339938d1ca8172c73414b90c",
+   "bytes": 58696,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Certain_vs_Uncertain_Map.png",
+   "sha256": "ec9b71a996837d9be14cf72bfba19dd2da06d63853a5c6ab235c17bc7a5b9a8f",
+   "bytes": 48761,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Class___Uncertain_Mask.png",
+   "sha256": "fb1790f1f5b2a97d5919a0ac06d98bc3782bf992a62e2ee648956c098398ebab",
+   "bytes": 107147,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_P-Value_Distribution.png",
+   "sha256": "6e672b3251179bba726050a6d67b7f3a3f8b1e506dff34257140899c834d39d7",
+   "bytes": 52800,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Per-Class_Accuracy.png",
+   "sha256": "669051e019b232303aea80a3b66db3a08e6716fdd943a8b5dffcb67152b3d89b",
+   "bytes": 60340,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Per-Class_Mean_P-Value.png",
+   "sha256": "87ac8bfc53354cbfaec291338abc2aa3071ea435adf160b09dd3013a6428397e",
+   "bytes": 69240,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Per-Class_Uncertainty_Rate.png",
+   "sha256": "28a8d1632b03669d6426e76c39fd290f9979d9169ac6f050c6cf4625f0598056",
+   "bytes": 67239,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Pixel_Counts.png",
+   "sha256": "91717e12c51952d3e86faa3d4d56168d0a4373ec084a9579921452a8f2328336",
+   "bytes": 79990,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/GFNet_Top1-Top2_Gap_Distribution.png",
+   "sha256": "940b39b308e3b97b1c48b3a8aec46a2c488bef6436c688af56680b4d4965b781",
+   "bytes": 57407,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Certain_vs_Uncertain_Map.png",
+   "sha256": "9746829142444814abf2c49d05678de1836989a56f90ffde4ea73581ebdc02b5",
+   "bytes": 42358,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Class___Uncertain_Mask.png",
+   "sha256": "f1968cca1d219baa216aaba3c78412efc1f0164a23a59594903ae73d127ddafe",
+   "bytes": 105088,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_P-Value_Distribution.png",
+   "sha256": "79d24f15e8a55803b9998e419f88f84ef25bc9e16bc4ffc1de253b251dbb5973",
+   "bytes": 51966,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Per-Class_Accuracy.png",
+   "sha256": "7fc7a9217ee6c42e753b8f41babc6951403131c17eb336b73ef4c16d0d0858e5",
+   "bytes": 58396,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Per-Class_Mean_P-Value.png",
+   "sha256": "b0a7625b1500f31a1a5bd4af7d2357087bbc998839185714d6c1f6e550b966fc",
+   "bytes": 69322,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Per-Class_Uncertainty_Rate.png",
+   "sha256": "e05b49718ef066a7eef907789d4b2e41b2b6f339ed088553790f9b69c6cbbb33",
+   "bytes": 66255,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Pixel_Counts.png",
+   "sha256": "2bdcbe2226495e3230f4b4fe8cb75b9c8342f3efd59b4f186b8a90b99d8395ef",
+   "bytes": 70945,
+   "github": true
+  },
+  {
+   "path": "figures/results/maps/ViT_UNet_Top1-Top2_Gap_Distribution.png",
+   "sha256": "2a18b4effd063a5864c561989fee010ed9023f5852a90c2cf17dc8c3e7cd329d",
+   "bytes": 46342,
+   "github": true
+  },
+  {
+   "path": "figures/results/scene_visualizations/AlexNet_CNN_initial_classification.png",
+   "sha256": "d9f5e01976a2c321ea22c48f65c73eba6e90ebd5043288511a53dde1ec131ec9",
+   "bytes": 55019,
+   "github": true
+  },
+  {
+   "path": "figures/results/scene_visualizations/GFNet_initial_classification.png",
+   "sha256": "11f5000d5458e35a5624d69a56705b22935cae3cb55e937c2e3d2108b6c1656b",
+   "bytes": 50651,
+   "github": true
+  },
+  {
+   "path": "figures/results/scene_visualizations/ViT_UNet_initial_classification.png",
+   "sha256": "cda879c4bcd0d40f5a1d5c4ad73aa43ba4f9fd731ad155e75b6e6e5b2e4403db",
+   "bytes": 53708,
+   "github": true
+  },
+  {
+   "path": "figures/results/training_plots/uncertainty_proxy_metrics.png",
+   "sha256": "a868aee1e3edbf39673ccf375554d322acafe83f89f644bcee817ab2e1eb3b23",
+   "bytes": 96612,
+   "github": true
+  },
+  {
+   "path": "kaggle_logs/cla28-11-2026-19-39.log",
+   "sha256": "ff977f06b9025e6353f69ed918b075e379ee2934e8e2e9971ecd51b25bcf277c",
+   "bytes": 3338818,
+   "github": false
+  },
+  {
+   "path": "reports/CreDE_Results.xlsx",
+   "sha256": "027e225a3515daa6388501828f4172720ab23f438ed63a1bd57644f97fd8fa7d",
+   "bytes": 1618292,
+   "github": false
+  },
+  {
+   "path": "reports/conformal_reports_SACP_ws3_all_models.xlsx",
+   "sha256": "2346413a7e243a89108b1ee21d151b00e6b66faabfb13eb3a329763559d25383",
+   "bytes": 768368,
+   "github": false
+  },
+  {
+   "path": "reports/conformal_reports_SACP_ws5_all_models.xlsx",
+   "sha256": "70dcab805a26c38dc391ac0df4996676ae6a85954058e2f6b7d55b31ebb42d23",
+   "bytes": 777751,
+   "github": false
+  },
+  {
+   "path": "reports/conformal_reports_SACP_ws7_all_models.xlsx",
+   "sha256": "ca62e10a8fb2d68f504d9e0db04db3dc10ddde9105a859f539365ccacad110bf",
+   "bytes": 782725,
+   "github": false
+  },
+  {
+   "path": "reports/conformal_reports_SACP_ws9_all_models.xlsx",
+   "sha256": "789cbfb2aaf09acd12733ee4e0bd2a888149d640dd37dbdcfc4270f979cc9876",
+   "bytes": 783145,
+   "github": false
+  },
+  {
+   "path": "reports/credit/results/CREDIT_Results.xlsx",
+   "sha256": "a9ba7d170d3caa21b2c71605d896f863020c18436270354a1873162978be0614",
+   "bytes": 7023738,
+   "github": false
+  },
+  {
+   "path": "reports/dapm_full_reports_all_models.xlsx",
+   "sha256": "d499e4445adaa93dd6f187457a230f64a426742c069e194354dd6048072de651",
+   "bytes": 1446868,
+   "github": false
+  },
+  {
+   "path": "reports/initial_classification_maps.xlsx",
+   "sha256": "f0e5d737a15f8d620cd06c73dcd292e90963218e8aa7c72b78790aaaedabb28b",
+   "bytes": 563072,
+   "github": false
+  },
+  {
+   "path": "reports/models/initial_classification_maps.xlsx",
+   "sha256": "9dfeb0cbc8bf1be5be8bb95c977cd76975a842cab3571b47e1844ef010722e34",
+   "bytes": 576052,
+   "github": false
+  },
+  {
+   "path": "reports/models/multihead_training_report.xlsx",
+   "sha256": "aff787383f465610402bed8cd16d1df7eeaf56c0e4992f3483b4ab65a164fe70",
+   "bytes": 1571169,
+   "github": false
+  },
+  {
+   "path": "reports/multicp_results.xlsx",
+   "sha256": "b540397f7fc99dee607d13ce31286b975ae89fe7f6a6ed10c55612c63a950abf",
+   "bytes": 5861043,
+   "github": false
+  },
+  {
+   "path": "reports/results/conformal_uncertainty_results/dapm_conformal_reports_all_models.xlsx",
+   "sha256": "d43a2d3cc86699ca84765f5ba9947a458d884ecfd99767b916d9782881910fcc",
+   "bytes": 3483336,
+   "github": false
+  },
+  {
+   "path": "reports/results/uncertainty_results/conformal_reports_all_models.xlsx",
+   "sha256": "ea4ddfe6adc43e1fd8d10ef2b6d500b6c8134d4ece6c0b32a50a6527c4fa61b3",
+   "bytes": 3328275,
+   "github": false
+  },
+  {
+   "path": "reports/results/window_3/multicp_sacp_ws3_all_models.xlsx",
+   "sha256": "aa1709081f0ce71c5c4185a8cb73cb1f29dda93a7aef258f9add1919e4303545",
+   "bytes": 4743140,
+   "github": false
+  },
+  {
+   "path": "reports/results/window_5/multicp_sacp_ws5_all_models.xlsx",
+   "sha256": "21a610bf1cca481543c3af2205fa41b1a48c07a976b8c117809c6142673fcd31",
+   "bytes": 4842074,
+   "github": false
+  },
+  {
+   "path": "reports/results/window_7/multicp_sacp_ws7_all_models.xlsx",
+   "sha256": "e2ee3d5e6417f380dbd3418853677d8feb37d71783fb00bcf90e08e304f46010",
+   "bytes": 4756744,
+   "github": false
+  },
+  {
+   "path": "reports/results/window_9/multicp_sacp_ws9_all_models.xlsx",
+   "sha256": "ce95b2a886a287aef6cad9c3370082bf1ea414510943f54fa37acdfa1c6e59dd",
+   "bytes": 4867836,
+   "github": false
+  },
+  {
+   "path": "tables/AlexNet_CNN_classification_report.json",
+   "sha256": "983331ef6762bf0717c20a0e437bdddc00e85a1b2319f080f5240599f17befb2",
+   "bytes": 1203,
+   "github": true
+  },
+  {
+   "path": "tables/CreDE_Credal_Coverage_ClassWise.csv",
+   "sha256": "fa243ae051851990d741ac7b194e78b0241eba8f108ed4a0651a72183b6296ea",
+   "bytes": 556,
+   "github": true
+  },
+  {
+   "path": "tables/CreDE_Credal_Coverage_Overall.csv",
+   "sha256": "493eb6fa0504ea87c87e370da085c54c78479367c11e45eec060750d7e577c9f",
+   "bytes": 315,
+   "github": true
+  },
+  {
+   "path": "tables/CreDE_Master_Summary.csv",
+   "sha256": "3e1b9ae5441f91f4a34b3bf6bf295a4d414532b2da4de382483fca8b87ea58ea",
+   "bytes": 625,
+   "github": true
+  },
+  {
+   "path": "tables/GFNet_classification_report.json",
+   "sha256": "c3bda1e6cd71be31ef8e06e2ebf80f7c8519373ea38728a58aa18a3bedc1f70a",
+   "bytes": 1337,
+   "github": true
+  },
+  {
+   "path": "tables/ViT_UNet_classification_report.json",
+   "sha256": "732f6e9b71dc8fc11831e76a00a4db0199430cf48d49fb1b40fa372d7b6d8eca",
+   "bytes": 1336,
+   "github": true
+  },
+  {
+   "path": "tables/classification_summary.csv",
+   "sha256": "cad646e547e6fceddf6d19fb086003bae01c376e7854a25cc4c4c1f00d14bd27",
+   "bytes": 5350,
+   "github": true
+  },
+  {
+   "path": "tables/combined_per_class_all_windows.csv",
+   "sha256": "98b77c184c9effe7f618c8c931ec972f5b621003e92cb586551d350d8db7ab0a",
+   "bytes": 2375,
+   "github": true
+  },
+  {
+   "path": "tables/combined_summary_all_windows.csv",
+   "sha256": "852c64fe0e73792c88c79749ec38b49a83df1ef277421899ea0b1501c284c5fc",
+   "bytes": 1983,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/AlexNet_CNN_uncertain_pixels.csv",
+   "sha256": "5ac1a6377c713bb962bbd6b091ecb54edbc812be4c7c92d271b775512a2cdbc6",
+   "bytes": 3379338,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/GFNet_uncertain_pixels.csv",
+   "sha256": "053468ebcc0727c164b1ed2d365e565af2d3b3048de0363634e79aa82840527e",
+   "bytes": 1138240,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/ViT_UNet_uncertain_pixels.csv",
+   "sha256": "a3237e89557d46006d3db51ee1d9876eaa6c1229a4c9f326652e63311c7aac1c",
+   "bytes": 605299,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/credit_credal_coverage_classwise.csv",
+   "sha256": "bbd2e8c8304d0dfdbb1abd75235d0185c502facd3f95636a1f403e302f697486",
+   "bytes": 508,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/credit_credal_coverage_overall.csv",
+   "sha256": "ef66a995495da898eb900fa425db75c74017a6c51dcfb4005b459accfa6e74c7",
+   "bytes": 297,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/credit_evaluation_summary.csv",
+   "sha256": "a841ce576920fffb8912263118087fc802a1e2fc03d4c034d38c0a71b51a72d5",
+   "bytes": 790,
+   "github": true
+  },
+  {
+   "path": "tables/credit/results/credit_train_uncertainty_summary.csv",
+   "sha256": "fbf63faef7f992f996f8969024b21679b7fd15906124205e0c23d1b52e8ee7d6",
+   "bytes": 304,
+   "github": true
+  },
+  {
+   "path": "tables/dapm_full_per_class_metrics.csv",
+   "sha256": "779240c7199f3c395cb8e6810e05fe62614064bb80e232aa642ade4e272c2864",
+   "bytes": 2191,
+   "github": true
+  },
+  {
+   "path": "tables/dapm_full_run_config.json",
+   "sha256": "4e66565659259eaf8ce160dd2b4c2ffba30ffac9de1bdcaf9145591ef6717529",
+   "bytes": 659,
+   "github": true
+  },
+  {
+   "path": "tables/dapm_full_summary_metrics.csv",
+   "sha256": "d213bae59510e407ef591f7cbf5a1c8a332ba3676db8dcf5e0e1a93f6530bfae",
+   "bytes": 834,
+   "github": true
+  },
+  {
+   "path": "tables/model_registry_multihead.json",
+   "sha256": "6872442d7aca2fd55a572f70b4f98284e3d561fcd0d11d3855243ae3e8712ffa",
+   "bytes": 2573,
+   "github": true
+  },
+  {
+   "path": "tables/models/AlexNet_CNN_dapm_full_config.json",
+   "sha256": "6aaf0cb7988fe13f16ddd8b44cf598b30ddb4c46c2cbf43d3446645f3cbf2aad",
+   "bytes": 1073,
+   "github": true
+  },
+  {
+   "path": "tables/models/GFNet_dapm_full_config.json",
+   "sha256": "140a22326d42374efe20986719435f6eccaf9543e49e9eb77bab42b1772388b9",
+   "bytes": 1026,
+   "github": true
+  },
+  {
+   "path": "tables/models/ViT_UNet_dapm_full_config.json",
+   "sha256": "cf80064142ab3d3304ebb0562c299c96c45247aa689461209e20a878ad9322c9",
+   "bytes": 1049,
+   "github": true
+  },
+  {
+   "path": "tables/models/dapm_full_training_summary.csv",
+   "sha256": "e01c437056909e3898b72b9b00a3b92630823c6bf3fd10316a80666a0007fa0b",
+   "bytes": 2191,
+   "github": true
+  },
+  {
+   "path": "tables/multicp_per_class_coverage.csv",
+   "sha256": "89c5478b579d3f48de5aabe1e4384004b94d0061a6d4d3fbfccfeb97156f1a43",
+   "bytes": 2271,
+   "github": true
+  },
+  {
+   "path": "tables/multicp_summary_metrics.csv",
+   "sha256": "c2fac1a94cca77300a329881d870da30c87eb6de71441c8f5bb7fe7c18468664",
+   "bytes": 1212,
+   "github": true
+  },
+  {
+   "path": "tables/per_class_coverage_SACP_ws3.csv",
+   "sha256": "9a97754a17e57b55a7cb83c562f6106a4f9bbf5ef0ba80a5f58336b04da73efd",
+   "bytes": 632,
+   "github": true
+  },
+  {
+   "path": "tables/per_class_coverage_SACP_ws5.csv",
+   "sha256": "8411676e623aaf4fbe4637aaf68806f0e2a80a2a57c102bcefab253ce769e33a",
+   "bytes": 648,
+   "github": true
+  },
+  {
+   "path": "tables/per_class_coverage_SACP_ws7.csv",
+   "sha256": "5b3e3ebc88d5d5860234b477b062cc09a8f1d7e8a13cc3c33396bf182b467575",
+   "bytes": 632,
+   "github": true
+  },
+  {
+   "path": "tables/per_class_coverage_SACP_ws9.csv",
+   "sha256": "ba09c50983f33ea0f1f67608c41a350ce6771fe3b108f8caadd5893b13260369",
+   "bytes": 646,
+   "github": true
+  },
+  {
+   "path": "tables/results/combined_per_class_all_windows.csv",
+   "sha256": "a2101fc50d89cc62f114568eba0429bcb7b1a894fd680ec499c7af35a19325f7",
+   "bytes": 5069,
+   "github": true
+  },
+  {
+   "path": "tables/results/combined_summary_all_windows.csv",
+   "sha256": "4c8bb0c1ec4d21da364c682734eb9e2bf44c9790ef7caaf9919a755779d5509e",
+   "bytes": 4378,
+   "github": true
+  },
+  {
+   "path": "tables/results/conformal_uncertainty_results/dapm_conformal_per_class_coverage.csv",
+   "sha256": "c3201a511321f6764e52716a047ffe8c2787c7587d83d325083f32ba857fe639",
+   "bytes": 4339,
+   "github": true
+  },
+  {
+   "path": "tables/results/conformal_uncertainty_results/dapm_conformal_run_config.json",
+   "sha256": "f67c0349a34d192106785ed9b4f6244de9ee4b2d8dce66e1a752acfdd03d07b2",
+   "bytes": 727,
+   "github": true
+  },
+  {
+   "path": "tables/results/conformal_uncertainty_results/dapm_conformal_summary_metrics.csv",
+   "sha256": "51f886fd0f3f75547cf6e8cc533a0ace3f07815ea7f81facfa58fe0fe6e00d5b",
+   "bytes": 2113,
+   "github": true
+  },
+  {
+   "path": "tables/results/summary_metrics_SACP_ws3.csv",
+   "sha256": "d57002624e9585068bf4696e743a9dd034236e26b2218bcd066e1cef15071fc9",
+   "bytes": 631,
+   "github": true
+  },
+  {
+   "path": "tables/results/summary_metrics_SACP_ws5.csv",
+   "sha256": "43d86ba83a1dbae66d2bd4a2fbc517f44075ccba5ff763122b6a3930048e1f7f",
+   "bytes": 634,
+   "github": true
+  },
+  {
+   "path": "tables/results/summary_metrics_SACP_ws7.csv",
+   "sha256": "b254aa35dcec8ebbf25aed1f81257b7aebe65a75b18ac1b3e766184302ad34b9",
+   "bytes": 632,
+   "github": true
+  },
+  {
+   "path": "tables/results/summary_metrics_SACP_ws9.csv",
+   "sha256": "9da5cc442be7e6d30df644764ed61dd732e87c7ff3406cdf6eb0ad65ec2d693b",
+   "bytes": 629,
+   "github": true
+  },
+  {
+   "path": "tables/results/uncertainty_results/per_class_coverage.csv",
+   "sha256": "4bed720e91befca523fbe49956a881843a362d100e88cf7a2a876086d94e4eb2",
+   "bytes": 4357,
+   "github": true
+  },
+  {
+   "path": "tables/results/uncertainty_results/run_config.json",
+   "sha256": "7c9c55cfac8f65c19c85080a049b20bbfc5afe6cddcc3c6572f7f1ee167c0c69",
+   "bytes": 613,
+   "github": true
+  },
+  {
+   "path": "tables/results/uncertainty_results/summary_metrics.csv",
+   "sha256": "09a2f839c71d913f1796ffc9c5d41d22945b09ab87e7784839172c70806bf1ef",
+   "bytes": 2130,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_3/per_class_ws3.csv",
+   "sha256": "5334a36536c83f83bdd9bc1fc41360022198b613fa60dd484f903971b298b6db",
+   "bytes": 1351,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_3/summary_ws3.csv",
+   "sha256": "63e957aed243acf5180c3c5e6ba3dc6bfd41136ab1e272477ea2fdf904df4473",
+   "bytes": 1234,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_5/per_class_ws5.csv",
+   "sha256": "f90bccb9fc4a340302acae13310f4af8c1b94e8d2f4558b606084a741daf45d6",
+   "bytes": 1320,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_5/summary_ws5.csv",
+   "sha256": "57f212e5d0c1fb1f8e2adf127a9821f0b04e11634aa2ab261862a62d2506a8f9",
+   "bytes": 1233,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_7/per_class_ws7.csv",
+   "sha256": "4aeeae21874458a338d2ac334792b28ef211adc5d4194ebccc98c1e224fb9463",
+   "bytes": 1306,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_7/summary_ws7.csv",
+   "sha256": "33ee81b2d8509c67fb002fbd096886bae1e23d986ad3d1410968408ddeb86de7",
+   "bytes": 1234,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_9/per_class_ws9.csv",
+   "sha256": "f817f70b4531c93f26c04cde8def79aa5850b20d0c9a1a473371e218e24b6536",
+   "bytes": 1320,
+   "github": true
+  },
+  {
+   "path": "tables/results/window_9/summary_ws9.csv",
+   "sha256": "7d8b66e3e17cd30bb4ae30081759b65df5b7238400a8dcd40e5971858e8f6d20",
+   "bytes": 1238,
+   "github": true
+  }
+ ]
+}

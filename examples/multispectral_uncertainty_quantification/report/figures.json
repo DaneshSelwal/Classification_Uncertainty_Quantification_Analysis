@@ -1,0 +1,193 @@
+{
+ "suite": "multispectral_uncertainty_quantification",
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig01_scene.png",
+   "section": "scene",
+   "caption": "The ETM 108 Multispectral scene (330\u00d7307 pixels, 108 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 7 classes. The colours in (c) are the class colours used in every map below."
+  },
+  {
+   "n": 2,
+   "file": "fig02_classification_maps.png",
+   "section": "classification",
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only."
+  },
+  {
+   "n": 3,
+   "file": "fig03_class_area.png",
+   "section": "classification",
+   "caption": "How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background."
+  },
+  {
+   "n": 4,
+   "file": "fig04_conformal_summary.png",
+   "section": "conformal",
+   "caption": "Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative)."
+  },
+  {
+   "n": 5,
+   "file": "fig05_conformal_per_class.png",
+   "section": "conformal",
+   "caption": "Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this."
+  },
+  {
+   "n": 6,
+   "file": "fig06_conformal_maps.png",
+   "section": "conformal",
+   "caption": "Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5\u00d75 window, which smooths the conformal scores over neighbouring pixels."
+  },
+  {
+   "n": 7,
+   "file": "fig07_sacp_windows.png",
+   "section": "sacp",
+   "caption": "Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage."
+  },
+  {
+   "n": 8,
+   "file": "fig08_multicp_maps.png",
+   "section": "multicp",
+   "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
+  },
+  {
+   "n": 9,
+   "file": "fig09_multicp_pixel_counts.png",
+   "section": "multicp",
+   "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
+  },
+  {
+   "n": 10,
+   "file": "fig10_credal_decomposition.png",
+   "section": "credal",
+   "caption": "Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge)."
+  },
+  {
+   "n": 11,
+   "file": "fig11_credal_maps.png",
+   "section": "credal",
+   "caption": "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble)."
+  },
+  {
+   "n": 12,
+   "file": "fig12_dapm_maps.png",
+   "section": "dapm",
+   "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
+  }
+ ],
+ "stats": {
+  "labelled_per_class": {
+   "Class 0": 7310,
+   "Class 1": 3633,
+   "Class 2": 2861,
+   "Class 3": 1251,
+   "Class 4": 829,
+   "Class 5": 812,
+   "Class 6": 543
+  },
+  "labelled_total": 17239,
+  "predicted_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 47007,
+    "Class 1": 19339,
+    "Class 2": 10459,
+    "Class 3": 21163,
+    "Class 4": 0,
+    "Class 5": 3342,
+    "Class 6": 0
+   },
+   "GFNet": {
+    "Class 0": 41887,
+    "Class 1": 14757,
+    "Class 2": 18458,
+    "Class 3": 9690,
+    "Class 4": 6700,
+    "Class 5": 6208,
+    "Class 6": 3610
+   },
+   "ViT": {
+    "Class 0": 41779,
+    "Class 1": 16023,
+    "Class 2": 16903,
+    "Class 3": 11050,
+    "Class 4": 5972,
+    "Class 5": 6320,
+    "Class 6": 3263
+   }
+  },
+  "conformal_uncertain_share": {
+   "Split CP": {
+    "AlexNet": 0.6878787878787879,
+    "GFNet": 0.4350508340736354,
+    "ViT": 0.9119139275491067
+   },
+   "SACP 5\u00d75": {
+    "AlexNet": 0.7520975224558286,
+    "GFNet": 0.443756786102063,
+    "ViT": 0.9798933965057743
+   }
+  },
+  "multicp_pixels_per_class": {
+   "AlexNet": {
+    "Class 0": 34118,
+    "Class 1": 10495,
+    "Class 2": 0,
+    "Class 3": 0,
+    "Class 4": 0,
+    "Class 5": 0,
+    "Class 6": 0,
+    "uncertain": 56697
+   },
+   "GFNet": {
+    "Class 0": 25124,
+    "Class 1": 2829,
+    "Class 2": 5191,
+    "Class 3": 8698,
+    "Class 4": 738,
+    "Class 5": 622,
+    "Class 6": 387,
+    "uncertain": 57721
+   },
+   "ViT": {
+    "Class 0": 37032,
+    "Class 1": 14627,
+    "Class 2": 56,
+    "Class 3": 0,
+    "Class 4": 0,
+    "Class 5": 0,
+    "Class 6": 0,
+    "uncertain": 49595
+   }
+  },
+  "multicp_uncertain_share": {
+   "AlexNet": 0.559638732602902,
+   "GFNet": 0.5697463231665186,
+   "ViT": 0.4895370644556312
+  },
+  "credal_high_eu_share": {
+   "CREDIT": {
+    "AlexNet": 0.132217944921528,
+    "GFNet": 0.21200276379429475,
+    "ViT": 0.11283190208271641
+   },
+   "CreDE": {
+    "AlexNet": 0.0007501727371434212,
+    "GFNet": 0.016020136215575954,
+    "ViT": 0.1339453163557398
+   }
+  },
+  "dapm_uncertain_share": {
+   "AlexNet": 0.20963379725594708,
+   "GFNet": 0.045296614351988944,
+   "ViT": 0.0200769914124963
+  }
+ },
+ "class_names": [
+  "Class 0",
+  "Class 1",
+  "Class 2",
+  "Class 3",
+  "Class 4",
+  "Class 5",
+  "Class 6"
+ ]
+}
