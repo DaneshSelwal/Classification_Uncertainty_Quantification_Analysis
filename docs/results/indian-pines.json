@@ -316,31 +316,18 @@
    }
   }
  },
- "figures": [
-  "figures/notebooks/00_baseline_training/cell44_1.png",
-  "figures/notebooks/00_baseline_training/cell44_2.png",
-  "figures/notebooks/00_baseline_training/cell44_3.png",
-  "figures/notebooks/00_baseline_training/cell44_4.png",
-  "figures/notebooks/00_baseline_training/cell44_5.png",
-  "figures/notebooks/00_baseline_training/cell39_2.png",
-  "figures/notebooks/00_baseline_training/cell39_1.png",
-  "figures/reports/dapm_conformal_reports_all_models/Split_AlexNet_3.png",
-  "figures/reports/dapm_conformal_reports_all_models/Split_GFNet_3.png",
-  "figures/reports/dapm_conformal_reports_all_models/Split_ViT_3.png",
-  "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_AlexNet_3.png",
-  "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_GFNet_3.png",
-  "figures/reports/conformal_reports_SACP_ws5_all_models/SACP_ViT_3.png",
-  "figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_1.png",
-  "figures/reports/dapm_full_reports_all_models/DAPM_GFNet_1.png",
-  "figures/reports/dapm_full_reports_all_models/DAPM_ViT_1.png",
-  "figures/ensemble/results/AlexNet_CNN_CreDE_spatial_maps.png",
-  "figures/ensemble/results/GFNet_CreDE_spatial_maps.png",
-  "figures/ensemble/results/ViT_UNet_CreDE_spatial_maps.png",
-  "figures/AlexNet_CNN_CREDIT_spatial_maps.png",
-  "figures/GFNet_CREDIT_spatial_maps.png",
-  "figures/ViT_UNet_CREDIT_spatial_maps.png",
-  "figures/AlexNet_CNN_MultiHead_RAPS_prediction_map.png",
-  "figures/GFNet_MultiHead_RAPS_prediction_map.png",
-  "figures/ViT_UNet_MultiHead_RAPS_prediction_map.png"
+ "report_figures": [
+  "fig01_scene.png",
+  "fig02_classification_maps.png",
+  "fig03_class_area.png",
+  "fig04_conformal_summary.png",
+  "fig05_conformal_per_class.png",
+  "fig06_conformal_maps.png",
+  "fig07_sacp_windows.png",
+  "fig08_multicp_maps.png",
+  "fig09_multicp_pixel_counts.png",
+  "fig10_credal_decomposition.png",
+  "fig11_credal_maps.png",
+  "fig12_dapm_maps.png"
  ]
 }

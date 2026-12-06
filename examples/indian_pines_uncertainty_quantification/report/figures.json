@@ -1,0 +1,265 @@
+{
+ "suite": "indian_pines_uncertainty_quantification",
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig01_scene.png",
+   "section": "scene",
+   "caption": "The Indian Pines scene (145\u00d7145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below."
+  },
+  {
+   "n": 2,
+   "file": "fig02_classification_maps.png",
+   "section": "classification",
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only."
+  },
+  {
+   "n": 3,
+   "file": "fig03_class_area.png",
+   "section": "classification",
+   "caption": "How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background."
+  },
+  {
+   "n": 4,
+   "file": "fig04_conformal_summary.png",
+   "section": "conformal",
+   "caption": "Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative)."
+  },
+  {
+   "n": 5,
+   "file": "fig05_conformal_per_class.png",
+   "section": "conformal",
+   "caption": "Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this. Classes without held-out pixels are omitted (Alfalfa, Grass-pasture-mo\u2026, Oats, Stone-Steel-Towers)."
+  },
+  {
+   "n": 6,
+   "file": "fig06_conformal_maps.png",
+   "section": "conformal",
+   "caption": "Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5\u00d75 window, which smooths the conformal scores over neighbouring pixels."
+  },
+  {
+   "n": 7,
+   "file": "fig07_sacp_windows.png",
+   "section": "sacp",
+   "caption": "Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage."
+  },
+  {
+   "n": 8,
+   "file": "fig08_multicp_maps.png",
+   "section": "multicp",
+   "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
+  },
+  {
+   "n": 9,
+   "file": "fig09_multicp_pixel_counts.png",
+   "section": "multicp",
+   "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
+  },
+  {
+   "n": 10,
+   "file": "fig10_credal_decomposition.png",
+   "section": "credal",
+   "caption": "Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge)."
+  },
+  {
+   "n": 11,
+   "file": "fig11_credal_maps.png",
+   "section": "credal",
+   "caption": "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble)."
+  },
+  {
+   "n": 12,
+   "file": "fig12_dapm_maps.png",
+   "section": "dapm",
+   "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
+  }
+ ],
+ "stats": {
+  "labelled_per_class": {
+   "Alfalfa": 46,
+   "Corn-notill": 1428,
+   "Corn-mintill": 830,
+   "Corn": 237,
+   "Grass-pasture": 483,
+   "Grass-trees": 730,
+   "Grass-pasture-mowed": 28,
+   "Hay-windrowed": 478,
+   "Oats": 20,
+   "Soybean-notill": 972,
+   "Soybean-mintill": 2455,
+   "Soybean-clean": 593,
+   "Wheat": 205,
+   "Woods": 1265,
+   "Buildings-Grass-Trees": 386,
+   "Stone-Steel-Towers": 93
+  },
+  "labelled_total": 10249,
+  "predicted_pixels_per_class": {
+   "AlexNet": {
+    "Alfalfa": 0,
+    "Corn-notill": 1172,
+    "Corn-mintill": 1375,
+    "Corn": 318,
+    "Grass-pasture": 862,
+    "Grass-trees": 4105,
+    "Grass-pasture-mowed": 206,
+    "Hay-windrowed": 461,
+    "Oats": 141,
+    "Soybean-notill": 1349,
+    "Soybean-mintill": 4634,
+    "Soybean-clean": 526,
+    "Wheat": 74,
+    "Woods": 4869,
+    "Buildings-Grass-Trees": 765,
+    "Stone-Steel-Towers": 168
+   },
+   "GFNet": {
+    "Alfalfa": 0,
+    "Corn-notill": 2246,
+    "Corn-mintill": 1532,
+    "Corn": 328,
+    "Grass-pasture": 1120,
+    "Grass-trees": 2281,
+    "Grass-pasture-mowed": 107,
+    "Hay-windrowed": 1013,
+    "Oats": 66,
+    "Soybean-notill": 1444,
+    "Soybean-mintill": 3071,
+    "Soybean-clean": 897,
+    "Wheat": 177,
+    "Woods": 5038,
+    "Buildings-Grass-Trees": 1517,
+    "Stone-Steel-Towers": 188
+   },
+   "ViT": {
+    "Alfalfa": 0,
+    "Corn-notill": 2340,
+    "Corn-mintill": 1491,
+    "Corn": 283,
+    "Grass-pasture": 1471,
+    "Grass-trees": 2161,
+    "Grass-pasture-mowed": 139,
+    "Hay-windrowed": 861,
+    "Oats": 183,
+    "Soybean-notill": 1453,
+    "Soybean-mintill": 3148,
+    "Soybean-clean": 938,
+    "Wheat": 226,
+    "Woods": 4835,
+    "Buildings-Grass-Trees": 1267,
+    "Stone-Steel-Towers": 229
+   }
+  },
+  "conformal_uncertain_share": {
+   "Split CP": {
+    "AlexNet": 0.9954340071343638,
+    "GFNet": 0.8611652794292509,
+    "ViT": 0.9481093935790725
+   },
+   "SACP 5\u00d75": {
+    "AlexNet": 0.997384066587396,
+    "GFNet": 0.8797621878715814,
+    "ViT": 0.7584780023781212
+   }
+  },
+  "multicp_pixels_per_class": {
+   "AlexNet": {
+    "Alfalfa": 0,
+    "Corn-notill": 0,
+    "Corn-mintill": 0,
+    "Corn": 0,
+    "Grass-pasture": 0,
+    "Grass-trees": 0,
+    "Grass-pasture-mowed": 0,
+    "Hay-windrowed": 0,
+    "Oats": 0,
+    "Soybean-notill": 0,
+    "Soybean-mintill": 931,
+    "Soybean-clean": 0,
+    "Wheat": 0,
+    "Woods": 1309,
+    "Buildings-Grass-Trees": 0,
+    "Stone-Steel-Towers": 0,
+    "uncertain": 18785
+   },
+   "GFNet": {
+    "Alfalfa": 0,
+    "Corn-notill": 1835,
+    "Corn-mintill": 1597,
+    "Corn": 358,
+    "Grass-pasture": 1065,
+    "Grass-trees": 1259,
+    "Grass-pasture-mowed": 47,
+    "Hay-windrowed": 415,
+    "Oats": 77,
+    "Soybean-notill": 1293,
+    "Soybean-mintill": 2197,
+    "Soybean-clean": 855,
+    "Wheat": 96,
+    "Woods": 4560,
+    "Buildings-Grass-Trees": 1296,
+    "Stone-Steel-Towers": 116,
+    "uncertain": 3959
+   },
+   "ViT": {
+    "Alfalfa": 0,
+    "Corn-notill": 1303,
+    "Corn-mintill": 0,
+    "Corn": 0,
+    "Grass-pasture": 0,
+    "Grass-trees": 1947,
+    "Grass-pasture-mowed": 15,
+    "Hay-windrowed": 1385,
+    "Oats": 0,
+    "Soybean-notill": 0,
+    "Soybean-mintill": 4102,
+    "Soybean-clean": 0,
+    "Wheat": 0,
+    "Woods": 6626,
+    "Buildings-Grass-Trees": 583,
+    "Stone-Steel-Towers": 0,
+    "uncertain": 5064
+   }
+  },
+  "multicp_uncertain_share": {
+   "AlexNet": 0.8934601664684899,
+   "GFNet": 0.18829964328180737,
+   "ViT": 0.24085612366230677
+  },
+  "credal_high_eu_share": {
+   "CREDIT": {
+    "AlexNet": 0.4374791914387634,
+    "GFNet": 0.17136741973840666,
+    "ViT": 0.08741973840665875
+   },
+   "CreDE": {
+    "AlexNet": 0.23305588585017836,
+    "GFNet": 0.0001426872770511296,
+    "ViT": 0.11747919143876338
+   }
+  },
+  "dapm_uncertain_share": {
+   "AlexNet": 0.3069203329369798,
+   "GFNet": 0.1373602853745541,
+   "ViT": 0.053840665873959574
+  }
+ },
+ "class_names": [
+  "Alfalfa",
+  "Corn-notill",
+  "Corn-mintill",
+  "Corn",
+  "Grass-pasture",
+  "Grass-trees",
+  "Grass-pasture-mowed",
+  "Hay-windrowed",
+  "Oats",
+  "Soybean-notill",
+  "Soybean-mintill",
+  "Soybean-clean",
+  "Wheat",
+  "Woods",
+  "Buildings-Grass-Trees",
+  "Stone-Steel-Towers"
+ ]
+}

@@ -2,7 +2,7 @@
 """Build the per-dataset README (GitHub) and website page (GitHub Pages) from a run's tables.
 
 Every number is read from the CSV / JSON files the Kaggle run wrote (examples/<suite>/results/),
-nothing is typed by hand. Figures are referenced from results/figures/.
+nothing is typed by hand. Figures come from examples/<suite>/report/ (make_figures.py).
 
 Usage: build_pages.py [suite ...]        (default: every suite that has results/)
 Writes : examples/<suite>/README.md
@@ -261,62 +261,54 @@ def split_info(res: Path) -> str:
     return ""
 
 
-# ---------------------------------------------------------------- figures
-def _cell_with(nb: Path, marker: str) -> int | None:
-    """Index of the first code cell whose source contains `marker` and that displayed images."""
-    if not nb.exists():
-        return None
-    for i, c in enumerate(json.loads(nb.read_text())["cells"]):
-        if c.get("cell_type") == "code" and marker in "".join(c.get("source", [])) and any(
-                "image/png" in o.get("data", {}) for o in c.get("outputs", [])):
-            return i
-    return None
-
-
-def figure_list(res: Path) -> list[tuple[str, str]]:
-    """(caption, path relative to results/) of the figures shown on the page, if present."""
-    fig = res / "figures"
-    out = []
-    want = [  # (caption, notebook, text in the cell that draws it, which images of that cell)
-        ("Scene, ground truth and classification maps (stage 00)", "00_baseline_training", "Individual PNG paths", None),
-        ("Confusion matrices (stage 00)", "00_baseline_training", "Side-by-side confusion matrices", [2]),
-        ("Calibration metrics (stage 00)", "00_baseline_training", "Side-by-side confusion matrices", [1]),
-    ]
-    for cap, stem, marker, which in want:
-        i = _cell_with(res / "executed_notebooks" / f"{stem}.ipynb", marker)
-        if i is None:
-            continue
-        imgs = sorted((fig / "notebooks" / stem).glob(f"cell{i:02d}_*.png"),
-                      key=lambda p: int(p.stem.rsplit("_", 1)[1]))
-        if which is None and len(imgs) > 1:
-            imgs = imgs[:-1]          # last image of that cell is a thumbnail strip of the others
-        elif which is not None:
-            imgs = [p for p in imgs if int(p.stem.rsplit("_", 1)[1]) in which]
-        out += [(cap, p.relative_to(res).as_posix()) for p in imgs]
-    for pat, cap in (("Split_{}_3.png", "Split CP: predictions with the 95 % uncertainty mask (grey = set has more than one class)"),
-                     ("SACP_{}_3.png", "SACP (window 5×5): predictions with the 95 % uncertainty mask"),
-                     ("DAPM_{}_1.png", "DAPM: certain vs uncertain pixels (flip rate > 0.05)")):
-        found = []
-        for key, short in MODELS:
-            folder = "conformal_reports_SACP_ws5_all_models" if pat.startswith("SACP") else "*"
-            hit = sorted((fig / "reports").glob(f"{folder}/{pat.format(short)}")) if (fig / "reports").exists() else []
-            if hit:
-                found.append((short, hit[0]))
-        if found:
-            label = f"{cap} — left to right: {', '.join(s for s, _ in found)}"
-            out += [(label, p.relative_to(res).as_posix()) for _, p in found]
-    for pat, cap in (("{}_CreDE_spatial_maps.png", "CreDE uncertainty maps (TU / AU / EU)"),
-                     ("{}_CREDIT_spatial_maps.png", "CREDIT uncertainty maps"),
-                     ("{}_MultiHead_RAPS_prediction_map.png", "Multi-CP (RAPS) prediction map, uncertain pixels marked")):
-        found = [(short, sorted(fig.rglob(pat.format(key)))) for key, short in MODELS]
-        found = [(short, hit[0]) for short, hit in found if hit]
-        if found:
-            label = f"{cap} — left to right: {', '.join(s for s, _ in found)}"
-            out += [(label, p.relative_to(res).as_posix()) for _, p in found]
-    return out
-
-
 # ---------------------------------------------------------------- page
+def pct(x: float) -> str:
+    return "–" if x is None or math.isnan(x) else f"{x:.0%}"
+
+
+def rng(vals: list[float], fmt=f3) -> str:
+    vals = [v for v in vals if not math.isnan(v)]
+    if not vals:
+        return "–"
+    lo, hi = min(vals), max(vals)
+    return fmt(lo) if abs(hi - lo) < 5e-4 else f"{fmt(lo)}–{fmt(hi)}"
+
+
+def best(d: dict, key: str, high=True) -> tuple[str, float]:
+    items = [(m, v[key]) for m, v in d.items() if not math.isnan(v.get(key, math.nan))]
+    return max(items, key=lambda t: t[1]) if high else min(items, key=lambda t: t[1])
+
+
+class Page:
+    """Numbered figures/tables, so the text can refer to them."""
+
+    def __init__(self, img_prefix: str, site: bool, figs: list[dict]):
+        self.img, self.site, self.parts = img_prefix, site, []
+        self.fig_by_name = {f["file"].split("_", 1)[1].rsplit(".", 1)[0]: f for f in figs}
+        self.tables = 0
+
+    def add(self, *text: str):
+        self.parts.extend(text)
+
+    def fig_no(self, name: str) -> str:
+        f = self.fig_by_name.get(name)
+        return f"Figure {f['n']}" if f else ""
+
+    def figure(self, name: str):
+        f = self.fig_by_name.get(name)
+        if f:
+            self.add(f'<p align="center"><img src="{self.img}{f["file"]}" alt="Figure {f["n"]}" width="100%"></p>\n',
+                     f"**Figure {f['n']}.** {f['caption']}\n")
+
+    def table(self, caption: str, header: list[str], body: list[list[str]]) -> str:
+        self.tables += 1
+        self.add(f"**Table {self.tables}.** {caption}\n", table(header, body) + "\n")
+        return f"Table {self.tables}"
+
+    def text(self) -> str:
+        return "\n".join(self.parts)
+
+
 def build(suite: str) -> dict | None:
     meta = META.get(suite)
     res = ROOT / "examples" / suite / "results"
@@ -325,62 +317,211 @@ def build(suite: str) -> dict | None:
     status = json.loads((res / "run_status.json").read_text())
     ok = sum(s.get("ok", False) for s in status["stages"])
     minutes = sum(s.get("minutes") or 0 for s in status["stages"])
+    report_json = ROOT / "examples" / suite / "report" / "figures.json"
+    rep = json.loads(report_json.read_text()) if report_json.exists() else {"figures": [], "stats": {}}
+    figs, st = rep["figures"], rep["stats"]
 
-    cls_md, cls = classification(res)
-    cp_md, cp = conformal(res)
-    sacp_md, sacp_d = sacp(res)
-    mcp_md, mcp = multicp(res)
-    cred_md, cred = credal(res)
-    dapm_md, dapm_d = dapm(res)
-    figs = figure_list(res)
-
-    role = {"main": "**Main study**", "replication": "**Replication of the main study**",
-            "example": "Example implementation"}[meta["role"]]
+    _, cls = classification(res)
+    by_base = {r["model"]: r for r in baseline_summary(res)}
+    _, cp = conformal(res)
+    _, sacp_d = sacp(res)
+    _, mcp = multicp(res)
+    _, cred = credal(res)
+    _, dapm_d = dapm(res)
+    cp_rows = rows(res, "summary_metrics.csv")
+    target = num(cp_rows[0]["target_coverage"]) if cp_rows else 0.95
     H, W = meta["scene"]
+    role = {"main": "Main study", "replication": "Replication of the main study", "example": "Example implementation"}[meta["role"]]
     kernels = ", ".join(f"[`{k}`](https://www.kaggle.com/code/{k})" for k in meta.get("kernels", [])) or "see provenance"
 
     def page(img_prefix: str, nb_prefix: str, site: bool) -> str:
-        parts = [f"# {meta['name']}\n",
-                 f"{role} · {meta['kind']} · {H}×{W} pixels · {meta['bands']} bands · {meta['classes']} classes · "
-                 f"{meta['labelled']:,} labelled pixels\n"]
+        P = Page(img_prefix, site, figs)
+        P.add(f"# {meta['name']}\n",
+              f"*{role}* · {meta['kind']}\n")
+
+        # ---------- key results
+        keys = []
+        if cls:
+            m, a = best(cls, "accuracy")
+            keys.append(f"**Classification:** {m} is the most accurate backbone (accuracy {a:.3f}, "
+                        f"Cohen's κ {cls[m]['kappa']:.3f}); the three backbones span accuracy {rng([v['accuracy'] for v in cls.values()])}.")
+        if cp:
+            meets = [(meth, m) for meth, d in cp.items() for m, v in d.items() if v["coverage"] >= target - 0.005]
+            total = sum(len(d) for d in cp.values())
+            keys.append(f"**Conformal prediction:** {len(meets)} of {total} method–backbone combinations reach the "
+                        f"{target:.2f} coverage target (within 0.005); average set sizes range "
+                        f"{rng([v['set_size'] for d in cp.values() for v in d.values()], f2)} classes out of {meta['classes']}.")
+        if st.get("dapm_uncertain_share"):
+            d = st["dapm_uncertain_share"]
+            keys.append("**DAPM:** the share of scene pixels flagged uncertain is "
+                        + ", ".join(f"{pct(v)} ({m})" for m, v in d.items()) + ".")
+        if keys:
+            P.add("## Key results\n", "\n".join(f"* {k}" for k in keys) + "\n")
+
+        # ---------- 1 data
+        P.add("## 1. Study area and reference data\n")
+        lab = st.get("labelled_per_class", {})
+        facts = [["Scene", f"{H} × {W} pixels"], ["Spectral bands", str(meta["bands"])],
+                 ["Classes", str(meta["classes"])], ["Labelled pixels", f"{meta['labelled']:,}"]]
         if meta.get("source"):
-            parts.append(f"Data source: {meta['source']}\n")
-        parts.append(
-            f"Run `{meta['run']}`: **{ok}/{len(status['stages'])} pipeline stages completed**, {minutes / 60:.1f} h of "
-            f"Kaggle compute. Kernels: {kernels}.  \n"
-            f"Trained models and full reports: [Hugging Face]({HF}/tree/main/{suite}).\n")
+            facts.append(["Source", meta["source"]])
         si = split_info(res)
         if si:
-            parts.append(f"Leakage-free spatial block split (identical for every model and every stage): `{si}`\n")
-        for title, md in (("Classification (baseline models)", cls_md), ("Conformal prediction", cp_md),
-                          ("Spatially-aware conformal prediction (SACP)", sacp_md),
-                          ("Multi-head conformal prediction (Multi-CP, Bonferroni joint set)", mcp_md),
-                          ("Credal methods (CreDE, CREDIT)", cred_md), ("DAPM (diffusion)", dapm_md)):
-            if md:
-                parts.append(f"## {title}\n\n{md}\n")
-        if any("_ens_" in r.get("model", "") for r in rows(res, "classification_summary.csv")):
-            parts.append(note("Note on two result files",
-                         "In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and "
-                         "`<backbone>_classification_report.json` over the baseline files of the same name, so those "
-                         "files describe ensemble members, not the baseline models. The baseline numbers above are "
-                         "taken from the output of `00_baseline_training.ipynb`. Later stages load the baseline "
-                         "*model files*, which were not overwritten, so no uncertainty result is affected.", site))
-        if figs:
-            parts.append("## Figures\n")
-            groups: dict[str, list[str]] = {}
-            for cap, rel in figs:
-                groups.setdefault(cap, []).append(rel)
-            for cap, rels in groups.items():
-                width = {1: 70, 2: 48}.get(len(rels), 32)
-                imgs = "\n".join(f'<img src="{img_prefix}{r}" alt="{cap}" width="{width}%">' for r in rels)
-                parts.append(f"**{cap}**\n\n<p>\n{imgs}\n</p>\n")
-        parts.append("## Executed notebooks\n\nThe notebooks exactly as they ran on Kaggle, with every cell output:\n")
-        for nb in sorted((res / "executed_notebooks").glob("*.ipynb")):
-            parts.append(f"* [`{nb.name}`]({nb_prefix}executed_notebooks/{nb.name})")
-        parts.append(f"\nEvery result file is listed with its SHA-256 in [`MANIFEST.json`]({nb_prefix}MANIFEST.json).\n")
-        return "\n".join(parts)
+            facts.append(["Data split", f"`{si}`"])
+        facts.append(["Run", f"`{meta['run']}`, {ok}/{len(status['stages'])} stages completed, {minutes / 60:.1f} h on Kaggle ({kernels})"])
+        P.table("Dataset and run.", ["Item", "Value"], facts)
+        if lab:
+            big, small = max(lab, key=lab.get), min(lab, key=lab.get)
+            P.add(f"{P.fig_no('scene')} shows the scene and its reference labels. The classes are strongly imbalanced: "
+                  f"*{big}* has {lab[big]:,} labelled pixels and *{small}* only {lab[small]:,}. Small classes are hard "
+                  "to learn and, under a spatial split, may have few or no pixels in the evaluation set.\n")
+        P.figure("scene")
+        P.add("The split is spatial: the scene is cut into blocks and whole blocks go to training, validation, "
+              "calibration or evaluation; pixels whose input patch would reach into another set are dropped. This "
+              "avoids the optimistic accuracy that random pixel splits give on remote-sensing scenes, so the accuracies "
+              "below are lower than those usually quoted for this dataset.\n")
 
-    (ROOT / "examples" / suite / "README.md").write_text(page("results/", "results/", False))
+        # ---------- 2 classification
+        if cls:
+            P.add("## 2. Classification with three backbones\n",
+                  "Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the same split. "
+                  "Their test performance is in the table below and their maps of the whole scene in "
+                  f"{P.fig_no('classification_maps')}.\n")
+            body = []
+            for key, s in MODELS:
+                r = by_base.get(key)
+                if r:
+                    body.append([s, f3(r.get("test_accuracy")), f3(r.get("macro_f1")), f3(r.get("kappa")),
+                                 f3(r.get("test_nll")), f3(r.get("test_brier")), f3(r.get("test_ece_15bin"))])
+            P.table("Baseline classification on held-out pixels (higher is better for the first three columns, "
+                    "lower for NLL, Brier and ECE). Values as displayed by `00_baseline_training.ipynb`.",
+                    ["Backbone", "Accuracy", "Macro F1", "Cohen's κ", "NLL", "Brier", "ECE"], body)
+            P.figure("classification_maps")
+            if st.get("predicted_pixels_per_class"):
+                P.add(f"{P.fig_no('class_area')} counts the pixels each backbone assigns to every class. Differences "
+                      "between the bars show where the backbones disagree about the land cover of the unlabelled "
+                      "parts of the scene.\n")
+                P.figure("class_area")
+            if any("_ens_" in r.get("model", "") for r in rows(res, "classification_summary.csv")):
+                P.add(note("Where the baseline numbers come from",
+                           "In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and "
+                           "`<backbone>_classification_report.json` over the baseline files of the same name, so those "
+                           "files describe ensemble members. The numbers above are taken from the output of "
+                           "`00_baseline_training.ipynb`; later stages load the baseline *model files*, which were not "
+                           "overwritten, so no uncertainty result is affected.", site))
+
+        # ---------- 3 conformal
+        if cp:
+            P.add("## 3. Conformal prediction\n",
+                  "Conformal prediction replaces the single predicted class by a *set* of classes that contains the "
+                  f"true class for at least {target:.0%} of pixels, a guarantee that needs only that calibration and "
+                  "evaluation pixels are exchangeable. Five variants are compared: split CP, RAPS (regularised "
+                  "adaptive sets), class-conditional CP (coverage per class), clustered CP (coverage per group of "
+                  "similar classes) and RC3P.\n")
+            body = []
+            for meth, d in cp.items():
+                body.append([meth] + [f"{f3(d[m]['coverage'])} / {f2(d[m]['set_size'])}" if m in d else "–"
+                                      for _, m in MODELS])
+            P.table(f"Empirical coverage / average set size on held-out pixels (target {target:.2f}).",
+                    ["Method", "AlexNet", "GFNet", "ViT"], body)
+            P.figure("conformal_summary")
+            sizes = {m: cp.get("Split CP", {}).get(m, {}).get("set_size", math.nan) for _, m in MODELS}
+            if not all(math.isnan(v) for v in sizes.values()):
+                m_small = min((m for m in sizes if not math.isnan(sizes[m])), key=lambda m: sizes[m])
+                P.add(f"Coverage is close to the target for most combinations. The informative difference is the set size: "
+                      f"with split CP, {m_small} needs {sizes[m_small]:.1f} classes per pixel on average, the "
+                      f"other backbones {', '.join(f'{sizes[m]:.1f} ({m})' for m in sizes if m != m_small)}. "
+                      "At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.\n")
+            if "conformal_per_class" in P.fig_by_name:
+                P.add(f"{P.fig_no('conformal_per_class')} breaks split-CP coverage down by class.\n")
+                P.figure("conformal_per_class")
+            if st.get("conformal_uncertain_share"):
+                sh = st["conformal_uncertain_share"].get("Split CP", {})
+                P.add(f"{P.fig_no('conformal_maps')} maps the sets over the whole scene. With split CP the share of "
+                      "pixels whose set holds more than one class is " + ", ".join(f"{pct(v)} ({m})" for m, v in sh.items())
+                      + ".\n")
+                P.figure("conformal_maps")
+
+        # ---------- 4 SACP
+        if sacp_d:
+            P.add("## 4. Spatially-aware conformal prediction (SACP)\n",
+                  "SACP smooths each pixel's conformal score with its neighbours before forming the set, so that "
+                  "neighbouring pixels, which usually belong to the same field, support each other.\n")
+            wins = sorted({w for d in sacp_d.values() for w in d})
+            P.table("SACP: coverage / average set size per window size.", ["Backbone"] + [f"{w}×{w}" for w in wins],
+                    [[m] + [f"{f3(d[w]['coverage'])} / {f2(d[w]['set_size'])}" if w in d else "–" for w in wins]
+                     for m, d in sacp_d.items()])
+            P.figure("sacp_windows")
+
+        # ---------- 5 Multi-CP
+        if mcp:
+            P.add("## 5. Multi-head conformal prediction (Multi-CP)\n",
+                  "Each backbone is retrained with several output heads. Every head produces a conformal set and the "
+                  "joint set is their intersection with a Bonferroni correction, so the joint guarantee still holds.\n")
+            body = []
+            for r in rows(res, "multicp_summary_metrics.csv"):
+                body.append([model_key(r.get("model_name") or r.get("model_key", "")) or r.get("model_name", ""),
+                             r.get("scoring_method", ""), f3(r["empirical_coverage"]), f2(r["avg_set_size"]),
+                             pct(num(r.get("uncertain_pixel_rate")))])
+            P.table("Multi-CP results on held-out pixels; the last column is the share of scene pixels left uncertain.",
+                    ["Backbone", "Score", "Coverage", "Avg set size", "Uncertain pixels"], body)
+            P.figure("multicp_maps")
+            P.figure("multicp_pixel_counts")
+
+        # ---------- 6 credal
+        if cred:
+            P.add("## 6. Credal methods: CREDIT and CreDE\n",
+                  "Credal methods output a *set of probability distributions* instead of one. This allows total "
+                  "uncertainty to be split into aleatoric uncertainty (noise in the data) and epistemic uncertainty "
+                  "(lack of knowledge of the model). CREDIT trains a single network with a credal output; CreDE builds "
+                  "the credal set from a deep ensemble.\n")
+            body = []
+            for meth, d in cred.items():
+                for m, v in d.items():
+                    body.append([meth, m or "", f3(v["coverage"]), f2(v["set_size"])])
+            P.table("Credal sets (interval dominance). These sets have **no coverage guarantee** and are shown for "
+                    "comparison with the conformal sets above.", ["Method", "Backbone", "Coverage", "Avg set size"], body)
+            P.figure("credal_decomposition")
+            P.figure("credal_maps")
+
+        # ---------- 7 DAPM
+        if dapm_d:
+            P.add("## 7. DAPM (diffusion-based classification)\n",
+                  "DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. "
+                  "The *flip rate*, the share of samples that change the predicted class, measures uncertainty.\n")
+            body = []
+            for r in rows(res, "dapm_full_summary_metrics.csv"):
+                body.append([model_key(r.get("model_name", "")) or "", f3(r.get("overall_accuracy_labeled")),
+                             pct(num(r.get("uncertain_rate"))), f3(r.get("mean_per_class_accuracy"))])
+            P.table("DAPM on labelled pixels.", ["Backbone", "Accuracy", "Uncertain pixels", "Mean class accuracy"], body)
+            P.figure("dapm_maps")
+            dc = rows(res, "dapm_conformal_summary_metrics.csv")
+            if dc:
+                by = {(r["method"], model_key(r["model_name"])): r for r in dc}
+                body = []
+                for meth, label in CP_METHODS:
+                    cells = [f"{f3(by[(meth, m)]['empirical_coverage'])} / {f2(by[(meth, m)]['avg_set_size'])}"
+                             if (meth, m) in by else "–" for _, m in MODELS]
+                    if any(c != "–" for c in cells):
+                        body.append([label] + cells)
+                P.add("Conformal prediction can also be applied to the DAPM probabilities:\n")
+                P.table(f"Conformal prediction on DAPM probabilities: coverage / average set size (target {target:.2f}).",
+                        ["Method", "AlexNet", "GFNet", "ViT"], body)
+
+        # ---------- files
+        P.add("## Files\n",
+              f"* Trained models, Excel reports and Kaggle logs: [Hugging Face]({HF}/tree/main/{suite})",
+              f"* Result tables: [`results/tables`]({nb_prefix}tables) · figures as saved by the run: "
+              f"[`results/figures`]({nb_prefix}figures) · checksums: [`MANIFEST.json`]({nb_prefix}MANIFEST.json)",
+              "* The notebooks exactly as they ran on Kaggle, with every cell output:\n")
+        for nb in sorted((res / "executed_notebooks").glob("*.ipynb")):
+            P.add(f"    * [`{nb.name}`]({nb_prefix}executed_notebooks/{nb.name})")
+        P.add("\nThe figures on this page are generated by `tools/release/make_figures.py` from these files: maps are "
+              "read pixel by pixel from the map images the run saved and redrawn side by side; charts are drawn from "
+              "the result tables.\n")
+        return P.text()
+
+    (ROOT / "examples" / suite / "README.md").write_text(page("report/", "results/", False))
     docs = ROOT / "docs" / "datasets"
     docs.mkdir(parents=True, exist_ok=True)
     gh_res = f"{GH}/blob/main/examples/{suite}/results/"
@@ -388,7 +529,7 @@ def build(suite: str) -> dict | None:
     summary = {"suite": suite, **{k: meta[k] for k in ("slug", "name", "role", "bands", "classes", "labelled", "run")},
                "scene": meta["scene"], "stages_ok": ok, "stages": len(status["stages"]), "hours": round(minutes / 60, 1),
                "classification": cls, "conformal": cp, "sacp": sacp_d, "multicp": mcp, "credal": cred, "dapm": dapm_d,
-               "figures": [rel for _, rel in figs]}
+               "report_figures": [f["file"] for f in figs]}
     (ROOT / "docs" / "results").mkdir(parents=True, exist_ok=True)
     (ROOT / "docs" / "results" / f"{meta['slug']}.json").write_text(json.dumps(summary, indent=1, default=str))
     return summary

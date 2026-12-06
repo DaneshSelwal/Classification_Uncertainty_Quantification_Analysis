@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the figures referenced by docs/results/<slug>.json into docs/assets/<slug>/ (run before `mkdocs build`)."""
+"""Copy each dataset's report figures (examples/<suite>/report/*.png) into docs/assets/<slug>/ (run before `mkdocs build`)."""
 import json
 import shutil
 from pathlib import Path
@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 for p in sorted((ROOT / "docs" / "results").glob("*.json")):
     d = json.loads(p.read_text())
-    src_root = ROOT / "examples" / d["suite"] / "results"
-    for rel in d.get("figures", []):
-        dst = ROOT / "docs" / "assets" / d["slug"] / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src_root / rel, dst)
-    print(f"{d['slug']}: {len(d.get('figures', []))} figures")
+    src = ROOT / "examples" / d["suite"] / "report"
+    dst = ROOT / "docs" / "assets" / d["slug"]
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in d.get("report_figures", []):
+        shutil.copy2(src / f, dst / f)
+    print(f"{d['slug']}: {len(d.get('report_figures', []))} figures")

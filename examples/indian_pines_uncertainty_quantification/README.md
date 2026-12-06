@@ -1,27 +1,64 @@
 # Indian Pines
 
-Example implementation · Hyperspectral (AVIRIS), Indiana, USA · 145×145 pixels · 220 bands · 16 classes · 10,249 labelled pixels
+*Example implementation* · Hyperspectral (AVIRIS), Indiana, USA
 
-Data source: Baumgardner, M. F., Biehl, L. L., Landgrebe, D. A. (2015). 220 Band AVIRIS Hyperspectral Image Data Set: June 12, 1992 Indian Pine Test Site 3. Purdue University Research Repository. doi:10.4231/R7RX991C
+## Key results
 
-Run `CLA23_11_2026_01_04`: **12/12 pipeline stages completed**, 3.6 h of Kaggle compute. Kernels: [`daneshselwal/cla23-11-2026-01-04`](https://www.kaggle.com/code/daneshselwal/cla23-11-2026-01-04).  
-Trained models and full reports: [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/indian_pines_uncertainty_quantification).
+* **Classification:** GFNet is the most accurate backbone (accuracy 0.688, Cohen's κ 0.648); the three backbones span accuracy 0.403–0.688.
+* **Conformal prediction:** 11 of 15 method–backbone combinations reach the 0.95 coverage target (within 0.005); average set sizes range 6.92–12.77 classes out of 16.
+* **DAPM:** the share of scene pixels flagged uncertain is 31% (AlexNet), 14% (GFNet), 5% (ViT).
 
-Leakage-free spatial block split (identical for every model and every stage): `Split mode: spatial_block  |  sizes: {'train': 3042, 'val': 985, 'cal': 1426, 'eval': 1385}`
+## 1. Study area and reference data
 
-## Classification (baseline models)
+**Table 1.** Dataset and run.
 
-Held-out pixels (calibration ∪ evaluation), best validation checkpoint. Values as displayed by `00_baseline_training.ipynb`.
+| Item | Value |
+|---|---|
+| Scene | 145 × 145 pixels |
+| Spectral bands | 220 |
+| Classes | 16 |
+| Labelled pixels | 10,249 |
+| Source | Baumgardner, M. F., Biehl, L. L., Landgrebe, D. A. (2015). 220 Band AVIRIS Hyperspectral Image Data Set: June 12, 1992 Indian Pine Test Site 3. Purdue University Research Repository. doi:10.4231/R7RX991C |
+| Data split | `Split mode: spatial_block  |  sizes: {'train': 3042, 'val': 985, 'cal': 1426, 'eval': 1385}` |
+| Run | `CLA23_11_2026_01_04`, 12/12 stages completed, 3.6 h on Kaggle ([`daneshselwal/cla23-11-2026-01-04`](https://www.kaggle.com/code/daneshselwal/cla23-11-2026-01-04)) |
 
-| Model | Accuracy | Macro F1 | Cohen's κ | NLL | Brier | ECE (15 bins) |
+Figure 1 shows the scene and its reference labels. The classes are strongly imbalanced: *Soybean-mintill* has 2,455 labelled pixels and *Oats* only 20. Small classes are hard to learn and, under a spatial split, may have few or no pixels in the evaluation set.
+
+<p align="center"><img src="report/fig01_scene.png" alt="Figure 1" width="100%"></p>
+
+**Figure 1.** The Indian Pines scene (145×145 pixels, 220 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, (c) number of labelled pixels in each of the 16 classes. The colours in (c) are the class colours used in every map below.
+
+The split is spatial: the scene is cut into blocks and whole blocks go to training, validation, calibration or evaluation; pixels whose input patch would reach into another set are dropped. This avoids the optimistic accuracy that random pixel splits give on remote-sensing scenes, so the accuracies below are lower than those usually quoted for this dataset.
+
+## 2. Classification with three backbones
+
+Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the same split. Their test performance is in the table below and their maps of the whole scene in Figure 2.
+
+**Table 2.** Baseline classification on held-out pixels (higher is better for the first three columns, lower for NLL, Brier and ECE). Values as displayed by `00_baseline_training.ipynb`.
+
+| Backbone | Accuracy | Macro F1 | Cohen's κ | NLL | Brier | ECE |
 |---|---|---|---|---|---|---|
 | AlexNet | 0.403 | 0.239 | 0.310 | 3.577 | 0.966 | 0.396 |
 | GFNet | 0.688 | 0.582 | 0.648 | 1.473 | 0.492 | 0.176 |
 | ViT | 0.646 | 0.527 | 0.600 | 1.765 | 0.615 | 0.276 |
 
-## Conformal prediction
+<p align="center"><img src="report/fig02_classification_maps.png" alt="Figure 2" width="100%"></p>
 
-Target coverage **0.950** (α = 0.05). Each cell: empirical coverage / average set size on the held-out evaluation pixels.
+**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only.
+
+Figure 3 counts the pixels each backbone assigns to every class. Differences between the bars show where the backbones disagree about the land cover of the unlabelled parts of the scene.
+
+<p align="center"><img src="report/fig03_class_area.png" alt="Figure 3" width="100%"></p>
+
+**Figure 3.** How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background.
+
+> **Where the baseline numbers come from.** In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and `<backbone>_classification_report.json` over the baseline files of the same name, so those files describe ensemble members. The numbers above are taken from the output of `00_baseline_training.ipynb`; later stages load the baseline *model files*, which were not overwritten, so no uncertainty result is affected.
+
+## 3. Conformal prediction
+
+Conformal prediction replaces the single predicted class by a *set* of classes that contains the true class for at least 95% of pixels, a guarantee that needs only that calibration and evaluation pixels are exchangeable. Five variants are compared: split CP, RAPS (regularised adaptive sets), class-conditional CP (coverage per class), clustered CP (coverage per group of similar classes) and RC3P.
+
+**Table 3.** Empirical coverage / average set size on held-out pixels (target 0.95).
 
 | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|
@@ -31,157 +68,131 @@ Target coverage **0.950** (α = 0.05). Each cell: empirical coverage / average s
 | Clustered CP | 0.956 / 7.49 | 0.960 / 11.62 | 0.958 / 10.38 |
 | RC3P | 0.892 / 7.95 | 0.941 / 7.23 | 0.947 / 6.95 |
 
-## Spatially-aware conformal prediction (SACP)
+<p align="center"><img src="report/fig04_conformal_summary.png" alt="Figure 4" width="100%"></p>
 
-| Model | window 3×3 | window 5×5 | window 7×7 | window 9×9 |
+**Figure 4.** Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative).
+
+Coverage is close to the target for most combinations. The informative difference is the set size: with split CP, AlexNet needs 6.9 classes per pixel on average, the other backbones 12.4 (GFNet), 9.4 (ViT). At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.
+
+Figure 5 breaks split-CP coverage down by class.
+
+<p align="center"><img src="report/fig05_conformal_per_class.png" alt="Figure 5" width="100%"></p>
+
+**Figure 5.** Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this. Classes without held-out pixels are omitted (Alfalfa, Grass-pasture-mo…, Oats, Stone-Steel-Towers).
+
+Figure 6 maps the sets over the whole scene. With split CP the share of pixels whose set holds more than one class is 100% (AlexNet), 86% (GFNet), 95% (ViT).
+
+<p align="center"><img src="report/fig06_conformal_maps.png" alt="Figure 6" width="100%"></p>
+
+**Figure 6.** Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5×5 window, which smooths the conformal scores over neighbouring pixels.
+
+## 4. Spatially-aware conformal prediction (SACP)
+
+SACP smooths each pixel's conformal score with its neighbours before forming the set, so that neighbouring pixels, which usually belong to the same field, support each other.
+
+**Table 4.** SACP: coverage / average set size per window size.
+
+| Backbone | 3×3 | 5×5 | 7×7 | 9×9 |
 |---|---|---|---|---|
 | AlexNet | 0.959 / 7.18 | 0.952 / 7.05 | 0.946 / 7.05 | 0.911 / 6.12 |
 | GFNet | 0.971 / 11.48 | 0.977 / 8.47 | 0.981 / 5.45 | 0.981 / 4.35 |
 | ViT | 0.951 / 6.90 | 0.955 / 6.29 | 0.949 / 4.27 | 0.956 / 4.00 |
 
-## Multi-head conformal prediction (Multi-CP, Bonferroni joint set)
+<p align="center"><img src="report/fig07_sacp_windows.png" alt="Figure 7" width="100%"></p>
 
-| Model | Score | Joint coverage | Avg set size | Uncertain-pixel rate (scene) |
+**Figure 7.** Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage.
+
+## 5. Multi-head conformal prediction (Multi-CP)
+
+Each backbone is retrained with several output heads. Every head produces a conformal set and the joint set is their intersection with a Bonferroni correction, so the joint guarantee still holds.
+
+**Table 5.** Multi-CP results on held-out pixels; the last column is the share of scene pixels left uncertain.
+
+| Backbone | Score | Coverage | Avg set size | Uncertain pixels |
 |---|---|---|---|---|
-| AlexNet | RAPS | 0.997 | 14.93 | 0.893 |
-| AlexNet | SAPS | 0.994 | 14.63 | 0.653 |
-| GFNet | RAPS | 0.984 | 10.39 | 0.188 |
-| GFNet | SAPS | 0.981 | 10.02 | 0.125 |
-| ViT | RAPS | 0.994 | 12.99 | 0.241 |
-| ViT | SAPS | 0.998 | 12.74 | 0.425 |
+| AlexNet | RAPS | 0.997 | 14.93 | 89% |
+| AlexNet | SAPS | 0.994 | 14.63 | 65% |
+| GFNet | RAPS | 0.984 | 10.39 | 19% |
+| GFNet | SAPS | 0.981 | 10.02 | 13% |
+| ViT | RAPS | 0.994 | 12.99 | 24% |
+| ViT | SAPS | 0.998 | 12.74 | 42% |
 
-## Credal methods (CreDE, CREDIT)
+<p align="center"><img src="report/fig08_multicp_maps.png" alt="Figure 8" width="100%"></p>
 
-Credal sets by interval dominance (a class stays unless another class is certainly better). These sets carry **no coverage guarantee**; they are reported for comparison.
+**Figure 8.** Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey.
 
-| Method | Model | Coverage | Avg set size | Mean class coverage |
-|---|---|---|---|---|
-| CreDE | AlexNet | 0.677 | 3.40 | 0.538 |
-| CreDE | GFNet | 0.799 | 1.37 | 0.755 |
-| CreDE | ViT | 0.904 | 3.83 | 0.847 |
-| CREDIT | AlexNet | 0.471 | 1.96 | 0.262 |
-| CREDIT | GFNet | 0.729 | 1.00 | 0.655 |
-| CREDIT | ViT | 0.638 | 1.13 | 0.496 |
+<p align="center"><img src="report/fig09_multicp_pixel_counts.png" alt="Figure 9" width="100%"></p>
 
-## DAPM (diffusion)
+**Figure 9.** Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain.
 
-Diffusion-based DAPM, 30 posterior draws per pixel; a pixel is *uncertain* when more than 5 % of the draws change its predicted class (flip rate).
+## 6. Credal methods: CREDIT and CreDE
 
-| Backbone | Accuracy (held-out) | Uncertain-pixel rate | Mean class accuracy |
+Credal methods output a *set of probability distributions* instead of one. This allows total uncertainty to be split into aleatoric uncertainty (noise in the data) and epistemic uncertainty (lack of knowledge of the model). CREDIT trains a single network with a credal output; CreDE builds the credal set from a deep ensemble.
+
+**Table 6.** Credal sets (interval dominance). These sets have **no coverage guarantee** and are shown for comparison with the conformal sets above.
+
+| Method | Backbone | Coverage | Avg set size |
 |---|---|---|---|
-| AlexNet | 0.384 | 0.307 | 0.285 |
-| GFNet | 0.718 | 0.137 | 0.659 |
-| ViT | 0.643 | 0.054 | 0.591 |
+| CreDE | AlexNet | 0.677 | 3.40 |
+| CreDE | GFNet | 0.799 | 1.37 |
+| CreDE | ViT | 0.904 | 3.83 |
+| CREDIT | AlexNet | 0.471 | 1.96 |
+| CREDIT | GFNet | 0.729 | 1.00 |
+| CREDIT | ViT | 0.638 | 1.13 |
 
-**Conformal prediction on DAPM probabilities**
+<p align="center"><img src="report/fig10_credal_decomposition.png" alt="Figure 10" width="100%"></p>
 
-| Backbone | Method | Coverage | Avg set size |
+**Figure 10.** Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge).
+
+<p align="center"><img src="report/fig11_credal_maps.png" alt="Figure 11" width="100%"></p>
+
+**Figure 11.** Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble).
+
+## 7. DAPM (diffusion-based classification)
+
+DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. The *flip rate*, the share of samples that change the predicted class, measures uncertainty.
+
+**Table 7.** DAPM on labelled pixels.
+
+| Backbone | Accuracy | Uncertain pixels | Mean class accuracy |
 |---|---|---|---|
-| AlexNet | ClassConditionalConformal | 0.884 | 10.24 |
-| GFNet | ClassConditionalConformal | 0.971 | 7.19 |
-| ViT | ClassConditionalConformal | 0.952 | 9.39 |
-| AlexNet | ClusteredConformal | 0.931 | 10.68 |
-| GFNet | ClusteredConformal | 0.960 | 7.39 |
-| ViT | ClusteredConformal | 0.978 | 10.93 |
-| AlexNet | RAPS | 0.963 | 12.59 |
-| GFNet | RAPS | 0.967 | 5.40 |
-| ViT | RAPS | 0.980 | 10.26 |
-| AlexNet | RC3P | 0.918 | 10.70 |
-| GFNet | RC3P | 0.944 | 5.78 |
-| ViT | RC3P | 0.957 | 8.41 |
-| AlexNet | SplitConformal | 0.926 | 10.72 |
-| GFNet | SplitConformal | 0.970 | 5.92 |
-| ViT | SplitConformal | 0.977 | 9.04 |
+| AlexNet | 0.384 | 31% | 0.285 |
+| GFNet | 0.718 | 14% | 0.659 |
+| ViT | 0.643 | 5% | 0.591 |
 
-> **Note on two result files.** In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and `<backbone>_classification_report.json` over the baseline files of the same name, so those files describe ensemble members, not the baseline models. The baseline numbers above are taken from the output of `00_baseline_training.ipynb`. Later stages load the baseline *model files*, which were not overwritten, so no uncertainty result is affected.
+<p align="center"><img src="report/fig12_dapm_maps.png" alt="Figure 12" width="100%"></p>
 
-## Figures
+**Figure 12.** DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class.
 
-**Scene, ground truth and classification maps (stage 00)**
+Conformal prediction can also be applied to the DAPM probabilities:
 
-<p>
-<img src="results/figures/notebooks/00_baseline_training/cell44_1.png" alt="Scene, ground truth and classification maps (stage 00)" width="32%">
-<img src="results/figures/notebooks/00_baseline_training/cell44_2.png" alt="Scene, ground truth and classification maps (stage 00)" width="32%">
-<img src="results/figures/notebooks/00_baseline_training/cell44_3.png" alt="Scene, ground truth and classification maps (stage 00)" width="32%">
-<img src="results/figures/notebooks/00_baseline_training/cell44_4.png" alt="Scene, ground truth and classification maps (stage 00)" width="32%">
-<img src="results/figures/notebooks/00_baseline_training/cell44_5.png" alt="Scene, ground truth and classification maps (stage 00)" width="32%">
-</p>
+**Table 8.** Conformal prediction on DAPM probabilities: coverage / average set size (target 0.95).
 
-**Confusion matrices (stage 00)**
+| Method | AlexNet | GFNet | ViT |
+|---|---|---|---|
+| Split CP | 0.926 / 10.72 | 0.970 / 5.92 | 0.977 / 9.04 |
+| RAPS | 0.963 / 12.59 | 0.967 / 5.40 | 0.980 / 10.26 |
+| Class-conditional CP | 0.884 / 10.24 | 0.971 / 7.19 | 0.952 / 9.39 |
+| Clustered CP | 0.931 / 10.68 | 0.960 / 7.39 | 0.978 / 10.93 |
+| RC3P | 0.918 / 10.70 | 0.944 / 5.78 | 0.957 / 8.41 |
 
-<p>
-<img src="results/figures/notebooks/00_baseline_training/cell39_2.png" alt="Confusion matrices (stage 00)" width="70%">
-</p>
+## Files
 
-**Calibration metrics (stage 00)**
+* Trained models, Excel reports and Kaggle logs: [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/indian_pines_uncertainty_quantification)
+* Result tables: [`results/tables`](results/tables) · figures as saved by the run: [`results/figures`](results/figures) · checksums: [`MANIFEST.json`](results/MANIFEST.json)
+* The notebooks exactly as they ran on Kaggle, with every cell output:
 
-<p>
-<img src="results/figures/notebooks/00_baseline_training/cell39_1.png" alt="Calibration metrics (stage 00)" width="70%">
-</p>
+    * [`00_baseline_training.ipynb`](results/executed_notebooks/00_baseline_training.ipynb)
+    * [`01_conformal_prediction.ipynb`](results/executed_notebooks/01_conformal_prediction.ipynb)
+    * [`02_sacp_spatial_conformal.ipynb`](results/executed_notebooks/02_sacp_spatial_conformal.ipynb)
+    * [`03_deep_ensemble_training.ipynb`](results/executed_notebooks/03_deep_ensemble_training.ipynb)
+    * [`04_credit_training.ipynb`](results/executed_notebooks/04_credit_training.ipynb)
+    * [`05_crede_credal_ensemble.ipynb`](results/executed_notebooks/05_crede_credal_ensemble.ipynb)
+    * [`06_multihead_training.ipynb`](results/executed_notebooks/06_multihead_training.ipynb)
+    * [`07_multi_cp.ipynb`](results/executed_notebooks/07_multi_cp.ipynb)
+    * [`08_dapm_training.ipynb`](results/executed_notebooks/08_dapm_training.ipynb)
+    * [`09_dapm_uncertainty.ipynb`](results/executed_notebooks/09_dapm_uncertainty.ipynb)
+    * [`10_dapm_conformal.ipynb`](results/executed_notebooks/10_dapm_conformal.ipynb)
+    * [`11_spatial_multi_cp.ipynb`](results/executed_notebooks/11_spatial_multi_cp.ipynb)
 
-**Split CP: predictions with the 95 % uncertainty mask (grey = set has more than one class) — left to right: AlexNet, GFNet, ViT**
-
-<p>
-<img src="results/figures/reports/dapm_conformal_reports_all_models/Split_AlexNet_3.png" alt="Split CP: predictions with the 95 % uncertainty mask (grey = set has more than one class) — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/reports/dapm_conformal_reports_all_models/Split_GFNet_3.png" alt="Split CP: predictions with the 95 % uncertainty mask (grey = set has more than one class) — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/reports/dapm_conformal_reports_all_models/Split_ViT_3.png" alt="Split CP: predictions with the 95 % uncertainty mask (grey = set has more than one class) — left to right: AlexNet, GFNet, ViT" width="32%">
-</p>
-
-**SACP (window 5×5): predictions with the 95 % uncertainty mask — left to right: AlexNet, GFNet, ViT**
-
-<p>
-<img src="results/figures/reports/conformal_reports_SACP_ws5_all_models/SACP_AlexNet_3.png" alt="SACP (window 5×5): predictions with the 95 % uncertainty mask — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/reports/conformal_reports_SACP_ws5_all_models/SACP_GFNet_3.png" alt="SACP (window 5×5): predictions with the 95 % uncertainty mask — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/reports/conformal_reports_SACP_ws5_all_models/SACP_ViT_3.png" alt="SACP (window 5×5): predictions with the 95 % uncertainty mask — left to right: AlexNet, GFNet, ViT" width="32%">
-</p>
-
-**DAPM: certain vs uncertain pixels (flip rate > 0.05) — left to right: AlexNet, GFNet, ViT**
-
-<p>
-<img src="results/figures/reports/dapm_full_reports_all_models/DAPM_AlexNet_1.png" alt="DAPM: certain vs uncertain pixels (flip rate > 0.05) — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/reports/dapm_full_reports_all_models/DAPM_GFNet_1.png" alt="DAPM: certain vs uncertain pixels (flip rate > 0.05) — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/reports/dapm_full_reports_all_models/DAPM_ViT_1.png" alt="DAPM: certain vs uncertain pixels (flip rate > 0.05) — left to right: AlexNet, GFNet, ViT" width="32%">
-</p>
-
-**CreDE uncertainty maps (TU / AU / EU) — left to right: AlexNet, GFNet, ViT**
-
-<p>
-<img src="results/figures/ensemble/results/AlexNet_CNN_CreDE_spatial_maps.png" alt="CreDE uncertainty maps (TU / AU / EU) — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/ensemble/results/GFNet_CreDE_spatial_maps.png" alt="CreDE uncertainty maps (TU / AU / EU) — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/ensemble/results/ViT_UNet_CreDE_spatial_maps.png" alt="CreDE uncertainty maps (TU / AU / EU) — left to right: AlexNet, GFNet, ViT" width="32%">
-</p>
-
-**CREDIT uncertainty maps — left to right: AlexNet, GFNet, ViT**
-
-<p>
-<img src="results/figures/AlexNet_CNN_CREDIT_spatial_maps.png" alt="CREDIT uncertainty maps — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/GFNet_CREDIT_spatial_maps.png" alt="CREDIT uncertainty maps — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/ViT_UNet_CREDIT_spatial_maps.png" alt="CREDIT uncertainty maps — left to right: AlexNet, GFNet, ViT" width="32%">
-</p>
-
-**Multi-CP (RAPS) prediction map, uncertain pixels marked — left to right: AlexNet, GFNet, ViT**
-
-<p>
-<img src="results/figures/AlexNet_CNN_MultiHead_RAPS_prediction_map.png" alt="Multi-CP (RAPS) prediction map, uncertain pixels marked — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/GFNet_MultiHead_RAPS_prediction_map.png" alt="Multi-CP (RAPS) prediction map, uncertain pixels marked — left to right: AlexNet, GFNet, ViT" width="32%">
-<img src="results/figures/ViT_UNet_MultiHead_RAPS_prediction_map.png" alt="Multi-CP (RAPS) prediction map, uncertain pixels marked — left to right: AlexNet, GFNet, ViT" width="32%">
-</p>
-
-## Executed notebooks
-
-The notebooks exactly as they ran on Kaggle, with every cell output:
-
-* [`00_baseline_training.ipynb`](results/executed_notebooks/00_baseline_training.ipynb)
-* [`01_conformal_prediction.ipynb`](results/executed_notebooks/01_conformal_prediction.ipynb)
-* [`02_sacp_spatial_conformal.ipynb`](results/executed_notebooks/02_sacp_spatial_conformal.ipynb)
-* [`03_deep_ensemble_training.ipynb`](results/executed_notebooks/03_deep_ensemble_training.ipynb)
-* [`04_credit_training.ipynb`](results/executed_notebooks/04_credit_training.ipynb)
-* [`05_crede_credal_ensemble.ipynb`](results/executed_notebooks/05_crede_credal_ensemble.ipynb)
-* [`06_multihead_training.ipynb`](results/executed_notebooks/06_multihead_training.ipynb)
-* [`07_multi_cp.ipynb`](results/executed_notebooks/07_multi_cp.ipynb)
-* [`08_dapm_training.ipynb`](results/executed_notebooks/08_dapm_training.ipynb)
-* [`09_dapm_uncertainty.ipynb`](results/executed_notebooks/09_dapm_uncertainty.ipynb)
-* [`10_dapm_conformal.ipynb`](results/executed_notebooks/10_dapm_conformal.ipynb)
-* [`11_spatial_multi_cp.ipynb`](results/executed_notebooks/11_spatial_multi_cp.ipynb)
-
-Every result file is listed with its SHA-256 in [`MANIFEST.json`](results/MANIFEST.json).
+The figures on this page are generated by `tools/release/make_figures.py` from these files: maps are read pixel by pixel from the map images the run saved and redrawn side by side; charts are drawn from the result tables.

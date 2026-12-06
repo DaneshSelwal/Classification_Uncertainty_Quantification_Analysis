@@ -55,6 +55,24 @@
     "run": "CLA23_11_2026_01_04",
     "kernels": [
       "daneshselwal/cla23-11-2026-01-04"
+    ],
+    "class_names": [
+      "Alfalfa",
+      "Corn-notill",
+      "Corn-mintill",
+      "Corn",
+      "Grass-pasture",
+      "Grass-trees",
+      "Grass-pasture-mowed",
+      "Hay-windrowed",
+      "Oats",
+      "Soybean-notill",
+      "Soybean-mintill",
+      "Soybean-clean",
+      "Wheat",
+      "Woods",
+      "Buildings-Grass-Trees",
+      "Stone-Steel-Towers"
     ]
   },
   "pavia_university_uncertainty_quantification": {
