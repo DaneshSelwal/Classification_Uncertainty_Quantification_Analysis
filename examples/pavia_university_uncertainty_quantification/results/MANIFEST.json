@@ -530,6 +530,12 @@
    "github": true
   },
   {
+   "path": "figures/models/full_image_classification_maps.png",
+   "sha256": "4fa7b8773fb1324439aeddd089cfed8102ea5c8203b50290133ef0005c48af68",
+   "bytes": 2203910,
+   "github": true
+  },
+  {
    "path": "figures/models/ground_truth_label_map.png",
    "sha256": "c375e334032e58d9bc198125e2b999b77400c53bfba63f5769977c95750fc5f6",
    "bytes": 34035,
@@ -4706,6 +4712,18 @@
    "github": true
   },
   {
+   "path": "tables/results/sacp_all_windows_per_class.csv",
+   "sha256": "8f7e489c17ca884e4a638d1b0f9fb7a403949e756316bc0c5ac1cb0bf8abc932",
+   "bytes": 3335,
+   "github": true
+  },
+  {
+   "path": "tables/results/sacp_all_windows_summary.csv",
+   "sha256": "97c8c9b5c8f5d6391240d31cbedb657e2e3b753e0b4115afae70c86c7417c524",
+   "bytes": 2102,
+   "github": true
+  },
+  {
    "path": "tables/results/summary_metrics.csv",
    "sha256": "8a4a6a5441b6e3ca91599cdfed992e5754078c66fcdd00ab4ccdff01b0622849",
    "bytes": 2416,
@@ -4781,6 +4799,18 @@
    "path": "tables/results/window_9/summary_ws9.csv",
    "sha256": "5722f94a163191f082706d156aa578bc3faf72a19ffc80e40cc1fbbef222bc79",
    "bytes": 1232,
+   "github": true
+  },
+  {
+   "path": "tables/sacp_all_windows_per_class.csv",
+   "sha256": "8f7e489c17ca884e4a638d1b0f9fb7a403949e756316bc0c5ac1cb0bf8abc932",
+   "bytes": 3335,
+   "github": true
+  },
+  {
+   "path": "tables/sacp_all_windows_summary.csv",
+   "sha256": "97c8c9b5c8f5d6391240d31cbedb657e2e3b753e0b4115afae70c86c7417c524",
+   "bytes": 2102,
    "github": true
   }
  ]

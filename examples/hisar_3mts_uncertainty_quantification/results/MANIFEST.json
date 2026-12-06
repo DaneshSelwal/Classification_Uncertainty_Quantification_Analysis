@@ -134,6 +134,12 @@
    "github": true
   },
   {
+   "path": "figures/models/full_image_classification_maps.png",
+   "sha256": "3ee1db2831c948906e083b876cfa4aadd2b7588c1449ade4190980a471512f68",
+   "bytes": 3430871,
+   "github": true
+  },
+  {
    "path": "figures/models/ground_truth_label_map.png",
    "sha256": "ac3b73e30dde8193db9a96bf85221a4900bc8634a4ed42a83ad92252d6e81617",
    "bytes": 24577,

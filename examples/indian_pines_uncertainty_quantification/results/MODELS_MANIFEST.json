@@ -1,0 +1,35 @@
+{
+ "note": "Model weights of this run, stored on Hugging Face under <dataset>/models/ (not on GitHub).",
+ "files": [
+  {
+   "path": "models/AlexNet_CNN_CREDIT_best.keras",
+   "sha256": "8736585fb402d64231a5a53a398d401fc6a23edbe564605078e77971176db2d6",
+   "bytes": 273647090,
+   "kernel": "daneshselwal/cla23-11-2026-01-04"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.h5",
+   "sha256": "5f2fd05b7bc74ce8a28f7a34176e967393bdaaa0cb9673ff79b07657aef7bcda",
+   "bytes": 273685928,
+   "kernel": "daneshselwal/cla23-11-2026-01-04"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.h5",
+   "sha256": "5f2fd05b7bc74ce8a28f7a34176e967393bdaaa0cb9673ff79b07657aef7bcda",
+   "bytes": 273685928,
+   "kernel": "daneshselwal/cla23-11-2026-01-04"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.keras",
+   "sha256": "87aa3590231028c981c5e9725495dd783fc705f37c4777cc9222eca78b1a6179",
+   "bytes": 318762322,
+   "kernel": "daneshselwal/cla23-11-2026-01-04"
+  },
+  {
+   "path": "models/results/AlexNet_CNN_MultiHead_best.h5",
+   "sha256": "5f2fd05b7bc74ce8a28f7a34176e967393bdaaa0cb9673ff79b07657aef7bcda",
+   "bytes": 273685928,
+   "kernel": "daneshselwal/cla23-11-2026-01-04"
+  }
+ ]
+}
