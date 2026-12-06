@@ -1,0 +1,7 @@
+model_key,model_name,scoring_method,empirical_coverage,avg_set_size,scene_coverage,scene_avg_set_size,uncertain_pixel_rate,model_path
+AlexNet_CNN_MultiHead,AlexNet CNN,RAPS,0.9801293900184843,5.408502772643253,0.9824399260628466,5.299141249629849,0.3882045207778107,/content/drive/My Drive/Classification/multicp/models/AlexNet_CNN_MultiHead_best.keras
+AlexNet_CNN_MultiHead,AlexNet CNN,SAPS,0.972735674676525,5,0.9731977818853974,4.969499555818774,0.1496594610601125,/content/drive/My Drive/Classification/multicp/models/AlexNet_CNN_MultiHead_best.keras
+GFNet_MultiHead,GFNet,RAPS,0.9963031423290203,6.111829944547135,0.9963031423290203,6.077603395518705,0.1582469647616228,/content/drive/My Drive/Classification/multicp/models/GFNet_MultiHead_best.keras
+GFNet_MultiHead,GFNet,SAPS,0.9967652495378928,6.161275415896488,0.9976894639556377,6.19093870299082,0.2607738624025269,/content/drive/My Drive/Classification/multicp/models/GFNet_MultiHead_best.keras
+ViT_UNet_MultiHead,ViT UNet,RAPS,0.9842883548983364,5.425600739371534,0.9842883548983364,5.387227322080742,0.4082913828842167,/content/drive/My Drive/Classification/multicp/models/ViT_UNet_MultiHead_best.keras
+ViT_UNet_MultiHead,ViT UNet,SAPS,0.9750462107208873,4.495378927911275,0.9741219963031423,4.573151712565394,0.2277563912743066,/content/drive/My Drive/Classification/multicp/models/ViT_UNet_MultiHead_best.keras

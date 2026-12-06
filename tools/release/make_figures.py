@@ -112,7 +112,7 @@ def panels(path: Path, fill: float = 0.97) -> list[tuple[int, int, int, int]]:
 
 
 def recover(path: Path | None, palette: list[str], H: int, W: int, panel: int = 0,
-            box: tuple | None = None) -> np.ndarray | None:
+            box: tuple | None = None, quiet: bool = False) -> np.ndarray | None:
     """Index grid (H x W) into `palette`, or None if the image is missing or does not match the palette."""
     if path is None or not path.exists():
         return None
@@ -133,18 +133,25 @@ def recover(path: Path | None, palette: list[str], H: int, W: int, panel: int = 
     d = ((g[..., None, :] - p) ** 2).sum(-1)
     ok = float((d.min(-1) <= 40 ** 2).mean())
     if ok < 0.99:
-        print(f"  ! {path.name}: only {ok:.1%} of cells match the palette, not used")
+        if not quiet:
+            print(f"  ! {path.name}: only {ok:.1%} of cells match the palette, not used")
         return None
     return d.argmin(-1)
 
 
 # ------------------------------------------------------------------ data helpers
-def csv_rows(res: Path, name: str) -> list[dict]:
-    hits = sorted((res / "tables").rglob(name), key=lambda p: (len(p.parts), str(p)))
-    if not hits:
-        return []
-    with hits[0].open(newline="") as f:
-        return list(csv.DictReader(f))
+def csv_rows(res: Path, name: str, where=None) -> list[dict]:
+    """Rows of the first table called `name` (shallowest path first); with `where`, of the first one
+    that has rows satisfying it (two stages sometimes write tables with the same file name)."""
+    for hit in sorted((res / "tables").rglob(name), key=lambda p: (len(p.parts), str(p))):
+        with hit.open(newline="") as f:
+            rs = list(csv.DictReader(f))
+        if where is None:
+            return rs
+        rs = [r for r in rs if where(r)]
+        if rs:
+            return rs
+    return []
 
 
 def num(x) -> float:
@@ -408,7 +415,7 @@ class Report:
 
     # 4 ---------------------------------------------------------------- SACP window size
     def sacp(self):
-        rs = [r for r in csv_rows(self.res, "combined_summary_all_windows.csv") if r.get("method") == "SACP"]
+        rs = csv_rows(self.res, "combined_summary_all_windows.csv", where=lambda r: r.get("method") == "SACP")
         if not rs:
             rs = [r for w in (3, 5, 7, 9, 11) for r in csv_rows(self.res, f"summary_metrics_SACP_ws{w}.csv")]
         if not rs:
@@ -442,8 +449,14 @@ class Report:
     def multicp(self):
         grids, unc = {}, {}
         for key, s in MODELS:
-            p = one(self.res, f"{key}_MultiHead_RAPS_prediction_map_clean.png")
-            g = recover(p, self.cols + [self.unc], self.H, self.W)
+            g = recover(one(self.res, f"{key}_MultiHead_RAPS_prediction_map_clean.png"), self.cols + [self.unc], self.H, self.W)
+            if g is None:      # some runs keep the map only inside multicp_results.xlsx (sheet <key[:10]>_RAPS)
+                sheet = f"{key}_MultiHead"[:10]
+                for cand in sorted((self.res / "figures" / "reports").glob(f"multicp_results/{sheet}_RAPS_*.png")):
+                    if panels(cand):
+                        g = recover(cand, self.cols + [self.unc], self.H, self.W, quiet=True)
+                        if g is not None:
+                            break
             if g is not None:
                 grids[s] = g
         if not grids:
@@ -515,24 +528,31 @@ class Report:
                 rows.append((label, grids))
         if rows:
             n = max(len(g) for _, g in rows)
-            fig, axes = map_axes(n, extra_rows=len(rows) - 1, width=12)
+            single = n == 1                     # one backbone only: CREDIT and CreDE side by side
+            fig, axes = (map_axes(len(rows), width=9) if single
+                         else map_axes(n, extra_rows=len(rows) - 1, width=12))
             share = {}
             for r, (label, grids) in enumerate(rows):
                 for c, (s, g) in enumerate(grids.items()):
                     u = float((g == self.C).mean())
                     share.setdefault(label, {})[s] = u
-                    show(axes[r, c], g, self.cols + [self.unc], f"{label} — {s}: {u:.0%} high EU")
+                    ax = axes[0, r] if single else axes[r, c]
+                    show(ax, g, self.cols + [self.unc], f"{label} — {s}: {u:.0%} high EU")
             self.stats["credal_high_eu_share"] = share
             class_legend(fig, self.names, self.cols, extra=[("epistemic uncertainty > 0.2", self.unc)], ncol=6, y=0.04)
             self.save(fig, "credal_maps", "credal",
                       "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's "
-                      "threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal "
-                      "set from a deep ensemble).")
+                      "threshold) in grey. " + ("Left" if single else "Top") + ": CREDIT (single network with credal "
+                      "output). " + ("Right" if single else "Bottom") + ": CreDE (credal set from a deep ensemble).")
 
     # 7 ---------------------------------------------------------------- DAPM
     def dapm(self):
         grids = {}
         for key, s in MODELS:
+            mask = recover(one(self.res, f"{key}_Class___Uncertain_Mask.png"), self.cols + [self.unc], self.H, self.W)
+            if mask is not None:          # the run saved the class map with the uncertain pixels already marked
+                grids[s] = mask
+                continue
             cls = recover(one(self.res, f"models/{key}_classification.png") or one(self.res, f"{key}_classification.png"),
                           ["#000000"] + self.cols, self.H, self.W)
             flag = recover(one(self.res, f"dapm_full_reports_all_models/DAPM_{s}_1.png"), BINARY, self.H, self.W)

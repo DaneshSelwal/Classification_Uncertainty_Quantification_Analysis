@@ -10,7 +10,7 @@ Nothing is recomputed; files are copied byte for byte and only the executed note
 | 2. Lay out GitHub + Hugging Face trees, extract figures, write `MANIFEST.json` | `python tools/release/organize_run.py dl/<dataset> --github-dir examples/<suite>/results --hf-dir .hf_staging/<suite>` |
 | 3. Curated report figures (numbered; maps recovered pixel-exactly from the run's map images and redrawn side by side, charts drawn from the tables) | `python tools/release/make_figures.py <suite>` |
 | 4. Dataset README and web page (numbered sections, tables and figures), overview table | `python tools/release/build_pages.py` |
-| 5. Upload to Hugging Face (one commit per dataset) | `python tools/release/upload_hf.py .hf_staging <suite> "<message>"` |
+| 5. Upload to Hugging Face (resumable) | `python tools/release/upload_hf.py .hf_staging <suite>` (batched commits; re-running skips files already uploaded) |
 | 6. Check manifests (also run in CI) | `python tools/release/verify_manifests.py` |
 
 `datasets.json` holds the facts per dataset (scene size, bands, classes, labelled pixels — read from the runs —

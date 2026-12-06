@@ -1,5 +1,5 @@
 {
-  "_note": "One entry per dataset suite. Scene size, bands, classes and labelled pixels are read from the executed v2.0 runs. 'kernels' = the Kaggle kernels whose outputs make up the run (first = the one that ran stage 0).",
+  "_note": "One entry per dataset suite. Scene size, bands, classes and labelled pixels are read from the executed v2.0 runs. 'kernels' = the Kaggle kernels whose outputs make up the run (first = the one that ran stage 0). For chained runs the kernels are in chronological order; each executed notebook is taken from the kernel that ran that stage (checked byte-for-byte against the merged copies in the run logs).",
   "hisar_3mts_uncertainty_quantification": {
     "slug": "hisar-3",
     "name": "Hisar-3",
@@ -36,7 +36,13 @@
     "kind": "Same Hisar scene as Hisar-3, delivered as CSV (independent data pipeline)",
     "kaggle_dataset": "daneshselwal/planethisar-dataset-k09",
     "run": "CLA06_12_2026_03_32",
-    "kernels": []
+    "kernels": [
+      "daneshselwal/cla29-11-2026-07-51",
+      "daneshjangra/cla05-12-2026-10-34",
+      "sujalml/cla05-12-2026-10-35",
+      "daneshjangra/cla05-12-2026-23-38",
+      "daneshjangra/cla06-12-2026-03-32"
+    ]
   },
   "indian_pines_uncertainty_quantification": {
     "slug": "indian-pines",
@@ -109,7 +115,12 @@
     "source": "Grupo de Inteligencia Computacional (GIC), Universidad del País Vasco — Hyperspectral Remote Sensing Scenes",
     "kaggle_dataset": "daneshselwal/pavia-centre-dataset-k05",
     "run": "CLA30_11_2026_13_49",
-    "kernels": []
+    "kernels": [
+      "sujalml/cla28-11-2026-19-43",
+      "sujalml/cla30-11-2026-04-13",
+      "sujalml/cla30-11-2026-13-38",
+      "daneshjangra/cla30-11-2026-13-49"
+    ]
   },
   "dias_uncertainty_quantification": {
     "slug": "dias",
@@ -125,7 +136,9 @@
     "kind": "Hyperspectral (65 bands)",
     "kaggle_dataset": "daneshselwal/dias-dataset-k01",
     "run": "CLA30_11_2026_09_02",
-    "kernels": []
+    "kernels": [
+      "daneshjangra/cla30-11-2026-09-02"
+    ]
   },
   "6_band_uncertainty_quantification": {
     "slug": "6-band",

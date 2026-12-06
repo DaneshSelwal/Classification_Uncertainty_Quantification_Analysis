@@ -140,12 +140,33 @@ def main() -> None:
     from extract_figures import from_notebook, from_workbook
     for nb in sorted((hf / "executed_notebooks").glob("*.ipynb")):
         from_notebook(nb, hf / "figures" / "notebooks")
+    # older runs kept the Multi-CP summary only in multicp_results.xlsx (sheet "Summary"): save that
+    # sheet as a CSV next to the other tables, cell values unchanged, so the pages can read it
+    if not any(r.endswith("multicp_summary_metrics.csv") for r in placed):
+        for wb in sorted((hf / "reports").rglob("multicp_results.xlsx")) if (hf / "reports").exists() else []:
+            import csv as _csv
+            import openpyxl
+            book = openpyxl.load_workbook(wb, read_only=True, data_only=True)
+            if "Summary" not in book.sheetnames:
+                continue
+            rel = f"tables/{wb.relative_to(hf / 'reports').parent.as_posix()}/multicp_results_Summary.csv"
+            for root in (hf, gh):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                with (root / rel).open("w", newline="") as f:
+                    w = _csv.writer(f)
+                    for row in book["Summary"].iter_rows(values_only=True):
+                        if any(v is not None for v in row):
+                            w.writerow(["" if v is None else v for v in row])
+            placed[rel] = hf / rel
+            print(f"  {rel}: Summary sheet of {wb.name} saved as CSV")
     for wb in sorted((hf / "reports").rglob("*.xlsx")) if (hf / "reports").exists() else []:
         try:
             from_workbook(wb, hf / "figures" / "reports")
         except Exception as e:  # a damaged workbook must not stop the release
             print(f"  could not read images from {wb.name}: {e}")
-    for img in sorted((hf / "figures").glob("*/*/*")):
+    extracted = [p for sub in ("notebooks", "reports") if (hf / "figures" / sub).exists()
+                 for p in (hf / "figures" / sub).rglob("*") if p.is_file()]
+    for img in sorted(extracted):
         rel = img.relative_to(hf).as_posix()
         if rel in placed:
             continue

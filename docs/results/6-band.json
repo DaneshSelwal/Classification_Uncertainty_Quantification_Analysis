@@ -1,0 +1,304 @@
+{
+ "suite": "6_band_uncertainty_quantification",
+ "slug": "6-band",
+ "name": "6-Band Multispectral",
+ "role": "example",
+ "bands": 6,
+ "classes": 7,
+ "labelled": 17239,
+ "run": "CLA29_11_2026_05_34",
+ "scene": [
+  330,
+  307
+ ],
+ "stages_ok": 12,
+ "stages": 12,
+ "hours": 4.6,
+ "classification": {
+  "AlexNet": {
+   "accuracy": 0.734854,
+   "macro_f1": 0.572855,
+   "kappa": 0.635671,
+   "ece": 0.196418,
+   "nll": 1.551801,
+   "brier": 0.442531
+  },
+  "GFNet": {
+   "accuracy": 0.831836,
+   "macro_f1": 0.690515,
+   "kappa": 0.766769,
+   "ece": 0.12499,
+   "nll": 0.799074,
+   "brier": 0.296619
+  },
+  "ViT": {
+   "accuracy": 0.838286,
+   "macro_f1": 0.682298,
+   "kappa": 0.780789,
+   "ece": 0.107737,
+   "nll": 0.7162,
+   "brier": 0.287114
+  }
+ },
+ "conformal": {
+  "Split CP": {
+   "AlexNet": {
+    "coverage": 0.9704251386321626,
+    "set_size": 3.0517560073937156
+   },
+   "GFNet": {
+    "coverage": 0.9579482439926063,
+    "set_size": 2.608133086876155
+   },
+   "ViT": {
+    "coverage": 0.9542513863216266,
+    "set_size": 3.554066543438078
+   }
+  },
+  "RAPS": {
+   "AlexNet": {
+    "coverage": 0.9325323475046211,
+    "set_size": 3.062384473197782
+   },
+   "GFNet": {
+    "coverage": 0.9658040665434381,
+    "set_size": 3.7541589648798523
+   },
+   "ViT": {
+    "coverage": 0.9681146025878004,
+    "set_size": 3.6737523105360443
+   }
+  },
+  "Class-conditional CP": {
+   "AlexNet": {
+    "coverage": 0.94362292051756,
+    "set_size": 2.795286506469501
+   },
+   "GFNet": {
+    "coverage": 0.9621072088724584,
+    "set_size": 3.4200554528650646
+   },
+   "ViT": {
+    "coverage": 0.9695009242144177,
+    "set_size": 3.520794824399261
+   }
+  },
+  "Clustered CP": {
+   "AlexNet": {
+    "coverage": 0.9426987060998152,
+    "set_size": 3.0739371534195934
+   },
+   "GFNet": {
+    "coverage": 0.9547134935304991,
+    "set_size": 3.6280036968576708
+   },
+   "ViT": {
+    "coverage": 0.9394639556377079,
+    "set_size": 3.654343807763401
+   }
+  },
+  "RC3P": {
+   "AlexNet": {
+    "coverage": 0.9403881700554528,
+    "set_size": 2.8987985212569316
+   },
+   "GFNet": {
+    "coverage": 0.9695009242144177,
+    "set_size": 3.770332717190388
+   },
+   "ViT": {
+    "coverage": 0.9685767097966729,
+    "set_size": 3.3904805914972274
+   }
+  }
+ },
+ "sacp": {
+  "AlexNet": {
+   "3": {
+    "coverage": 0.9644177449168208,
+    "set_size": 2.6820702402957486
+   },
+   "5": {
+    "coverage": 0.9653419593345656,
+    "set_size": 2.871072088724584
+   },
+   "7": {
+    "coverage": 0.9718114602587801,
+    "set_size": 3.0448243992606283
+   },
+   "9": {
+    "coverage": 0.9690388170055453,
+    "set_size": 3.083641404805915
+   }
+  },
+  "GFNet": {
+   "3": {
+    "coverage": 0.9630314232902033,
+    "set_size": 3.1492606284658042
+   },
+   "5": {
+    "coverage": 0.9644177449168208,
+    "set_size": 2.8068391866913123
+   },
+   "7": {
+    "coverage": 0.9551756007393716,
+    "set_size": 2.1307763401109057
+   },
+   "9": {
+    "coverage": 0.9524029574861368,
+    "set_size": 2.072550831792976
+   }
+  },
+  "ViT": {
+   "3": {
+    "coverage": 0.9551756007393716,
+    "set_size": 2.575323475046211
+   },
+   "5": {
+    "coverage": 0.9542513863216266,
+    "set_size": 2.066543438077634
+   },
+   "7": {
+    "coverage": 0.9547134935304991,
+    "set_size": 1.7878927911275415
+   },
+   "9": {
+    "coverage": 0.9533271719038817,
+    "set_size": 1.7726432532347505
+   }
+  }
+ },
+ "multicp": {
+  "RAPS": {
+   "AlexNet": {
+    "coverage": 0.9801293900184843,
+    "set_size": 5.408502772643253
+   },
+   "GFNet": {
+    "coverage": 0.9963031423290203,
+    "set_size": 6.111829944547135
+   },
+   "ViT": {
+    "coverage": 0.9842883548983364,
+    "set_size": 5.425600739371534
+   }
+  },
+  "SAPS": {
+   "AlexNet": {
+    "coverage": 0.972735674676525,
+    "set_size": 5.0
+   },
+   "GFNet": {
+    "coverage": 0.9967652495378928,
+    "set_size": 6.161275415896488
+   },
+   "ViT": {
+    "coverage": 0.9750462107208873,
+    "set_size": 4.495378927911275
+   }
+  }
+ },
+ "credal": {},
+ "dapm": {
+  "full": {
+   "AlexNet": {
+    "accuracy": 0.7498272287491361,
+    "uncertain_rate": 0.07161188431546738
+   },
+   "GFNet": {
+    "accuracy": 0.8428933425478,
+    "uncertain_rate": 0.019859836146481097
+   },
+   "ViT": {
+    "accuracy": 0.8350610458419719,
+    "uncertain_rate": 0.015694403316553154
+   }
+  },
+  "conformal": {
+   "ClassConditionalConformal": {
+    "AlexNet": {
+     "coverage": 0.9477818853974121,
+     "set_size": 2.825785582255083
+    },
+    "GFNet": {
+     "coverage": 0.9722735674676525,
+     "set_size": 2.75
+    },
+    "ViT": {
+     "coverage": 0.9306839186691312,
+     "set_size": 2.3262476894639557
+    }
+   },
+   "ClusteredConformal": {
+    "AlexNet": {
+     "coverage": 0.9450092421441775,
+     "set_size": 3.2546210720887245
+    },
+    "GFNet": {
+     "coverage": 0.9759704251386322,
+     "set_size": 2.536506469500924
+    },
+    "ViT": {
+     "coverage": 0.9288354898336414,
+     "set_size": 2.5780961182994453
+    }
+   },
+   "RAPS": {
+    "AlexNet": {
+     "coverage": 0.9454713493530499,
+     "set_size": 3.5499075785582255
+    },
+    "GFNet": {
+     "coverage": 0.961645101663586,
+     "set_size": 2.7777264325323476
+    },
+    "ViT": {
+     "coverage": 0.9579482439926063,
+     "set_size": 3.262014787430684
+    }
+   },
+   "RC3P": {
+    "AlexNet": {
+     "coverage": 0.94362292051756,
+     "set_size": 2.6062846580406656
+    },
+    "GFNet": {
+     "coverage": 0.9768946395563771,
+     "set_size": 2.7934380776340113
+    },
+    "ViT": {
+     "coverage": 0.9339186691312384,
+     "set_size": 2.093345656192237
+    }
+   },
+   "SplitConformal": {
+    "AlexNet": {
+     "coverage": 0.9621072088724584,
+     "set_size": 2.954713493530499
+    },
+    "GFNet": {
+     "coverage": 0.9745841035120147,
+     "set_size": 2.5166358595194085
+    },
+    "ViT": {
+     "coverage": 0.9533271719038817,
+     "set_size": 2.3673752310536043
+    }
+   }
+  }
+ },
+ "report_figures": [
+  "fig01_scene.png",
+  "fig02_classification_maps.png",
+  "fig03_class_area.png",
+  "fig04_conformal_summary.png",
+  "fig05_conformal_per_class.png",
+  "fig06_conformal_maps.png",
+  "fig07_sacp_windows.png",
+  "fig08_multicp_maps.png",
+  "fig09_multicp_pixel_counts.png",
+  "fig10_credal_decomposition.png",
+  "fig11_credal_maps.png",
+  "fig12_dapm_maps.png"
+ ]
+}

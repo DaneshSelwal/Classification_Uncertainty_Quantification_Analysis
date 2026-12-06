@@ -32,12 +32,18 @@ def find(res: Path, name: str) -> Path | None:
     return hits[0] if hits else None
 
 
-def rows(res: Path, name: str) -> list[dict]:
-    p = find(res, name)
-    if not p:
-        return []
-    with p.open(newline="") as f:
-        return list(csv.DictReader(f))
+def rows(res: Path, name: str, where=None) -> list[dict]:
+    """Rows of the shallowest table called `name`; with `where`, of the first such table that has
+    rows satisfying it (two stages sometimes write tables with the same file name)."""
+    for p in sorted((res / "tables").rglob(name), key=lambda p: (len(p.parts), str(p))):
+        with p.open(newline="") as f:
+            rs = list(csv.DictReader(f))
+        if where is None:
+            return rs
+        rs = [r for r in rs if where(r)]
+        if rs:
+            return rs
+    return []
 
 
 def num(x) -> float:
@@ -174,7 +180,8 @@ def conformal(res: Path) -> tuple[str, dict]:
 
 
 def sacp(res: Path) -> tuple[str, dict]:
-    rs = rows(res, "sacp_all_windows_summary.csv")
+    rs = rows(res, "sacp_all_windows_summary.csv") or rows(res, "combined_summary_all_windows.csv",
+                                                             where=lambda r: r.get("method") == "SACP")
     if not rs:      # older runs wrote one file per window only
         rs = [r for w in (3, 5, 7, 9, 11) for r in rows(res, f"summary_metrics_SACP_ws{w}.csv")]
     if not rs:
@@ -193,8 +200,14 @@ def sacp(res: Path) -> tuple[str, dict]:
     return table(["Model"] + [f"window {w}×{w}" for w in wins], body), data
 
 
+def multicp_rows(res: Path) -> list[dict]:
+    """Multi-CP summary; older runs have it only as the Summary sheet of multicp_results.xlsx,
+    which organize_run.py saves as multicp_results_Summary.csv."""
+    return rows(res, "multicp_summary_metrics.csv") or rows(res, "multicp_results_Summary.csv")
+
+
 def multicp(res: Path) -> tuple[str, dict]:
-    rs = rows(res, "multicp_summary_metrics.csv")
+    rs = multicp_rows(res)
     if not rs:
         return "", {}
     body, data = [], {}
@@ -464,7 +477,7 @@ def build(suite: str) -> dict | None:
                   "Each backbone is retrained with several output heads. Every head produces a conformal set and the "
                   "joint set is their intersection with a Bonferroni correction, so the joint guarantee still holds.\n")
             body = []
-            for r in rows(res, "multicp_summary_metrics.csv"):
+            for r in multicp_rows(res):
                 body.append([model_key(r.get("model_name") or r.get("model_key", "")) or r.get("model_name", ""),
                              r.get("scoring_method", ""), f3(r["empirical_coverage"]), f2(r["avg_set_size"]),
                              pct(num(r.get("uncertain_pixel_rate")))])
@@ -474,7 +487,7 @@ def build(suite: str) -> dict | None:
             P.figure("multicp_pixel_counts")
 
         # ---------- 6 credal
-        if cred:
+        if cred or "credal_decomposition" in P.fig_by_name:
             P.add("## 6. Credal methods: CREDIT and CreDE\n",
                   "Credal methods output a *set of probability distributions* instead of one. This allows total "
                   "uncertainty to be split into aleatoric uncertainty (noise in the data) and epistemic uncertainty "
@@ -484,8 +497,14 @@ def build(suite: str) -> dict | None:
             for meth, d in cred.items():
                 for m, v in d.items():
                     body.append([meth, m or "", f3(v["coverage"]), f2(v["set_size"])])
-            P.table("Credal sets (interval dominance). These sets have **no coverage guarantee** and are shown for "
-                    "comparison with the conformal sets above.", ["Method", "Backbone", "Coverage", "Avg set size"], body)
+            if body:
+                P.table("Credal sets (interval dominance). These sets have **no coverage guarantee** and are shown for "
+                        "comparison with the conformal sets above.", ["Method", "Backbone", "Coverage", "Avg set size"], body)
+            else:
+                ran = sorted({model_key(r.get("Model", "")) for f in ("credit_evaluation_summary.csv", "CreDE_Master_Summary.csv")
+                              for r in rows(res, f)} - {""})
+                P.add(f"In this run CREDIT and CreDE were trained for {' and '.join(ran) or 'one backbone'} only, and "
+                      "the coverage of the credal sets was not recorded; only the uncertainty decomposition is shown.\n")
             P.figure("credal_decomposition")
             P.figure("credal_maps")
 

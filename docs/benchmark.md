@@ -9,7 +9,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Hisar-3](datasets/hisar-3.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
 | [Planet Hisar](datasets/planet-hisar.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
 | [372-Band Hyperspectral](datasets/372-band.md) | 1101×566 | 372 | 13 | publishing… |  |  |
-| [6-Band Multispectral](datasets/6-band.md) | 330×307 | 6 | 7 | publishing… |  |  |
+| [6-Band Multispectral](datasets/6-band.md) | 330×307 | 6 | 7 | 0.735 | 0.832 | 0.838 |
 | [Achla Multi-Temporal SAR](datasets/achla-sar.md) | 964×1028 | 32 | 12 | publishing… |  |  |
 | [DIAS (65 bands)](datasets/dias.md) | 512×512 | 65 | 8 | publishing… |  |  |
 | [ETM 108 Multispectral](datasets/etm-108.md) | 330×307 | 108 | 7 | publishing… |  |  |
@@ -22,6 +22,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 
 | Dataset | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|---|
+| [6-Band Multispectral](datasets/6-band.md) | Split CP | 0.970 / 3.05 | 0.958 / 2.61 | 0.954 / 3.55 |
+| [6-Band Multispectral](datasets/6-band.md) | RAPS | 0.933 / 3.06 | 0.966 / 3.75 | 0.968 / 3.67 |
+| [6-Band Multispectral](datasets/6-band.md) | Class-conditional CP | 0.944 / 2.80 | 0.962 / 3.42 | 0.970 / 3.52 |
 | [Indian Pines](datasets/indian-pines.md) | Split CP | 0.947 / 6.92 | 0.957 / 12.42 | 0.955 / 9.41 |
 | [Indian Pines](datasets/indian-pines.md) | RAPS | 0.967 / 8.02 | 0.954 / 12.77 | 0.976 / 10.30 |
 | [Indian Pines](datasets/indian-pines.md) | Class-conditional CP | 0.885 / 8.81 | 0.960 / 8.29 | 0.943 / 8.73 |
