@@ -44,7 +44,7 @@ Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the sa
 
 <figure markdown="span">
   ![Figure 2](../../assets/hissar-25/fig02_classification_maps.png)
-  <figcaption markdown="span">**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them with smoothing at too low a resolution to read every pixel back exactly, so no per-class pixel counts are given for this dataset.</figcaption>
+  <figcaption markdown="span">**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them smaller than the scene or with smoothing, too coarse to read every pixel back exactly, so no per-class pixel counts are given for this dataset.</figcaption>
 </figure>
 
 !!! note "Where the baseline numbers come from"

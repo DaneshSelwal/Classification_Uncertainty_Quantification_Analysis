@@ -43,7 +43,7 @@ Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the sa
 
 <p align="center"><img src="report/fig02_classification_maps.png" alt="Figure 2" width="100%"></p>
 
-**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them with smoothing at too low a resolution to read every pixel back exactly, so no per-class pixel counts are given for this dataset.
+**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them smaller than the scene or with smoothing, too coarse to read every pixel back exactly, so no per-class pixel counts are given for this dataset.
 
 > **Where the baseline numbers come from.** In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and `<backbone>_classification_report.json` over the baseline files of the same name, so those files describe ensemble members. The numbers above are taken from the output of `00_baseline_training.ipynb`; later stages load the baseline *model files*, which were not overwritten, so no uncertainty result is affected.
 

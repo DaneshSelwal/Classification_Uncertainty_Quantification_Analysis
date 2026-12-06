@@ -11,7 +11,7 @@
    "n": 2,
    "file": "fig02_classification_maps.png",
    "section": "classification",
-   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them with smoothing at too low a resolution to read every pixel back exactly, so no per-class pixel counts are given for this dataset."
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out unchanged: the run saved them smaller than the scene or with smoothing, too coarse to read every pixel back exactly, so no per-class pixel counts are given for this dataset."
   },
   {
    "n": 3,

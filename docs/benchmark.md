@@ -8,7 +8,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 |---|---|---|---|---|---|---|
 | [Hisar-3](datasets/hisar-3.md) | 1733×2647 | 4 | 8 | 0.782 | 0.903 | 0.904 |
 | [Planet Hisar](datasets/planet-hisar.md) | 1733×2647 | 4 | 8 | publishing… |  |  |
-| [372-Band Hyperspectral](datasets/372-band.md) | 1101×566 | 372 | 13 | publishing… |  |  |
+| [372-Band Hyperspectral](datasets/372-band.md) | 1101×566 | 372 | 13 | 0.501 | 0.821 | 0.896 |
 | [6-Band Multispectral](datasets/6-band.md) | 330×307 | 6 | 7 | 0.735 | 0.832 | 0.838 |
 | [Achla Multi-Temporal SAR](datasets/achla-sar.md) | 964×1028 | 32 | 12 | publishing… |  |  |
 | [DIAS (65 bands)](datasets/dias.md) | 512×512 | 65 | 8 | 0.810 | 0.932 | 0.936 |
@@ -25,6 +25,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Hisar-3](datasets/hisar-3.md) | Split CP | 0.947 / 2.04 | 0.946 / 1.20 | 0.949 / 1.16 |
 | [Hisar-3](datasets/hisar-3.md) | RAPS | 0.950 / 2.15 | 0.947 / 1.23 | 0.950 / 1.20 |
 | [Hisar-3](datasets/hisar-3.md) | Class-conditional CP | 0.946 / 2.62 | 0.946 / 1.83 | 0.948 / 2.53 |
+| [372-Band Hyperspectral](datasets/372-band.md) | Split CP | 0.980 / 4.31 | 0.949 / 6.71 | 0.932 / 1.31 |
+| [372-Band Hyperspectral](datasets/372-band.md) | RAPS | 0.964 / 5.45 | 0.946 / 6.99 | 0.922 / 1.33 |
+| [372-Band Hyperspectral](datasets/372-band.md) | Class-conditional CP | 0.815 / 3.15 | 0.934 / 2.45 | 0.896 / 3.54 |
 | [6-Band Multispectral](datasets/6-band.md) | Split CP | 0.970 / 3.05 | 0.958 / 2.61 | 0.954 / 3.55 |
 | [6-Band Multispectral](datasets/6-band.md) | RAPS | 0.933 / 3.06 | 0.966 / 3.75 | 0.968 / 3.67 |
 | [6-Band Multispectral](datasets/6-band.md) | Class-conditional CP | 0.944 / 2.80 | 0.962 / 3.42 | 0.970 / 3.52 |

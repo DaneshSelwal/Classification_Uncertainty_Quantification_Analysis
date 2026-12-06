@@ -367,7 +367,8 @@ class Report:
                     break
             if g is not None:
                 grids[s] = g - 1                     # back to class index (-1 never occurs: every pixel is predicted)
-        if not grids:
+        n_img = sum(1 for key, _ in MODELS if any((self.res / "figures").rglob(f"{key}_initial_classification.png")))
+        if not grids or len(grids) < n_img:     # show the three maps the same way: cut-out panels if any can't be read
             self.baseline_panels(acc)
             return
         self.base = grids
@@ -420,12 +421,18 @@ class Report:
             ax.imshow(g, interpolation="nearest", aspect=(self.H / self.W) / (g.shape[0] / g.shape[1]))
             ax.set_title(f"{s}" + (f" — accuracy {a:.3f}" if a and not math.isnan(a) else ""), color=INK, pad=6)
         class_legend(fig, self.names, self.cols, ncol=6, y=0.06)
+        flat = [s for s, g in crops.items() if np.ptp(g[..., :3].reshape(-1, 3), axis=0).max() <= 8]
+        note = ""
+        if flat:
+            note = (" " + " and ".join(flat) + ("'s map assigns" if len(flat) == 1 else "'s maps assign") +
+                    " every pixel of the scene to one class although the test accuracy above is far higher than that "
+                    "class's share; the map is shown exactly as the run saved it.")
         self.save(fig, "classification_maps", "classification",
                   "Full-scene classification maps of the three baseline backbones next to the reference labels. "
                   "Every pixel of the scene is classified, including the unlabelled (black) background. Accuracy is "
                   "measured on held-out pixels only. The three maps are the panels of the run's own figures, cut out "
-                  "unchanged: the run saved them with smoothing at too low a resolution to read every pixel back "
-                  "exactly, so no per-class pixel counts are given for this dataset.")
+                  "unchanged: the run saved them smaller than the scene or with smoothing, too coarse to read every "
+                  "pixel back exactly, so no per-class pixel counts are given for this dataset." + note)
 
     # 3 ---------------------------------------------------------------- conformal prediction
     def conformal(self):
