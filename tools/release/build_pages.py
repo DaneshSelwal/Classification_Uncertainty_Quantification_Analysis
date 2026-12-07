@@ -5,6 +5,9 @@ Every number is read from the CSV / JSON files the Kaggle run wrote (examples/<s
 nothing is typed by hand. Figures come from examples/<suite>/report/ (make_figures.py).
 
 Usage: build_pages.py [suite ...]        (default: every suite that has results/)
+The main study additionally gets one section per notebook, with the method's maths and worked examples
+taken from tools/release/theory/<slug>/NN.md (hand-written; the numbers in their examples are labelled).
+
 Writes : examples/<suite>/README.md
          docs/datasets/<slug>.md            (+ docs/results/<slug>.json for the overview page)
 """
@@ -24,6 +27,12 @@ GH = "https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_
 MODELS = [("AlexNet_CNN", "AlexNet"), ("GFNet", "GFNet"), ("ViT_UNet", "ViT")]
 CP_METHODS = [("SplitConformal", "Split CP"), ("RAPS", "RAPS"), ("ClassConditionalConformal", "Class-conditional CP"),
               ("ClusteredConformal", "Clustered CP"), ("RC3P", "RC3P")]
+THEORY = ROOT / "tools/release/theory"
+NB_TITLES = {"00": "Baseline training", "01": "Conformal prediction", "02": "Spatially-aware conformal prediction (SACP)",
+             "03": "Deep ensembles", "04": "CREDIT: credal distillation", "05": "CreDE: credal deep ensemble",
+             "06": "Multi-head training", "07": "Multi-head conformal prediction (Multi-CP)",
+             "08": "DAPM training", "09": "DAPM uncertainty", "10": "Conformal prediction on DAPM",
+             "11": "Spatial Multi-CP (SCMCP)"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -303,24 +312,32 @@ class Page:
 
     def __init__(self, img_prefix: str, site: bool, figs: list[dict]):
         self.img, self.site, self.parts = img_prefix, site, []
-        self.fig_by_name = {f["file"].split("_", 1)[1].rsplit(".", 1)[0]: f for f in figs}
-        self.tables = 0
+        self.fig_by_name = {f["file"].split("_", 1)[1].rsplit(".", 1)[0]: dict(f) for f in figs}
+        self.tables, self.figs = 0, 0
 
     def add(self, *text: str):
         self.parts.extend(text)
 
-    def fig_no(self, name: str) -> str:
+    def _num(self, name: str) -> dict | None:
+        """Figures are numbered in the order the page first mentions or shows them."""
         f = self.fig_by_name.get(name)
-        return f"Figure {f['n']}" if f else ""
+        if f and "shown_n" not in f:
+            self.figs += 1
+            f["shown_n"] = self.figs
+        return f
+
+    def fig_no(self, name: str) -> str:
+        f = self._num(name)
+        return f"Figure {f['shown_n']}" if f else ""
 
     def figure(self, name: str):
-        f = self.fig_by_name.get(name)
+        f = self._num(name)
         if f and self.site:
-            self.add(f'<figure markdown="span">\n  ![Figure {f["n"]}]({self.img}{f["file"]})\n'
-                     f'  <figcaption markdown="span">**Figure {f["n"]}.** {f["caption"]}</figcaption>\n</figure>\n')
+            self.add(f'<figure markdown="span">\n  ![Figure {f["shown_n"]}]({self.img}{f["file"]})\n'
+                     f'  <figcaption markdown="span">**Figure {f["shown_n"]}.** {f["caption"]}</figcaption>\n</figure>\n')
         elif f:
-            self.add(f'<p align="center"><img src="{self.img}{f["file"]}" alt="Figure {f["n"]}" width="100%"></p>\n',
-                     f"**Figure {f['n']}.** {f['caption']}\n")
+            self.add(f'<p align="center"><img src="{self.img}{f["file"]}" alt="Figure {f["shown_n"]}" width="100%"></p>\n',
+                     f"**Figure {f['shown_n']}.** {f['caption']}\n")
 
     def table(self, caption: str, header: list[str], body: list[list[str]]) -> str:
         self.tables += 1
@@ -360,6 +377,142 @@ def build(suite: str) -> dict | None:
 
     def page(img_prefix: str, nb_prefix: str, site: bool) -> str:
         P = Page(img_prefix, site, figs)
+        tdir = THEORY / meta["slug"]
+        MAIN = meta["role"] == "main" and tdir.is_dir()
+        manifest_nb = {Path(f["path"]).name[:2]: f for f in
+                       (json.loads((res / "MANIFEST.json").read_text())["files"] if (res / "MANIFEST.json").exists() else [])
+                       if f["path"].startswith("executed_notebooks/")}
+
+        def nb_section(nn: str):
+            """Main study: heading, link to the notebook, the method's theory, then a results heading."""
+            f = manifest_nb.get(nn)
+            link = ""
+            if f:
+                url = f"{nb_prefix}{f['path']}" if f["github"] else f"{HF}/blob/main/examples/{suite}/results/{f['path']}"
+                link = f"Notebook: [`{Path(f['path']).name}`]({url})\n"
+            P.add(f"## {int(nn) + 2}. {NB_TITLES[nn]}\n", link, (tdir / f"{nn}.md").read_text())
+            P.add(f"### Results on {meta['name']}\n")
+
+        def main_tail():
+            """Main study, notebooks 03-11 in pipeline order."""
+            ens = rows(res, "classification_summary.csv", where=lambda r: "_ens_" in r.get("model", ""))
+            if ens:
+                nb_section("03")
+                body = []
+                for key, short in MODELS:
+                    ms = [r for r in ens if r["model"].startswith(key)]
+                    for i, r in enumerate(sorted(ms, key=lambda r: -num(r["test_accuracy"])), 1):
+                        body.append([short if i == 1 else "", str(i), f3(r["test_accuracy"]), f3(r["macro_f1"]),
+                                     f3(r["kappa"]), f3(r["test_nll"]), f3(r["test_ece_15bin"])])
+                P.table("The five ensemble members of each backbone on held-out pixels, sorted by accuracy. The members "
+                        "differ only in their random seed.",
+                        ["Backbone", "Member", "Accuracy", "Macro F1", "Cohen's κ", "NLL", "ECE"], body)
+                spread = []
+                for key, short in MODELS:
+                    a = [num(r["test_accuracy"]) for r in ens if r["model"].startswith(key)]
+                    if a:
+                        spread.append(f"{short} {min(a):.3f}–{max(a):.3f}")
+                P.add("Changing only the seed moves accuracy by " + ", ".join(spread) + ". This spread is the "
+                      "disagreement that notebooks 04 and 05 turn into epistemic uncertainty.\n")
+
+            cr = rows(res, "credit_evaluation_summary.csv")
+            if cr:
+                nb_section("04")
+                P.table("CREDIT students on held-out pixels. AU, EU and TU are mean normalised uncertainties; the "
+                        "credal sets have **no coverage guarantee**.",
+                        ["Backbone", "Accuracy", "Cohen's κ", "ECE", "AU", "EU", "TU", "Credal coverage", "Avg set size"],
+                        [[model_key(r["Model"]) or r["Model"], f3(r["Test_Accuracy"]), f3(r["Cohen_Kappa"]), f3(r["Test_ECE"]),
+                          f3(r["Mean_AU"]), f3(r["Mean_EU"]), f3(r["Mean_TU"]), f3(r["Credal_Coverage"]),
+                          f2(r["Credal_Avg_Set_Size"])] for r in cr])
+                P.add("For GFNet and ViT the students' credal sets are almost always a single class (average size 1.00), "
+                      "so their coverage is close to their accuracy. The students are also clearly less accurate than "
+                      "the ensemble members they imitate (Table above: about 0.91 for GFNet and 0.90 for ViT), and they "
+                      "predict very narrow intervals: in this run, distillation lost most of the members' disagreement. "
+                      "Compare with CreDE below, which uses the members themselves.\n" if all(num(r["Credal_Avg_Set_Size"]) < 1.01
+                      for r in cr if (model_key(r["Model"]) or "") in ("GFNet", "ViT")) else "")
+
+            cd = rows(res, "CreDE_Master_Summary.csv")
+            if cd or "credal_decomposition" in P.fig_by_name:
+                nb_section("05")
+                if cd:
+                    P.table("CreDE on held-out pixels: mean normalised uncertainties and the credal sets (interval "
+                            "dominance, **no coverage guarantee**).",
+                            ["Backbone", "AU", "EU", "TU", "Credal coverage", "Avg set size"],
+                            [[model_key(r["Model"]) or r["Model"], f3(r["Mean_AU"]), f3(r["Mean_EU"]), f3(r["Mean_TU"]),
+                              f3(r["Credal_Coverage"]), f2(r["Credal_Avg_Set_Size"])] for r in cd])
+                P.figure("credal_decomposition")
+                P.figure("credal_maps")
+
+            if mcp:
+                nb_section("06")
+                P.add("This notebook trains models only; their conformal results are under notebooks 07 and 11. "
+                      "The trained 7-head models are on Hugging Face.\n")
+                nb_section("07")
+                body = []
+                for r in multicp_rows(res):
+                    body.append([model_key(r.get("model_name") or r.get("model_key", "")) or r.get("model_name", ""),
+                                 r.get("scoring_method", ""), f3(r["empirical_coverage"]), f2(r["avg_set_size"]),
+                                 pct(num(r.get("uncertain_pixel_rate")))])
+                P.table("Multi-CP (7 heads, Bonferroni) on held-out pixels; the last column is the share of scene pixels "
+                        "marked uncertain by the 90th-percentile rule.",
+                        ["Backbone", "Score", "Coverage", "Avg set size", "Uncertain pixels"], body)
+                P.figure("multicp_maps")
+                P.figure("multicp_pixel_counts")
+
+            dt = rows(res, "dapm_full_training_summary.csv")
+            if dt:
+                nb_section("08")
+                P.table("DAPM training, last epoch of each stage. Validation accuracy is the stage-1 classifier's on the "
+                        "validation pixels; the diffusion loss is the noise-prediction error.",
+                        ["Backbone", "Feature size", "Stage 1 val. accuracy", "Stage 1 val. CE",
+                         "Stage 2 diffusion loss (train / val)"],
+                        [[model_key(r["model_key"]) or r["model_key"], r["feature_dim"], f3(r["stage1_val_accuracy_last"]),
+                          f3(r["stage1_val_ce_last"]), f"{f3(r['stage2_diff_loss_last'])} / {f3(r['stage2_val_diff_loss_last'])}"]
+                         for k, _ in MODELS for r in dt if r["model_key"].startswith(k)])
+
+            if dapm_d:
+                nb_section("09")
+                if meta.get("notes", {}).get("dapm"):
+                    P.add(f"> **Note.** {meta['notes']['dapm']}\n")
+                body = []
+                for r in rows(res, "dapm_full_summary_metrics.csv"):
+                    body.append([model_key(r.get("model_name", "")) or "", f3(r.get("overall_accuracy_labeled")),
+                                 pct(num(r.get("uncertain_rate"))), f3(r.get("mean_p_value")),
+                                 f3(r.get("mean_top1_top2_gap")), f3(r.get("mean_per_class_accuracy"))])
+                P.table("DAPM with 30 draws per pixel. Accuracy is on labelled pixels; *uncertain* means flip rate > 0.05.",
+                        ["Backbone", "Accuracy", "Uncertain pixels", "Mean flip rate", "Mean top-1/top-2 gap",
+                         "Mean class accuracy"], body)
+                P.figure("dapm_maps")
+
+            dc = rows(res, "dapm_conformal_summary_metrics.csv")
+            if dc:
+                nb_section("10")
+                by = {(r["method"], model_key(r["model_name"])): r for r in dc}
+                body = []
+                for meth, label in CP_METHODS:
+                    cells = [f"{f3(by[(meth, m)]['empirical_coverage'])} / {f2(by[(meth, m)]['avg_set_size'])}"
+                             if (meth, m) in by else "–" for _, m in MODELS]
+                    if any(c != "–" for c in cells):
+                        body.append([label] + cells)
+                P.table(f"Conformal prediction on DAPM probabilities: coverage / average set size (target {target:.2f}).",
+                        ["Method", "AlexNet", "GFNet", "ViT"], body)
+
+            win = []
+            for w in (3, 5, 7, 9):
+                win += rows(res, f"summary_ws{w}.csv")
+            if win:
+                nb_section("11")
+                body = []
+                for _, short in MODELS:
+                    for sc in ("RAPS", "SAPS"):
+                        rr = {int(num(r["window_size"])): r for r in win
+                              if (model_key(r.get("model_name", "")) or r.get("model_name")) == short and r["scoring_method"] == sc}
+                        if rr:
+                            body.append([short, sc] + [f"{f3(rr[w]['empirical_coverage'])} / {f2(rr[w]['avg_set_size'])} / "
+                                                       f"{pct(num(rr[w]['uncertain_pixel_rate']))}" if w in rr else "–"
+                                                       for w in (3, 5, 7, 9)])
+                P.table("Spatial Multi-CP on held-out pixels: coverage / average set size / uncertain scene pixels, per "
+                        "window size.", ["Backbone", "Score", "3×3", "5×5", "7×7", "9×9"], body)
         P.add(f"# {meta['name']}\n",
               f"*{role}* · {meta['kind']}\n")
 
@@ -409,9 +562,12 @@ def build(suite: str) -> dict | None:
               "below are lower than those usually quoted for this dataset.\n")
 
         # ---------- 2 classification
+        if cls and MAIN:
+            nb_section("00")
         if cls:
-            P.add("## 2. Classification with three backbones\n",
-                  "Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the same split. "
+            if not MAIN:
+              P.add("## 2. Classification with three backbones\n",
+                    "Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the same split. "
                   "Their test performance is in the table below and their maps of the whole scene in "
                   f"{P.fig_no('classification_maps')}.\n")
             body = []
@@ -438,8 +594,11 @@ def build(suite: str) -> dict | None:
                            "overwritten, so no uncertainty result is affected.", site))
 
         # ---------- 3 conformal
+        if cp and MAIN:
+            nb_section("01")
         if cp:
-            P.add("## 3. Conformal prediction\n",
+            if not MAIN:
+              P.add("## 3. Conformal prediction\n",
                   "Conformal prediction replaces the single predicted class by a *set* of classes that contains the "
                   f"true class for at least {target:.0%} of pixels, a guarantee that needs only that calibration and "
                   "evaluation pixels are exchangeable. Five variants are compared: split CP, RAPS (regularised "
@@ -473,8 +632,11 @@ def build(suite: str) -> dict | None:
                 P.figure("conformal_maps")
 
         # ---------- 4 SACP
+        if sacp_d and MAIN:
+            nb_section("02")
         if sacp_d:
-            P.add("## 4. Spatially-aware conformal prediction (SACP)\n",
+            if not MAIN:
+              P.add("## 4. Spatially-aware conformal prediction (SACP)\n",
                   "SACP smooths each pixel's conformal score with its neighbours before forming the set, so that "
                   "neighbouring pixels, which usually belong to the same field, support each other.\n")
             wins = sorted({w for d in sacp_d.values() for w in d})
@@ -483,8 +645,8 @@ def build(suite: str) -> dict | None:
                      for m, d in sacp_d.items()])
             P.figure("sacp_windows")
 
-        # ---------- 5 Multi-CP
-        if mcp:
+        # ---------- 5 Multi-CP (main study: after the credal notebooks, see main_tail)
+        if mcp and not MAIN:
             P.add("## 5. Multi-head conformal prediction (Multi-CP)\n",
                   "Each backbone is retrained with several output heads. Every head produces a conformal set and the "
                   "joint set is their intersection with a Bonferroni correction, so the joint guarantee still holds.\n")
@@ -498,8 +660,11 @@ def build(suite: str) -> dict | None:
             P.figure("multicp_maps")
             P.figure("multicp_pixel_counts")
 
+        if MAIN:
+            main_tail()
+
         # ---------- 6 credal
-        if cred or "credal_decomposition" in P.fig_by_name:
+        if not MAIN and (cred or "credal_decomposition" in P.fig_by_name):
             P.add("## 6. Credal methods: CREDIT and CreDE\n",
                   "Credal methods output a *set of probability distributions* instead of one. This allows total "
                   "uncertainty to be split into aleatoric uncertainty (noise in the data) and epistemic uncertainty "
@@ -521,7 +686,7 @@ def build(suite: str) -> dict | None:
             P.figure("credal_maps")
 
         # ---------- 7 DAPM
-        if dapm_d:
+        if dapm_d and not MAIN:
             P.add("## 7. DAPM (diffusion-based classification)\n",
                   "DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. "
                   "The *flip rate*, the share of samples that change the predicted class, measures uncertainty.\n")
