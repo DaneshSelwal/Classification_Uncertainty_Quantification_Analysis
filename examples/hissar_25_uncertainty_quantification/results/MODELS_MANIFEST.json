@@ -194,54 +194,6 @@
    "kernel": "daneshjangra/cla28-11-2026-19-42"
   },
   {
-   "path": "models/Multi-CP/outputs/cal_outputs_CIFAR100_demo.npy",
-   "sha256": "e222ceade5a98fd4cf0c16d77bc2fb54977d0d697cd3d349a9179d986b93e885",
-   "bytes": 25200128,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/cal_outputs_PathMNIST_demo.npy",
-   "sha256": "def3441d8feaccf8b3018a591cc687da4bffb6e69fb738f4aaa6177c36d78f09",
-   "bytes": 4501688,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/cal_target_CIFAR100_demo.npy",
-   "sha256": "7f9af799b75c3a9b4565a9c967038349cb66fb9a1bb803959cd53b85bd3c93ef",
-   "bytes": 72128,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/cal_target_PathMNIST_demo.npy",
-   "sha256": "f69e46944c26d3dd8200cd070ca90f494d8ada9a89727826981f2646d8689e6b",
-   "bytes": 128744,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/test_outputs_CIFAR100_demo.npy",
-   "sha256": "3f8feae09085aa4850d4dbbe4712f20a6d30bc672f95170793fb63c0bcaeca90",
-   "bytes": 16800128,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/test_outputs_PathMNIST_demo.npy",
-   "sha256": "f425dad292c1201b0c3c9d9cf8ff47be6bf6d9761f68fabf051756dc4ed7bd94",
-   "bytes": 3001168,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/test_target_CIFAR100_demo.npy",
-   "sha256": "f07796d8de3f47330d29388fd951c09121124051e06b498d552536ac6bd37ff6",
-   "bytes": 48128,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
-   "path": "models/Multi-CP/outputs/test_target_PathMNIST_demo.npy",
-   "sha256": "ca3244da9453dad02d2fe1f6e2ecd88772313c5d2b05710932427a00dcad5a13",
-   "bytes": 85872,
-   "kernel": "daneshjangra/cla28-11-2026-19-42"
-  },
-  {
    "path": "models/ViT_UNet_MultiHead_best.h5",
    "sha256": "2cbc6f0a0d07313c69d42b4c679bb8b1a6a795ef43ce3a1584135f05b1f7dd93",
    "bytes": 194716296,
