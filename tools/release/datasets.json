@@ -129,10 +129,27 @@
     "run": "CLA30_11_2026_13_49",
     "kernels": [
       "sujalml/cla28-11-2026-19-43",
+      "sujalml/cla29-11-2026-08-24",
+      "sujalml/cla29-11-2026-11-21",
       "sujalml/cla30-11-2026-04-13",
       "sujalml/cla30-11-2026-13-38",
       "daneshjangra/cla30-11-2026-13-49"
-    ]
+    ],
+    "notes": {
+      "dapm": "Stages 9–10 (DAPM uncertainty and DAPM conformal) were run in a later kernel with a retrained stage-0 baseline; that baseline's results are kept under `stage00_rerun/`."
+    },
+    "class_names": [
+      "Water",
+      "Trees",
+      "Asphalt",
+      "Self-Blocking Bricks",
+      "Bitumen",
+      "Tiles",
+      "Shadows",
+      "Meadows",
+      "Bare Soil"
+    ],
+    "class_names_note": "Standard ROSIS Pavia Centre legend; the run's labelled pixels per class (65971, 7598, 3090, 2685, 6584, 9248, 7287, 42826, 2863) match it exactly."
   },
   "dias_uncertainty_quantification": {
     "slug": "dias",

@@ -525,6 +525,8 @@ def build(suite: str) -> dict | None:
             P.add("## 7. DAPM (diffusion-based classification)\n",
                   "DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. "
                   "The *flip rate*, the share of samples that change the predicted class, measures uncertainty.\n")
+            if meta.get("notes", {}).get("dapm"):
+                P.add(f"> **Note.** {meta['notes']['dapm']}\n")
             body = []
             for r in rows(res, "dapm_full_summary_metrics.csv"):
                 body.append([model_key(r.get("model_name", "")) or "", f3(r.get("overall_accuracy_labeled")),

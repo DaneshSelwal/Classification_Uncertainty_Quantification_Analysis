@@ -15,7 +15,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [ETM 108 Multispectral](datasets/etm-108.md) | 330×307 | 108 | 7 | 0.739 | 0.862 | 0.852 |
 | [Hissar-25](datasets/hissar-25.md) | 722×1014 | 4 | 8 | 0.783 | 0.857 | 0.815 |
 | [Indian Pines](datasets/indian-pines.md) | 145×145 | 220 | 16 | 0.403 | 0.688 | 0.646 |
-| [Pavia Centre](datasets/pavia-centre.md) | 1096×715 | 102 | 9 | publishing… |  |  |
+| [Pavia Centre](datasets/pavia-centre.md) | 1096×715 | 102 | 9 | 0.972 | 0.989 | 0.990 |
 | [Pavia University](datasets/pavia-university.md) | 610×340 | 103 | 9 | 0.808 | 0.951 | 0.958 |
 
 ## Conformal prediction: empirical coverage / average set size
@@ -49,6 +49,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Indian Pines](datasets/indian-pines.md) | Split CP | 0.947 / 6.92 | 0.957 / 12.42 | 0.955 / 9.41 |
 | [Indian Pines](datasets/indian-pines.md) | RAPS | 0.967 / 8.02 | 0.954 / 12.77 | 0.976 / 10.30 |
 | [Indian Pines](datasets/indian-pines.md) | Class-conditional CP | 0.885 / 8.81 | 0.960 / 8.29 | 0.943 / 8.73 |
+| [Pavia Centre](datasets/pavia-centre.md) | Split CP | 0.930 / 0.94 | 0.925 / 0.94 | 0.952 / 0.96 |
+| [Pavia Centre](datasets/pavia-centre.md) | RAPS | 0.935 / 0.99 | 0.939 / 0.96 | 0.943 / 0.96 |
+| [Pavia Centre](datasets/pavia-centre.md) | Class-conditional CP | 0.932 / 0.99 | 0.930 / 0.94 | 0.932 / 0.94 |
 | [Pavia University](datasets/pavia-university.md) | Split CP | 0.919 / 1.45 | 0.913 / 0.96 | 0.906 / 0.94 |
 | [Pavia University](datasets/pavia-university.md) | RAPS | 0.919 / 1.38 | 0.913 / 1.00 | 0.932 / 1.02 |
 | [Pavia University](datasets/pavia-university.md) | Class-conditional CP | 0.919 / 1.48 | 0.922 / 0.99 | 0.932 / 1.55 |

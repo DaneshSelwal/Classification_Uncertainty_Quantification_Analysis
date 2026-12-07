@@ -1,0 +1,195 @@
+{
+ "suite": "pavia_uncertainty_quantification",
+ "figures": [
+  {
+   "n": 1,
+   "file": "fig01_scene.png",
+   "section": "scene",
+   "caption": "The Pavia Centre scene (1096\u00d7715 pixels, 102 bands). (a) approximate RGB composite, (b) reference (ground-truth) map, black = unlabelled, (c) number of labelled pixels in each of the 9 classes. The colours in (c) are the class colours used in every map below."
+  },
+  {
+   "n": 2,
+   "file": "fig02_classification_maps.png",
+   "section": "classification",
+   "caption": "Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only."
+  },
+  {
+   "n": 3,
+   "file": "fig03_class_area.png",
+   "section": "classification",
+   "caption": "How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background."
+  },
+  {
+   "n": 4,
+   "file": "fig04_conformal_summary.png",
+   "section": "conformal",
+   "caption": "Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative)."
+  },
+  {
+   "n": 5,
+   "file": "fig05_conformal_per_class.png",
+   "section": "conformal",
+   "caption": "Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this."
+  },
+  {
+   "n": 6,
+   "file": "fig06_conformal_maps.png",
+   "section": "conformal",
+   "caption": "Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5\u00d75 window, which smooths the conformal scores over neighbouring pixels. The maps are the panels of the run's own figures, cut out unchanged: the run saved them smaller than the scene, so they cannot be redrawn pixel by pixel."
+  },
+  {
+   "n": 7,
+   "file": "fig07_sacp_windows.png",
+   "section": "sacp",
+   "caption": "Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage."
+  },
+  {
+   "n": 8,
+   "file": "fig08_multicp_maps.png",
+   "section": "multicp",
+   "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
+  },
+  {
+   "n": 9,
+   "file": "fig09_multicp_pixel_counts.png",
+   "section": "multicp",
+   "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
+  },
+  {
+   "n": 10,
+   "file": "fig10_credal_decomposition.png",
+   "section": "credal",
+   "caption": "Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge)."
+  },
+  {
+   "n": 11,
+   "file": "fig11_credal_maps.png",
+   "section": "credal",
+   "caption": "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble). The run saved these maps with smoothing, so they were read back using the purest pixel of each scene pixel; along class boundaries a pixel may differ from the run's map."
+  },
+  {
+   "n": 12,
+   "file": "fig12_dapm_maps.png",
+   "section": "dapm",
+   "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
+  }
+ ],
+ "stats": {
+  "labelled_per_class": {
+   "Water": 65971,
+   "Trees": 7598,
+   "Asphalt": 3090,
+   "Self-Blocking Bricks": 2685,
+   "Bitumen": 6584,
+   "Tiles": 9248,
+   "Shadows": 7287,
+   "Meadows": 42826,
+   "Bare Soil": 2863
+  },
+  "labelled_total": 148152,
+  "predicted_pixels_per_class": {
+   "AlexNet": {
+    "Water": 85919,
+    "Trees": 120722,
+    "Asphalt": 36570,
+    "Self-Blocking Bricks": 33762,
+    "Bitumen": 48980,
+    "Tiles": 156092,
+    "Shadows": 24232,
+    "Meadows": 215777,
+    "Bare Soil": 61586
+   },
+   "GFNet": {
+    "Water": 85647,
+    "Trees": 110469,
+    "Asphalt": 43264,
+    "Self-Blocking Bricks": 31974,
+    "Bitumen": 59296,
+    "Tiles": 129726,
+    "Shadows": 30289,
+    "Meadows": 234162,
+    "Bare Soil": 58813
+   },
+   "ViT": {
+    "Water": 84972,
+    "Trees": 99897,
+    "Asphalt": 46583,
+    "Self-Blocking Bricks": 35310,
+    "Bitumen": 59619,
+    "Tiles": 115792,
+    "Shadows": 44311,
+    "Meadows": 236109,
+    "Bare Soil": 61047
+   }
+  },
+  "conformal_maps_cropped": true,
+  "multicp_pixels_per_class": {
+   "AlexNet": {
+    "Water": 80058,
+    "Trees": 147435,
+    "Asphalt": 0,
+    "Self-Blocking Bricks": 0,
+    "Bitumen": 71,
+    "Tiles": 166090,
+    "Shadows": 0,
+    "Meadows": 172652,
+    "Bare Soil": 74752,
+    "uncertain": 142582
+   },
+   "GFNet": {
+    "Water": 86727,
+    "Trees": 118554,
+    "Asphalt": 23692,
+    "Self-Blocking Bricks": 6266,
+    "Bitumen": 23764,
+    "Tiles": 76816,
+    "Shadows": 10700,
+    "Meadows": 195553,
+    "Bare Soil": 58788,
+    "uncertain": 182780
+   },
+   "ViT": {
+    "Water": 79097,
+    "Trees": 129228,
+    "Asphalt": 16912,
+    "Self-Blocking Bricks": 2077,
+    "Bitumen": 33491,
+    "Tiles": 76587,
+    "Shadows": 36685,
+    "Meadows": 235485,
+    "Bare Soil": 21089,
+    "uncertain": 152989
+   }
+  },
+  "multicp_uncertain_share": {
+   "AlexNet": 0.18194834362717574,
+   "GFNet": 0.23324485733244857,
+   "ViT": 0.195228676433056
+  },
+  "credal_high_eu_share": {
+   "CREDIT": {
+    "AlexNet": 0.31908529426777604,
+    "GFNet": 0.16780154152416926
+   },
+   "CreDE": {
+    "GFNet": 0.02036777091521617
+   }
+  },
+  "dapm_uncertain_share": {
+   "AlexNet": 0.06362232657853095,
+   "GFNet": 0.005954264713388801,
+   "ViT": 0.002442448062886019
+  }
+ },
+ "class_names": [
+  "Water",
+  "Trees",
+  "Asphalt",
+  "Self-Blocking Bricks",
+  "Bitumen",
+  "Tiles",
+  "Shadows",
+  "Meadows",
+  "Bare Soil"
+ ]
+}
