@@ -1,0 +1,149 @@
+{
+ "note": "Model weights of this run, stored on Hugging Face under <dataset>/models/ (not on GitHub).",
+ "files": [
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.h5",
+   "sha256": "6ba1e054e0185fae54db5338852ced778c7bb2df0cbf185aba02fc1940e6994d",
+   "bytes": 272176608,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.h5",
+   "sha256": "6ba1e054e0185fae54db5338852ced778c7bb2df0cbf185aba02fc1940e6994d",
+   "bytes": 272176608,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.keras",
+   "sha256": "095267d3441d101e273034b7c0df92a0c4995cef1a325d5e8517bf95f9355c24",
+   "bytes": 272168156,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_best.keras",
+   "sha256": "095267d3441d101e273034b7c0df92a0c4995cef1a325d5e8517bf95f9355c24",
+   "bytes": 272168156,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_final.h5",
+   "sha256": "6ba1e054e0185fae54db5338852ced778c7bb2df0cbf185aba02fc1940e6994d",
+   "bytes": 272176608,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_final.h5",
+   "sha256": "6ba1e054e0185fae54db5338852ced778c7bb2df0cbf185aba02fc1940e6994d",
+   "bytes": 272176608,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_final.keras",
+   "sha256": "095267d3441d101e273034b7c0df92a0c4995cef1a325d5e8517bf95f9355c24",
+   "bytes": 272168156,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_MultiHead_final.keras",
+   "sha256": "095267d3441d101e273034b7c0df92a0c4995cef1a325d5e8517bf95f9355c24",
+   "bytes": 272168156,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_best.keras",
+   "sha256": "89c4523b1dca8022a9259ed96add1c8f8b93504e4a064d900f8b0b4195c43667",
+   "bytes": 272128913,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_dapm_full_classifier.weights.h5",
+   "sha256": "b59ceecacbb983ce3bccaa8528418e026aabc7c3afb60567729ee4df43777eb9",
+   "bytes": 54000,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_dapm_full_diffusion.weights.h5",
+   "sha256": "d163b620135e319e70b8c8317175d2466b3f42fa8fe2a98b40b00e708dd079df",
+   "bytes": 430904,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_dapm_full_discriminator.weights.h5",
+   "sha256": "9de3cd80193b882da604eab454c990768c88f6006129a2ee2f4cb98a64ad3ea9",
+   "bytes": 119232,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_dapm_full_encoder.weights.h5",
+   "sha256": "05ce8379e6a9f2324c52108a49c05428ebc986da0de49daaefe0a93886c24e13",
+   "bytes": 451656,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_dapm_full_source_decoder.weights.h5",
+   "sha256": "c29fd67a590b9942bbe4f817f97317619aa4c7f18ff806e38999715dd1f73c50",
+   "bytes": 379760,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/AlexNet_CNN_dapm_full_target_decoder.weights.h5",
+   "sha256": "9b43efa9537427b2a0b024fb84f1d3e460eb4c86405e5bc78f110f1299d0b640",
+   "bytes": 379760,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/credit/models/AlexNet_CNN_CREDIT_best.keras",
+   "sha256": "358c29c5e539bf8fab9d222ca51884ff0309942baf7463415d83739fb998f4c1",
+   "bytes": 272147753,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_1_final.keras",
+   "sha256": "e4d823744e81f43056f670c05a2ae3ed7d7b6334bbc1e6f23f16e9dea1efaabd",
+   "bytes": 272128913,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_2_final.keras",
+   "sha256": "bff78b93dad2ebea19998a9c0f5a68d204ff0a4812f98297afebb976eadeabb0",
+   "bytes": 272128913,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_3_final.keras",
+   "sha256": "2ba4eda5b262684c0a8f0d70735f3a1b1ca9656b40d233a8e366d624c68c2220",
+   "bytes": 272128913,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/results/AlexNet_CNN_MultiHead_best.h5",
+   "sha256": "6ba1e054e0185fae54db5338852ced778c7bb2df0cbf185aba02fc1940e6994d",
+   "bytes": 272176608,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/results/AlexNet_CNN_MultiHead_best.keras",
+   "sha256": "095267d3441d101e273034b7c0df92a0c4995cef1a325d5e8517bf95f9355c24",
+   "bytes": 272168156,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/results/AlexNet_CNN_MultiHead_final.h5",
+   "sha256": "6ba1e054e0185fae54db5338852ced778c7bb2df0cbf185aba02fc1940e6994d",
+   "bytes": 272176608,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/results/AlexNet_CNN_MultiHead_final.keras",
+   "sha256": "095267d3441d101e273034b7c0df92a0c4995cef1a325d5e8517bf95f9355c24",
+   "bytes": 272168156,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  },
+  {
+   "path": "models/results/maps/AlexNet_CNN_combined.npy",
+   "sha256": "23c79766a9ee2bace74da7cb2ef04d003f83ba66c3be91013c88ec1d555664d5",
+   "bytes": 2928560,
+   "kernel": "daneshjangra/cla28-11-2026-19-42"
+  }
+ ]
+}

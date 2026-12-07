@@ -180,6 +180,8 @@ Conformal prediction can also be applied to the DAPM probabilities:
 
 ## Files
 
+> **Model weights.** The model files of the first stage-0 run, and of stages 1–5 (ensembles, CREDIT) that ran in the same kernel, are not available: that Kaggle kernel was later cancelled and Kaggle no longer holds its output. The published baseline weights are those of the retrained stage-0 run that stages 9–10 used, under `results/models/stage00_rerun/` on Hugging Face.
+
 * Trained models, Excel reports and Kaggle logs: [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/examples/pavia_uncertainty_quantification/results) (same folder layout as here)
 * Result tables: [`results/tables`](results/tables) · figures as saved by the run: [`results/figures`](results/figures) · checksums: [`MANIFEST.json`](results/MANIFEST.json)
 * The notebooks exactly as they ran on Kaggle, with every cell output:

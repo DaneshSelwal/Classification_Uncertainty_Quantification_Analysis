@@ -713,7 +713,10 @@ def build(suite: str) -> dict | None:
                         ["Method", "AlexNet", "GFNet", "ViT"], body)
 
         # ---------- files
-        P.add("## Files\n",
+        P.add("## Files\n")
+        if meta.get("notes", {}).get("weights"):
+            P.add(f"> **Model weights.** {meta['notes']['weights']}\n")
+        P.add(
               f"* Trained models, Excel reports and Kaggle logs: [Hugging Face]({HF}/tree/main/examples/{suite}/results) "
               "(same folder layout as here)",
               f"* Result tables: [`results/tables`]({nb_prefix}tables) · figures as saved by the run: "

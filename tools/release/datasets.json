@@ -114,7 +114,8 @@
       "daneshjangra/cla30-11-2026-13-49"
     ],
     "notes": {
-      "dapm": "Stages 9–10 (DAPM uncertainty and DAPM conformal) were run in a later kernel with a retrained stage-0 baseline; that baseline's results are kept under `stage00_rerun/`."
+      "dapm": "Stages 9–10 (DAPM uncertainty and DAPM conformal) were run in a later kernel with a retrained stage-0 baseline; that baseline's results are kept under `stage00_rerun/`.",
+      "weights": "The model files of the first stage-0 run, and of stages 1–5 (ensembles, CREDIT) that ran in the same kernel, are not available: that Kaggle kernel was later cancelled and Kaggle no longer holds its output. The published baseline weights are those of the retrained stage-0 run that stages 9–10 used, under `results/models/stage00_rerun/` on Hugging Face."
     },
     "class_names": [
       "Water",
