@@ -22,28 +22,6 @@
       "daneshselwal/cla06-12-2026-07-16"
     ]
   },
-  "planet_data_hisar_uncertainty_quantification": {
-    "slug": "planet-hisar",
-    "name": "Planet Hisar",
-    "role": "replication",
-    "scene": [
-      1733,
-      2647
-    ],
-    "bands": 4,
-    "classes": 8,
-    "labelled": 497400,
-    "kind": "Same Hisar scene as Hisar-3, delivered as CSV (independent data pipeline)",
-    "kaggle_dataset": "daneshselwal/planethisar-dataset-k09",
-    "run": "CLA06_12_2026_03_32",
-    "kernels": [
-      "daneshselwal/cla29-11-2026-07-51",
-      "daneshjangra/cla05-12-2026-10-34",
-      "sujalml/cla05-12-2026-10-35",
-      "daneshjangra/cla05-12-2026-23-38",
-      "daneshjangra/cla06-12-2026-03-32"
-    ]
-  },
   "indian_pines_uncertainty_quantification": {
     "slug": "indian-pines",
     "name": "Indian Pines",

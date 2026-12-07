@@ -10,7 +10,6 @@ multi-head conformal prediction (Multi-CP), credal deep ensembles (CreDE, CREDIT
 
 - **Main study — [Hisar-3](datasets/hisar-3.md)**
   1733×2647 scene, 497,400 labelled pixels, 62,188 held-out evaluation pixels.
-  Replicated end-to-end through an independent data pipeline: [Planet Hisar](datasets/planet-hisar.md).
 
 - **[Pipeline & methods](methods.md)**
   12 notebooks, one shared leakage-free spatial split, the formulas behind every method.

@@ -23,8 +23,7 @@ families of uncertainty methods and evaluated on 11 datasets under one leakage-f
 
 The main result is the **Hisar-3** scene (1733×2647 pixels, 4 bands, 8 classes, 497,400 labelled pixels): it has the
 largest held-out evaluation set (62,188 pixels, every class ≥ 901 pixels), and split CP, RAPS and class-conditional
-CP reach coverage within 0.004 of the 0.95 target for all three backbones. The same scene, delivered as CSV and processed through an
-independent data pipeline ([Planet Hisar](examples/planet_data_hisar_uncertainty_quantification/)), reproduces it.
+CP reach coverage within 0.004 of the 0.95 target for all three backbones.
 See [`examples/hisar_3mts_uncertainty_quantification/`](examples/hisar_3mts_uncertainty_quantification/).
 
 ## Repository layout
@@ -53,7 +52,6 @@ Model weights (`.keras`), Excel reports, large per-pixel tables and the Kaggle l
 | Dataset | Type | Scene | Bands | Classes | Role |
 |---|---|---|---|---|---|
 | [Hisar-3](examples/hisar_3mts_uncertainty_quantification/) | multispectral | 1733×2647 | 4 | 8 | **main study** |
-| [Planet Hisar](examples/planet_data_hisar_uncertainty_quantification/) | multispectral (same scene, CSV) | 1733×2647 | 4 | 8 | replication |
 | [Indian Pines](examples/indian_pines_uncertainty_quantification/) | hyperspectral (AVIRIS) | 145×145 | 220 | 16 | example |
 | [Pavia University](examples/pavia_university_uncertainty_quantification/) | hyperspectral (ROSIS) | 610×340 | 103 | 9 | example |
 | [Pavia Centre](examples/pavia_uncertainty_quantification/) | hyperspectral (ROSIS) | 1096×715 | 102 | 9 | example |
