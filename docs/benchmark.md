@@ -10,7 +10,7 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [Planet Hisar](datasets/planet-hisar.md) | 1733×2647 | 4 | 8 | 0.764 | 0.898 | 0.902 |
 | [372-Band Hyperspectral](datasets/372-band.md) | 1101×566 | 372 | 13 | 0.501 | 0.821 | 0.896 |
 | [6-Band Multispectral](datasets/6-band.md) | 330×307 | 6 | 7 | 0.735 | 0.832 | 0.838 |
-| [Achla Multi-Temporal SAR](datasets/achla-sar.md) | 964×1028 | 32 | 12 | publishing… |  |  |
+| [Achla Multi-Temporal SAR](datasets/achla-sar.md) | 964×1028 | 32 | 12 | 0.743 | 0.798 | 0.798 |
 | [DIAS (65 bands)](datasets/dias.md) | 512×512 | 65 | 8 | 0.810 | 0.932 | 0.936 |
 | [ETM 108 Multispectral](datasets/etm-108.md) | 330×307 | 108 | 7 | 0.739 | 0.862 | 0.852 |
 | [Hissar-25](datasets/hissar-25.md) | 722×1014 | 4 | 8 | 0.783 | 0.857 | 0.815 |
@@ -34,6 +34,9 @@ All numbers are read from the result tables of each run (no manual editing). Hel
 | [6-Band Multispectral](datasets/6-band.md) | Split CP | 0.970 / 3.05 | 0.958 / 2.61 | 0.954 / 3.55 |
 | [6-Band Multispectral](datasets/6-band.md) | RAPS | 0.933 / 3.06 | 0.966 / 3.75 | 0.968 / 3.67 |
 | [6-Band Multispectral](datasets/6-band.md) | Class-conditional CP | 0.944 / 2.80 | 0.962 / 3.42 | 0.970 / 3.52 |
+| [Achla Multi-Temporal SAR](datasets/achla-sar.md) | Split CP | 0.966 / 3.73 | 0.976 / 3.73 | 0.955 / 8.56 |
+| [Achla Multi-Temporal SAR](datasets/achla-sar.md) | RAPS | 0.948 / 3.48 | 0.962 / 8.14 | 0.983 / 9.75 |
+| [Achla Multi-Temporal SAR](datasets/achla-sar.md) | Class-conditional CP | 0.919 / 3.93 | 0.935 / 5.87 | 0.929 / 5.88 |
 | [DIAS (65 bands)](datasets/dias.md) | Split CP | – / – | – / – | – / – |
 | [DIAS (65 bands)](datasets/dias.md) | RAPS | – / – | – / – | – / – |
 | [DIAS (65 bands)](datasets/dias.md) | Class-conditional CP | – / – | – / – | – / – |
