@@ -2,13 +2,13 @@
 
 ## Danesh Selwal
 
-Principal author. Conceived the study and the research questions, prepared the remote-sensing datasets,
+Principal author. Conceived the study and the research questions, prepared the remote-sensing datasets for the runs,
 designed and wrote the twelve-notebook pipeline, ran the experiments on Kaggle, and decided what the release
 contains and how the results are reported.
 
 * GitHub: [DaneshSelwal](https://github.com/DaneshSelwal)
 * Hugging Face: [DaneshSelwal](https://huggingface.co/DaneshSelwal)
-* Kaggle: [daneshselwal](https://www.kaggle.com/daneshselwal)
+* Kaggle: [daneshselwal](https://www.kaggle.com/daneshselwal) (runs were also executed from the author's other accounts daneshjangra and sujalml)
 
 ## Claude (Anthropic), AI assistant
 
@@ -24,6 +24,10 @@ Co-author of the v2.0 release, working under Danesh Selwal's direction with the 
 
 All scientific choices and every published result were reviewed by the principal author. Every number on this
 site is read from the files the Kaggle runs wrote.
+
+## Acknowledgement
+
+The remote-sensing scenes other than Indian Pines and Pavia were provided by the author's supervising professor.
 
 ## How to cite
 

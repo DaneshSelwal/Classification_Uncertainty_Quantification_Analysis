@@ -102,8 +102,9 @@ reproducing it exactly, the note after the reference says how.
     Indian Pines.
 37. Pavia Centre and Pavia University: ROSIS sensor scenes acquired over Pavia, Italy, provided by
     Prof. Paolo Gamba, Telecommunications and Remote Sensing Laboratory, University of Pavia.
-38. Hisar-3, Hissar-25, 6-Band, ETM-108, 372-Band, DIAS and Achla scenes: prepared by the author and
-    published as Kaggle datasets under [kaggle.com/daneshselwal](https://www.kaggle.com/daneshselwal).
+38. Hisar-3, Hissar-25, 6-Band, ETM-108, 372-Band, DIAS and Achla scenes: provided by the author's
+    supervising professor, and published for these runs as Kaggle datasets under
+    [kaggle.com/daneshselwal](https://www.kaggle.com/daneshselwal).
 
 ## Software and infrastructure
 
@@ -117,6 +118,6 @@ reproducing it exactly, the note after the reference says how.
 43. McKinney, W. (2010). Data structures for statistical computing in Python. *Proc. 9th Python in Science
     Conference*, 56–61. pandas.
 44. Hunter, J. D. (2007). Matplotlib: a 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95.
-45. Compute: [Kaggle Notebooks](https://www.kaggle.com/code) (GPU). Hosting: [GitHub](https://github.com),
+45. Compute: [Kaggle Notebooks](https://www.kaggle.com/code) (GPU and CPU), run from the author's Kaggle accounts (daneshselwal, daneshjangra, sujalml). Hosting: [GitHub](https://github.com),
     [GitHub Pages](https://pages.github.com) and [Hugging Face](https://huggingface.co). Website:
     [MkDocs](https://www.mkdocs.org) with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
