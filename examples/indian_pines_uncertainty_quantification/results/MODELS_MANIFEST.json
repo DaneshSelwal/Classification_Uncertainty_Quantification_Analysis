@@ -351,8 +351,8 @@
   },
   {
    "path": "models/ensembles/AlexNet_CNN_ens_1_final.keras",
-   "sha256": "bfda5cd9d45f292e05e011f3ae3033bc7897a77de164b4e1f07a859de2af114f",
-   "bytes": 203423744,
+   "sha256": "fb8ae69a1f7c4be7b6fb21d65dc76bddcbeaa702d46f4a415a6cebaee1a0ca3f",
+   "bytes": 273624024,
    "kernel": "daneshselwal/cla23-11-2026-01-04"
   },
   {

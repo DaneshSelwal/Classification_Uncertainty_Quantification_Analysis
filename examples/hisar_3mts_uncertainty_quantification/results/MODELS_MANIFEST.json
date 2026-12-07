@@ -266,6 +266,114 @@
    "kernel": "sujalml/cla06-12-2026-01-46"
   },
   {
+   "path": "models/credit/models/AlexNet_CNN_CREDIT_best.keras",
+   "sha256": "1ffc2a7724b81b489ed573e413ab2904e5c3d5b3931fd468b2a08247465b519f",
+   "bytes": 272147753,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/credit/models/GFNet_CREDIT_best.keras",
+   "sha256": "7eabbda25b09e0ea0425d993f26dd844f1d28d36c6ef4ece1a0273547b317ce5",
+   "bytes": 127336715,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/credit/models/ViT_UNet_CREDIT_best.keras",
+   "sha256": "e1b30c0a76107c8a3b37a58f238b5b1a28269599045a2b073b1bacb6826cce12",
+   "bytes": 194065436,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_1_final.keras",
+   "sha256": "c282fac6eb7d1a15ddecc8c8ad2d94b2dcc21d748f87265de71a2af3b0523057",
+   "bytes": 272128913,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_2_final.keras",
+   "sha256": "141a6a8528134cff58edaa14985defa13923689c9335a3bca48f9db087dc6c19",
+   "bytes": 272128913,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_3_final.keras",
+   "sha256": "0f66469ca61a7ff997a5a3cab30a697ede79056c79ebf34986158bde8f9620e1",
+   "bytes": 272128913,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_4_final.keras",
+   "sha256": "8a6eec9fb7f611e8d2d1990e0b947e3af932106e22c33cd21741058119586ce1",
+   "bytes": 272128913,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_5_final.keras",
+   "sha256": "a5ebcb9f8eff27313dde1a0a956d29642c589409c5555e29bec5542271526438",
+   "bytes": 272128913,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_1_final.keras",
+   "sha256": "634abc2bb883bea11e70fec40193a9fde9d43aecd861ef7d51e8a55a5d714626",
+   "bytes": 127216521,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_2_final.keras",
+   "sha256": "b1e2d8fb7a67ec428aa45f3338ee3c9ac0dfb20df019aac0086e7f6115de7c0b",
+   "bytes": 127216521,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_3_final.keras",
+   "sha256": "5b5b3fb78ece85bf41261c547091bcf1320e0b7ab2c631c656649555778e67c7",
+   "bytes": 127216521,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_4_final.keras",
+   "sha256": "d8ff4b1eb2f011eed5a185829fc6116d8eb2c8a39fc69edcf547759f7134b528",
+   "bytes": 127216521,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_5_final.keras",
+   "sha256": "f7617243599a8f151fb2ffc6d84a5811651360083bd8d60cbb0d92c4a133c08b",
+   "bytes": 127216521,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_1_final.keras",
+   "sha256": "f4528eb35fed06990bc5e93eddf720fabcedd11c0d31e6bda2454e0408c6bade",
+   "bytes": 194036314,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_2_final.keras",
+   "sha256": "212e0e09bbd47566a575f16be4cc43ead26d5d861fda172d743f35d4bc46f5a1",
+   "bytes": 194036314,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_3_final.keras",
+   "sha256": "a3d9a6d4ccaf823eaf34ed1475d6e63d4e147e432f94443b6a093fbd4effbdb0",
+   "bytes": 194036314,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_4_final.keras",
+   "sha256": "80f7fbb6ba16c3e87bb0bcbce573442990d5feaa0bdd4b34db19efa7238edefd",
+   "bytes": 194036314,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_5_final.keras",
+   "sha256": "b5d258847ed76458bbb9c2507c96ffff9e7c89734c7dfa519117522524c60dd5",
+   "bytes": 194036314,
+   "kernel": "daneshselwal/cla06-12-2026-07-16"
+  },
+  {
    "path": "models/results/AlexNet_CNN_MultiHead_best.h5",
    "sha256": "9dcc2bea8b5b161c0a205e2067932c2ce820b594d9274bf4db22afece57c53f0",
    "bytes": 272176608,
