@@ -10,6 +10,7 @@ abstract: >-
 authors:
   - family-names: Selwal
     given-names: Danesh
+  - name: "Claude (Anthropic), AI assistant"
 type: software
 license: Apache-2.0
 repository-code: "https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis"

@@ -54,27 +54,89 @@ nav:
   - Main study:
       - Hisar-3:
           - Overview: datasets/hisar-3.md
-          - 00 · Baseline training: datasets/hisar-3-00.md
-          - 01 · Conformal prediction: datasets/hisar-3-01.md
-          - 02 · Spatially-aware CP (SACP): datasets/hisar-3-02.md
-          - 03 · Deep ensembles: datasets/hisar-3-03.md
-          - 04 · CREDIT: datasets/hisar-3-04.md
-          - 05 · CreDE: datasets/hisar-3-05.md
-          - 06 · Multi-head training: datasets/hisar-3-06.md
-          - 07 · Multi-head CP (Multi-CP): datasets/hisar-3-07.md
-          - 08 · DAPM training: datasets/hisar-3-08.md
-          - 09 · DAPM uncertainty: datasets/hisar-3-09.md
-          - 10 · Conformal prediction on DAPM: datasets/hisar-3-10.md
-          - 11 · Spatial Multi-CP (SCMCP): datasets/hisar-3-11.md
+          - "00 · Baseline training": datasets/hisar-3-00.md
+          - "01 · Conformal prediction": datasets/hisar-3-01.md
+          - "02 · Spatially-aware conformal prediction (SACP)": datasets/hisar-3-02.md
+          - "03 · Deep ensembles": datasets/hisar-3-03.md
+          - "04 · CREDIT: credal distillation": datasets/hisar-3-04.md
+          - "05 · CreDE: credal deep ensemble": datasets/hisar-3-05.md
+          - "06 · Multi-head training": datasets/hisar-3-06.md
+          - "07 · Multi-head conformal prediction (Multi-CP)": datasets/hisar-3-07.md
+          - "08 · DAPM training": datasets/hisar-3-08.md
+          - "09 · DAPM uncertainty": datasets/hisar-3-09.md
+          - "10 · Conformal prediction on DAPM": datasets/hisar-3-10.md
+          - "11 · Spatial Multi-CP (SCMCP)": datasets/hisar-3-11.md
   - Example datasets:
-      - Indian Pines: datasets/indian-pines.md
-      - Pavia University: datasets/pavia-university.md
-      - Pavia Centre: datasets/pavia-centre.md
-      - DIAS (65 bands): datasets/dias.md
-      - 6-Band Multispectral: datasets/6-band.md
-      - ETM 108 Multispectral: datasets/etm-108.md
-      - 372-Band Hyperspectral: datasets/372-band.md
-      - Achla Multi-Temporal SAR: datasets/achla-sar.md
-      - Hissar-25: datasets/hissar-25.md
+      - Indian Pines:
+          - Overview: datasets/indian-pines.md
+          - "Classification with three backbones": datasets/indian-pines-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/indian-pines-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/indian-pines-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/indian-pines-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/indian-pines-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/indian-pines-dapm-diffusion-based-classification.md
+      - Pavia University:
+          - Overview: datasets/pavia-university.md
+          - "Classification with three backbones": datasets/pavia-university-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/pavia-university-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/pavia-university-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/pavia-university-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/pavia-university-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/pavia-university-dapm-diffusion-based-classification.md
+      - Pavia Centre:
+          - Overview: datasets/pavia-centre.md
+          - "Classification with three backbones": datasets/pavia-centre-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/pavia-centre-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/pavia-centre-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/pavia-centre-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/pavia-centre-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/pavia-centre-dapm-diffusion-based-classification.md
+      - DIAS (65 bands):
+          - Overview: datasets/dias.md
+          - "Classification with three backbones": datasets/dias-classification-with-three-backbones.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/dias-multi-head-conformal-prediction-multi-cp.md
+          - "DAPM (diffusion-based classification)": datasets/dias-dapm-diffusion-based-classification.md
+      - 6-Band Multispectral:
+          - Overview: datasets/6-band.md
+          - "Classification with three backbones": datasets/6-band-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/6-band-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/6-band-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/6-band-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/6-band-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/6-band-dapm-diffusion-based-classification.md
+      - ETM 108 Multispectral:
+          - Overview: datasets/etm-108.md
+          - "Classification with three backbones": datasets/etm-108-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/etm-108-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/etm-108-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/etm-108-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/etm-108-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/etm-108-dapm-diffusion-based-classification.md
+      - 372-Band Hyperspectral:
+          - Overview: datasets/372-band.md
+          - "Classification with three backbones": datasets/372-band-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/372-band-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/372-band-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/372-band-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/372-band-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/372-band-dapm-diffusion-based-classification.md
+      - Achla Multi-Temporal SAR:
+          - Overview: datasets/achla-sar.md
+          - "Classification with three backbones": datasets/achla-sar-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/achla-sar-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/achla-sar-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/achla-sar-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/achla-sar-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/achla-sar-dapm-diffusion-based-classification.md
+      - Hissar-25:
+          - Overview: datasets/hissar-25.md
+          - "Classification with three backbones": datasets/hissar-25-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/hissar-25-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/hissar-25-spatially-aware-conformal-prediction-sacp.md
+          - "Multi-head conformal prediction (Multi-CP)": datasets/hissar-25-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/hissar-25-credal-methods-credit-and-crede.md
+          - "DAPM (diffusion-based classification)": datasets/hissar-25-dapm-diffusion-based-classification.md
   - Reproducibility: reproducibility.md
   - v2.0 corrections: fixes.md
+  - References: references.md
+  - Authors: authors.md

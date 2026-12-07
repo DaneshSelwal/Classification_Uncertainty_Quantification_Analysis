@@ -738,10 +738,9 @@ def build(suite: str) -> dict | None:
     docs.mkdir(parents=True, exist_ok=True)
     gh_res = f"{GH}/blob/main/examples/{suite}/results/"
     site_md = page(f"../../assets/{meta['slug']}/", gh_res, True)
-    for old in docs.glob(f"{meta['slug']}-[0-9][0-9].md"):
+    for old in docs.glob(f"{meta['slug']}-*.md"):
         old.unlink()
-    if meta["role"] == "main" and (THEORY / meta["slug"]).is_dir():
-        site_md = split_main_page(site_md, meta, docs)
+    site_md = split_site_page(site_md, meta, docs)
     (docs / f"{meta['slug']}.md").write_text(site_md)
     summary = {"suite": suite, **{k: meta[k] for k in ("slug", "name", "role", "bands", "classes", "labelled", "run")},
                "scene": meta["scene"], "stages_ok": ok, "stages": len(status["stages"]), "hours": round(minutes / 60, 1),
@@ -752,25 +751,78 @@ def build(suite: str) -> dict | None:
     return summary
 
 
-def split_main_page(md: str, meta: dict, docs: Path) -> str:
-    """Website only: give each notebook section of the main study its own page (left menu), so a reader opens one
-    method at a time. Returns the overview page (key results, data, files) with links to the notebook pages."""
+EXAMPLE_LINKS = {   # example section -> main-study notebook pages that explain the method
+    "Classification with three backbones": ["00"], "Conformal prediction": ["01"],
+    "Spatially-aware conformal prediction (SACP)": ["02"], "Multi-head conformal prediction (Multi-CP)": ["06", "07", "11"],
+    "Credal methods: CREDIT and CreDE": ["03", "04", "05"], "DAPM (diffusion-based classification)": ["08", "09", "10"]}
+
+
+def kebab(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def split_site_page(md: str, meta: dict, docs: Path) -> list | str:
+    """Website only: every numbered section after the data section gets its own page under the dataset in the left
+    menu, so a reader opens one part at a time. The dataset page keeps key results, data and files, plus links.
+    Main study: one page per notebook (00-11). Examples: one page per result section, each linking to the
+    main-study pages that explain the method."""
+    main = meta["role"] == "main" and (THEORY / meta["slug"]).is_dir()
+    main_slug = next((m["slug"] for k, m in META.items() if not k.startswith("_") and m.get("role") == "main"), None)
     parts = re.split(r"(?m)^(?=## )", md)
-    head, nb_pages, tail = [], [], []
+    head, pages, tail = [], [], []
     for p in parts:
         m = re.match(r"## (\d+)\. (.+)\n", p)
-        if m and 2 <= int(m.group(1)) <= 13:
-            nn = f"{int(m.group(1)) - 2:02d}"
-            body = re.sub(r"(?m)^###", "##", p[m.end():])
-            (docs / f"{meta['slug']}-{nn}.md").write_text(f"# {nn} · {m.group(2)}\n\n*{meta['name']}, main study*\n\n{body}")
-            nb_pages.append((nn, m.group(2)))
-        elif nb_pages:
+        if m and int(m.group(1)) >= 2:
+            title = m.group(2)
+            if main:
+                nn = f"{int(m.group(1)) - 2:02d}"
+                name, label = f"{meta['slug']}-{nn}", f"{nn} · {title}"
+                body = re.sub(r"(?m)^###", "##", p[m.end():])
+                intro = f"*{meta['name']}, main study*\n\n"
+            else:
+                name, label = f"{meta['slug']}-{kebab(title)}", title
+                body = re.sub(r"(?m)^###", "##", p[m.end():])
+                expl = EXAMPLE_LINKS.get(title, [])
+                intro = f"*{meta['name']}, example dataset*\n\n"
+                if expl and main_slug:
+                    intro += ("!!! info \"How the method works\"\n    The method, its maths and worked examples are explained "
+                              "on the main-study pages: " + ", ".join(f"[{nn} · {NB_TITLES[nn]}]({main_slug}-{nn}.md)"
+                                                                      for nn in expl) + ".\n\n")
+            (docs / f"{name}.md").write_text(f"# {label}\n\n{intro}{body}")
+            pages.append((name, label))
+        elif pages:
             tail.append(p)
         else:
             head.append(p)
-    links = "\n".join(f"{i + 2}. [{nn} · {t}]({meta['slug']}-{nn}.md)" for i, (nn, t) in enumerate(nb_pages))
-    return ("".join(head) + "## The notebooks\n\nThe study runs 12 notebooks in order. Each has its own page with "
-            "what it does, the maths, worked examples and its results on this scene:\n\n" + links + "\n\n" + "".join(tail))
+    meta["_site_pages"] = pages
+    if not pages:
+        return md
+    what = ("The study runs 12 notebooks in order. Each has its own page with what it does, the maths, worked "
+            "examples and its results on this scene:" if main else "The results are split into these pages:")
+    links = "\n".join(f"{i + 2}. [{label}]({name}.md)" for i, (name, label) in enumerate(pages))
+    return "".join(head) + ("## The notebooks\n\n" if main else "## Results\n\n") + what + "\n\n" + links + "\n\n" + "".join(tail)
+
+
+def write_nav() -> None:
+    """Rewrite the dataset part of mkdocs.yml's nav from the pages split_site_page wrote."""
+    yml = ROOT / "mkdocs.yml"
+    s = yml.read_text()
+    metas = [m for k, m in META.items() if not k.startswith("_")]
+    def entry(m):
+        pages = sorted(p.stem for p in (ROOT / "docs" / "datasets").glob(f"{m['slug']}-*.md"))
+        if not pages:
+            return f"      - {m['name']}: datasets/{m['slug']}.md\n"
+        first = (ROOT / "docs" / "datasets" / f"{pages[0]}.md")
+        out = f"      - {m['name']}:\n          - Overview: datasets/{m['slug']}.md\n"
+        order = re.findall(r"\]\((" + re.escape(m["slug"]) + r"-[^)]+)\.md\)", (ROOT / "docs" / "datasets" / f"{m['slug']}.md").read_text())
+        for name in order:
+            label = (ROOT / "docs" / "datasets" / f"{name}.md").read_text().split("\n", 1)[0].lstrip("# ").strip()
+            out += f"          - \"{label}\": datasets/{name}.md\n"
+        return out
+    block = ("  - Main study:\n" + "".join(entry(m) for m in metas if m["role"] == "main")
+             + "  - Example datasets:\n" + "".join(entry(m) for m in metas if m["role"] != "main"))
+    s = re.sub(r"(?ms)^  - Main study:\n.*?(?=^  - Reproducibility)", lambda _: block, s)
+    yml.write_text(s)
 
 
 def benchmark() -> None:
@@ -820,6 +872,7 @@ def main() -> None:
         r = build(s)
         print(f"{s}: {'built' if r else 'skipped (no results yet)'}")
     benchmark()
+    write_nav()
 
 
 if __name__ == "__main__":

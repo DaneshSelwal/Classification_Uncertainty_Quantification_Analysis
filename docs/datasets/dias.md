@@ -30,83 +30,13 @@ Figure 1 shows the scene and its reference labels. The classes are strongly imba
 
 The split is spatial: the scene is cut into blocks and whole blocks go to training, validation, calibration or evaluation; pixels whose input patch would reach into another set are dropped. This avoids the optimistic accuracy that random pixel splits give on remote-sensing scenes, so the accuracies below are lower than those usually quoted for this dataset.
 
-## 2. Classification with three backbones
+## Results
 
-Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the same split. Their test performance is in the table below and their maps of the whole scene in Figure 2.
+The results are split into these pages:
 
-<p class="table-caption" markdown="span">**Table 2.** Baseline classification on held-out pixels (higher is better for the first three columns, lower for NLL, Brier and ECE). Values as displayed by `00_baseline_training.ipynb`.</p>
-
-| Backbone | Accuracy | Macro F1 | Cohen's κ | NLL | Brier | ECE |
-|---|---|---|---|---|---|---|
-| AlexNet | 0.810 | 0.615 | 0.767 | 1.086 | 0.325 | 0.135 |
-| GFNet | 0.932 | 0.868 | 0.918 | 0.308 | 0.116 | 0.039 |
-| ViT | 0.936 | 0.880 | 0.923 | 0.301 | 0.113 | 0.014 |
-
-<figure markdown="span">
-  ![Figure 2](../../assets/dias/fig02_classification_maps.png)
-  <figcaption markdown="span">**Figure 2.** Full-scene classification maps of the three baseline backbones next to the reference labels. Every pixel of the scene is classified, including the unlabelled (black) background, so the maps also show how each model extrapolates. Accuracy is measured on held-out pixels only.</figcaption>
-</figure>
-
-Figure 3 counts the pixels each backbone assigns to every class. Differences between the bars show where the backbones disagree about the land cover of the unlabelled parts of the scene.
-
-<figure markdown="span">
-  ![Figure 3](../../assets/dias/fig03_class_area.png)
-  <figcaption markdown="span">**Figure 3.** How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background.</figcaption>
-</figure>
-
-## 5. Multi-head conformal prediction (Multi-CP)
-
-Each backbone is retrained with several output heads. Every head produces a conformal set and the joint set is their intersection with a Bonferroni correction, so the joint guarantee still holds.
-
-<p class="table-caption" markdown="span">**Table 3.** Multi-CP results on held-out pixels; the last column is the share of scene pixels left uncertain.</p>
-
-| Backbone | Score | Coverage | Avg set size | Uncertain pixels |
-|---|---|---|---|---|
-| AlexNet | RAPS | 0.960 | 4.71 | 15% |
-| AlexNet | SAPS | 0.960 | 4.35 | 22% |
-| GFNet | RAPS | 0.988 | 4.67 | 83% |
-| GFNet | SAPS | 0.982 | 4.12 | 29% |
-| ViT | RAPS | 0.982 | 3.46 | 64% |
-| ViT | SAPS | 0.984 | 4.20 | 19% |
-
-<figure markdown="span">
-  ![Figure 4](../../assets/dias/fig04_multicp_maps.png)
-  <figcaption markdown="span">**Figure 4.** Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey.</figcaption>
-</figure>
-
-<figure markdown="span">
-  ![Figure 5](../../assets/dias/fig05_multicp_pixel_counts.png)
-  <figcaption markdown="span">**Figure 5.** Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain.</figcaption>
-</figure>
-
-## 7. DAPM (diffusion-based classification)
-
-DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. The *flip rate*, the share of samples that change the predicted class, measures uncertainty.
-
-<p class="table-caption" markdown="span">**Table 4.** DAPM on labelled pixels.</p>
-
-| Backbone | Accuracy | Uncertain pixels | Mean class accuracy |
-|---|---|---|---|
-| AlexNet | 0.835 | 55% | 0.699 |
-| GFNet | 0.938 | 1% | 0.862 |
-| ViT | 0.937 | 0% | 0.868 |
-
-<figure markdown="span">
-  ![Figure 6](../../assets/dias/fig06_dapm_maps.png)
-  <figcaption markdown="span">**Figure 6.** DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class.</figcaption>
-</figure>
-
-Conformal prediction can also be applied to the DAPM probabilities:
-
-<p class="table-caption" markdown="span">**Table 5.** Conformal prediction on DAPM probabilities: coverage / average set size (target 0.95).</p>
-
-| Method | AlexNet | GFNet | ViT |
-|---|---|---|---|
-| Split CP | 0.927 / 1.47 | 0.957 / 1.06 | 0.951 / 1.03 |
-| RAPS | 0.936 / 1.66 | 0.957 / 1.06 | 0.951 / 1.03 |
-| Class-conditional CP | 0.908 / 1.87 | 0.922 / 1.26 | 0.933 / 1.98 |
-| Clustered CP | 0.928 / 1.69 | 0.944 / 1.10 | 0.934 / 1.24 |
-| RC3P | 0.901 / 1.76 | 0.927 / 1.30 | 0.936 / 1.81 |
+2. [Classification with three backbones](dias-classification-with-three-backbones.md)
+3. [Multi-head conformal prediction (Multi-CP)](dias-multi-head-conformal-prediction-multi-cp.md)
+4. [DAPM (diffusion-based classification)](dias-dapm-diffusion-based-classification.md)
 
 ## Files
 

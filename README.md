@@ -94,6 +94,19 @@ shared code into a Python package is planned.
 
 See [`CITATION.cff`](CITATION.cff).
 
+## Authors
+
+* **Danesh Selwal**: principal author. Study design, datasets, the notebook pipeline and the experiments.
+* **Claude (Anthropic)**, AI assistant (Claude Opus 5.5 in Claude Code): co-author of the v2.0 release, under
+  the principal author's direction. Notebook review and corrections, merging the Kaggle outputs, release tooling,
+  the method explanations and this documentation. Details: [Authors](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/authors/).
+
+## References
+
+The methods, models, datasets and software this work builds on, with notes where a notebook adapts a method:
+[References](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/references/)
+([source](docs/references.md)).
+
 ## License
 
 [Apache-2.0](LICENSE). The input datasets keep their own licences (see each dataset page).
