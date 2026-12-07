@@ -42,3 +42,4 @@ CLA06_12_2026_01_45	daneshselwal/cla06-12-2026-01-45	hisar_3mts_uncertainty_quan
 CLA06_12_2026_01_46	sujalml/cla06-12-2026-01-46	hisar_3mts_uncertainty_quantification	hisar3_8910_w2	2026-12-06 01:46	gpu	DONE_FAILED full 1050 min; failed stages -; ran 4/12
 CLA06_12_2026_03_32	daneshjangra/cla06-12-2026-03-32	planet_data_hisar_uncertainty_quantification	planet_345_w2	2026-12-06 03:32	gpu	DONE_FAILED full 1101 min; failed stages -; ran 4/12
 CLA06_12_2026_07_16	daneshselwal/cla06-12-2026-07-16	hisar_3mts_uncertainty_quantification	hisar3_345_cdn	2026-12-06 07:16	gpu	DONE_FAILED full 1065 min; failed stages -; ran 4/12
+CLA07_12_2026_21_08	daneshjangra/cla07-12-2026-21-08	dias_uncertainty_quantification	dias_rerun	2026-12-07 21:08	cpu	RUNNING DIAS stages 1-5 re-run (earlier outputs lost)
