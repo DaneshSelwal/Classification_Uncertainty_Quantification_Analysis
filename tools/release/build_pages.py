@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -736,7 +737,12 @@ def build(suite: str) -> dict | None:
     docs = ROOT / "docs" / "datasets"
     docs.mkdir(parents=True, exist_ok=True)
     gh_res = f"{GH}/blob/main/examples/{suite}/results/"
-    (docs / f"{meta['slug']}.md").write_text(page(f"../../assets/{meta['slug']}/", gh_res, True))
+    site_md = page(f"../../assets/{meta['slug']}/", gh_res, True)
+    for old in docs.glob(f"{meta['slug']}-[0-9][0-9].md"):
+        old.unlink()
+    if meta["role"] == "main" and (THEORY / meta["slug"]).is_dir():
+        site_md = split_main_page(site_md, meta, docs)
+    (docs / f"{meta['slug']}.md").write_text(site_md)
     summary = {"suite": suite, **{k: meta[k] for k in ("slug", "name", "role", "bands", "classes", "labelled", "run")},
                "scene": meta["scene"], "stages_ok": ok, "stages": len(status["stages"]), "hours": round(minutes / 60, 1),
                "classification": cls, "conformal": cp, "sacp": sacp_d, "multicp": mcp, "credal": cred, "dapm": dapm_d,
@@ -744,6 +750,27 @@ def build(suite: str) -> dict | None:
     (ROOT / "docs" / "results").mkdir(parents=True, exist_ok=True)
     (ROOT / "docs" / "results" / f"{meta['slug']}.json").write_text(json.dumps(summary, indent=1, default=str))
     return summary
+
+
+def split_main_page(md: str, meta: dict, docs: Path) -> str:
+    """Website only: give each notebook section of the main study its own page (left menu), so a reader opens one
+    method at a time. Returns the overview page (key results, data, files) with links to the notebook pages."""
+    parts = re.split(r"(?m)^(?=## )", md)
+    head, nb_pages, tail = [], [], []
+    for p in parts:
+        m = re.match(r"## (\d+)\. (.+)\n", p)
+        if m and 2 <= int(m.group(1)) <= 13:
+            nn = f"{int(m.group(1)) - 2:02d}"
+            body = re.sub(r"(?m)^###", "##", p[m.end():])
+            (docs / f"{meta['slug']}-{nn}.md").write_text(f"# {nn} · {m.group(2)}\n\n*{meta['name']}, main study*\n\n{body}")
+            nb_pages.append((nn, m.group(2)))
+        elif nb_pages:
+            tail.append(p)
+        else:
+            head.append(p)
+    links = "\n".join(f"{i + 2}. [{nn} · {t}]({meta['slug']}-{nn}.md)" for i, (nn, t) in enumerate(nb_pages))
+    return ("".join(head) + "## The notebooks\n\nThe study runs 12 notebooks in order. Each has its own page with "
+            "what it does, the maths, worked examples and its results on this scene:\n\n" + links + "\n\n" + "".join(tail))
 
 
 def benchmark() -> None:
@@ -770,6 +797,8 @@ def benchmark() -> None:
             v = d["conformal"].get(label, {})
             cp_rows.append([link, label] + [f"{f3(v.get(s, {}).get('coverage'))} / {f2(v.get(s, {}).get('set_size'))}"
                                             for s in ("AlexNet", "GFNet", "ViT")])
+    if True:   # the cross-dataset page was removed from the site at the author's request
+        return
     md = ["# Results across datasets\n",
           "All numbers are read from the result tables of each run (no manual editing). "
           "Held-out **evaluation** pixels only; target coverage 0.95.\n",

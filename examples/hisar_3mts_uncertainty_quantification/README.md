@@ -133,10 +133,13 @@ This holds whatever the model, as long as calibration and test pixels are *excha
 1. Choose a **non-conformity score** $s(x, y)$: large when label $y$ looks unlikely for pixel $x$.
 2. Compute it on each calibration pixel with its true label: $s_i = s(x_i, y_i)$, for $i = 1,\dots,n$.
 3. Take the conservative empirical quantile:
-   $$
-   \hat q = s_{(k)}, \qquad k = \big\lceil (n+1)(1-\alpha) \big\rceil ,
-   $$
-   where $s_{(k)}$ is the $k$-th smallest score. If $k > n$, then $\hat q = +\infty$ and every class is kept.
+
+    $$
+    \hat q = s_{(k)}, \qquad k = \big\lceil (n+1)(1-\alpha) \big\rceil ,
+    $$
+
+    where $s_{(k)}$ is the $k$-th smallest score. If $k > n$, then $\hat q = +\infty$ and every class is kept.
+
 4. For a new pixel, keep every class that scores below the threshold: $C(x) = \lbrace\, y : s(x,y) \le \hat q \,\rbrace$.
 
 With $n = 62{,}188$: $k = \lceil 62{,}189 \times 0.95 \rceil = 59{,}080$. So $\hat q$ is the 59,080-th smallest of the 62,188 calibration scores.
@@ -586,10 +589,12 @@ So the joint set covers the true class at least 95% of the time.
 
 * **RAPS**: as in notebook `01`, the probability mass above the class, a randomised share of its own probability, and a rank penalty.
 * **SAPS** (sorted adaptive prediction sets) keeps only the top probability and replaces the rest by a rank term:
-  $$
-  s(x,y,u) = \begin{cases} u \cdot p_{(1)}(x) & r(y) = 1 \\ p_{(1)}(x) + \lambda\,\big(r(y) - 2 + u\big) & r(y) \ge 2 \end{cases}
-  $$
-  This is the definition of Huang et al. (2024); the notebook computes it with the Multi-CP reference code it imports. Because SAPS ignores the exact values of the lower probabilities, which are often poorly calibrated, its sets depend more on rank.
+
+    $$
+    s(x,y,u) = \begin{cases} u \cdot p_{(1)}(x) & r(y) = 1 \\ p_{(1)}(x) + \lambda\,\big(r(y) - 2 + u\big) & r(y) \ge 2 \end{cases}
+    $$
+
+    This is the definition of Huang et al. (2024); the notebook computes it with the Multi-CP reference code it imports. Because SAPS ignores the exact values of the lower probabilities, which are often poorly calibrated, its sets depend more on rank.
 
 Scores are rounded to 4 decimals before calibration, following the Multi-CP reference implementation that the notebook imports.
 
@@ -704,9 +709,11 @@ For a pixel with backbone features $f$:
 1. Encode: $\mu, \sigma = \text{encoder}(f)$ and guidance $g = g(\mu)$.
 2. Sample a latent code: $z = \mu + \sigma \odot \varepsilon_z$.
 3. Start from pure noise, $y_T \sim \mathcal N(0, I_8)$, and run the reverse diffusion for $t = T, \dots, 1$:
-   $$
-   y_{t-1} = \frac{1}{\sqrt{\alpha_t}}\Big( y_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\varepsilon_\phi(z, y_t, g, t) \Big) + \sqrt{\beta_t}\,\xi_t, \qquad \xi_t \sim \mathcal N(0, I) \ (\text{no noise at } t = 1).
-   $$
+
+    $$
+    y_{t-1} = \frac{1}{\sqrt{\alpha_t}}\Big( y_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\varepsilon_\phi(z, y_t, g, t) \Big) + \sqrt{\beta_t}\,\xi_t, \qquad \xi_t \sim \mathcal N(0, I) \ (\text{no noise at } t = 1).
+    $$
+
 4. Turn the result into probabilities: $p = \operatorname{softmax}(y_0)$.
 
 Repeating this 30 times, with fresh $\varepsilon_z$, $y_T$ and $\xi_t$ each time, gives $p^{(1)},\dots,p^{(30)}$. Two sources of randomness feed the spread: the latent sampling (step 2) and the diffusion noise (step 3).

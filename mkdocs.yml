@@ -45,14 +45,27 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
   - Overview: index.md
   - Pipeline & methods: methods.md
-  - Results across datasets: benchmark.md
   - Main study:
-      - Hisar-3: datasets/hisar-3.md
+      - Hisar-3:
+          - Overview: datasets/hisar-3.md
+          - 00 · Baseline training: datasets/hisar-3-00.md
+          - 01 · Conformal prediction: datasets/hisar-3-01.md
+          - 02 · Spatially-aware CP (SACP): datasets/hisar-3-02.md
+          - 03 · Deep ensembles: datasets/hisar-3-03.md
+          - 04 · CREDIT: datasets/hisar-3-04.md
+          - 05 · CreDE: datasets/hisar-3-05.md
+          - 06 · Multi-head training: datasets/hisar-3-06.md
+          - 07 · Multi-head CP (Multi-CP): datasets/hisar-3-07.md
+          - 08 · DAPM training: datasets/hisar-3-08.md
+          - 09 · DAPM uncertainty: datasets/hisar-3-09.md
+          - 10 · Conformal prediction on DAPM: datasets/hisar-3-10.md
+          - 11 · Spatial Multi-CP (SCMCP): datasets/hisar-3-11.md
   - Example datasets:
       - Indian Pines: datasets/indian-pines.md
       - Pavia University: datasets/pavia-university.md
