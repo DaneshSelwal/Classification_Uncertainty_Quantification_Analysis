@@ -91,7 +91,7 @@ If a GPU runs out of memory, a smaller fallback configuration is used and record
 ## 3. From a trained model to a prediction set (notebooks 01, 02)
 
 ```mermaid
-flowchart LR
+flowchart TB
     M["Trained backbone"] --> P1["Softmax on<br/>calibration pixels"] --> S1["Score per pixel<br/>e.g. 1 − p(true class)"]
     S1 --> Q["Threshold q̂ =<br/>⌈(n+1)(1−α)⌉-th score"]
     M --> P2["Softmax on<br/>evaluation pixel"] --> SET["Set = every class<br/>with score ≤ q̂"]
@@ -105,7 +105,7 @@ score and the threshold — each pixel's score is averaged with its neighbours' 
 ## 4. Deep ensembles, CREDIT and CreDE (notebooks 03–05)
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph ENS["03 · Deep ensemble (per backbone)"]
       direction TB
       m1["member seed 43"] & m2["seed 44"] & m3["seed 45"] & m4["seed 46"] & m5["seed 47"]
@@ -124,7 +124,7 @@ flowchart LR
   heads on the feature vector:
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["9×9×B patch"] --> BB["Backbone<br/>(up to the feature layer)"]
     BB --> H1["p*: softmax<br/>ensemble mean"]
     BB --> H2["p_low: sigmoid<br/>lower bounds"]
@@ -140,7 +140,7 @@ flowchart LR
 ## 5. Multi-head models (notebooks 06, 07, 11)
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["9×9×B patch"] --> BB["Shared backbone<br/>(AlexNet / GFNet / ViT-UNet)"]
     BB --> h1["head 1 softmax"] & h2["head 2"] & h3["head 3"] & h4["head 4"] & h5["head 5"] & h6["head 6"] & h7["head 7"]
     h1 & h2 & h3 & h4 & h5 & h6 & h7 --> CP["Conformal set per head<br/>at level α/7"]
@@ -154,7 +154,7 @@ probabilities over the pixel's neighbourhood.
 ## 6. DAPM (notebooks 08–10)
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["Patch"] --> F["Frozen backbone<br/>feature vector f"]
     F --> ENC["VAE encoder<br/>256 → 256 → μ, log σ² (64-d)"]
     ENC --> Z["z = μ + σ·ε"]
