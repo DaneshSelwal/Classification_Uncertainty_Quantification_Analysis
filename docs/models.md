@@ -7,26 +7,23 @@ Hisar-3 notebooks (the examples use the same code with their own band counts and
 ## 1. The pipeline at a glance
 
 ```mermaid
-flowchart LR
-    A["Scene<br/>H × W × B bands<br/>+ reference labels"] --> B["9 × 9 patch<br/>around every<br/>labelled pixel"]
-    B --> C{"Spatial block split"}
-    C -->|train 176,021| D["00 · Train 3 backbones<br/>AlexNet · GFNet · ViT-UNet"]
-    C -->|val 42,833| D
-    C -->|cal 62,188| E["Calibration scores"]
-    C -->|eval 62,188| F["Evaluation"]
-    D --> G["01 · Conformal sets<br/>split · class-cond. · RAPS<br/>clustered · RC3P"]
-    D --> H["02 · SACP<br/>spatially smoothed scores"]
-    D --> I["03 · Deep ensembles<br/>5 seeds × 3 backbones"]
-    I --> J["04 · CREDIT student"]
-    I --> K["05 · CreDE credal sets"]
-    D --> L["06 · Multi-head models<br/>7 heads"]
-    L --> M["07 · Multi-CP"]
-    L --> N["11 · Spatial Multi-CP"]
-    D --> O["08 · DAPM<br/>VAE + diffusion"]
-    O --> P["09 · DAPM sampling"]
-    O --> Q["10 · DAPM + conformal"]
-    E --> G & H & M & N & Q
-    F --> G & H & J & K & M & N & P & Q
+flowchart TB
+    A["Scene H × W × B + reference labels"] --> B["9 × 9 patch around every labelled pixel"]
+    B --> C["Spatial block split<br/>train 176,021 · val 42,833 · cal 62,188 · eval 62,188"]
+    C --> D["00 · Train three backbones: AlexNet · GFNet · ViT-UNet"]
+    D --> G1["Softmax outputs"]
+    D --> G2["03 · Deep ensembles<br/>5 seeds per backbone"]
+    D --> G3["06 · Multi-head models<br/>7 heads"]
+    D --> G4["08 · DAPM<br/>VAE + label diffusion"]
+    G1 --> R1["01 · Conformal sets<br/>02 · SACP"]
+    G2 --> R2["04 · CREDIT student<br/>05 · CreDE credal sets"]
+    G3 --> R3["07 · Multi-CP<br/>11 · Spatial Multi-CP"]
+    G4 --> R4["09 · DAPM sampling<br/>10 · DAPM + conformal"]
+```
+
+Every conformal method (01, 02, 07, 10, 11) sets its threshold on the **calibration** pixels; every result is
+reported on the **evaluation** pixels.
+
 ```
 
 **Why patches.** Each pixel is classified from the 9 × 9 neighbourhood around it, so the network sees the
