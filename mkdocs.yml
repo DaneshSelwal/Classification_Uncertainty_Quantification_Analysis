@@ -51,6 +51,7 @@ extra_javascript:
 nav:
   - Overview: index.md
   - Pipeline & methods: methods.md
+  - "How the results are produced": models.md
   - Main study:
       - Hisar-3:
           - Overview: datasets/hisar-3.md
