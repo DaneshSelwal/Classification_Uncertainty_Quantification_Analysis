@@ -40,7 +40,7 @@ also used later as a *feature vector* (by DAPM and by clustered conformal predic
 ### AlexNet-style CNN
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["9×9×4 patch"] --> C1["Conv 3×3, 96"] --> C2["Conv 3×3, 256"] --> C3["Conv 3×3, 384"]
     C3 --> C4["Conv 3×3, 384"] --> C5["Conv 3×3, 256"] --> P["MaxPool 2×2<br/>→ 5×5×256"]
     P --> F["Flatten<br/>6,400"] --> D1["Dense 4096<br/>+ dropout"] --> D2["Dense 1024<br/>+ dropout"]
@@ -54,13 +54,13 @@ batch 128; the checkpoint with the best validation accuracy is kept. **Feature v
 ### GFNet (global filter network)
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["9×9×4 patch"] --> T["Cut into 3×3 tokens<br/>9 tokens × 36 values"]
     T --> E["Linear projection 512<br/>+ position embedding"]
     E --> B["5 × GF block"]
     B --> N["LayerNorm"] --> G["Global average<br/>over tokens"] --> S["Softmax"]
     subgraph GF["GF block (repeated 5 times)"]
-      direction LR
+      direction TB
       a["LayerNorm"] --> b["2-D FFT over<br/>the 3×3 token grid"] --> c["× learnable<br/>complex filter"] --> d["inverse FFT"]
       d --> e["LayerNorm"] --> f["MLP 2048 → 512<br/>GELU"] --> g["+ residual"]
     end
@@ -73,7 +73,7 @@ mixing at the cost of an FFT. **Feature vector: 512 values.**
 ### ViT-UNet
 
 ```mermaid
-flowchart LR
+flowchart TB
     I["9×9×4 patch"] --> T["9 tokens of 3×3"] --> E["Projection 256<br/>+ [CLS] token<br/>+ position embedding"]
     E --> L1["Blocks 1–7<br/>(stored)"] --> L2["Blocks 8–12"]
     L1 -. "U-Net skips: blocks 8–12 add<br/>the outputs of blocks 5, 4, 3, 2, 1" .-> L2
