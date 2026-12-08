@@ -24,8 +24,6 @@ flowchart TB
 Every conformal method (01, 02, 07, 10, 11) sets its threshold on the **calibration** pixels; every result is
 reported on the **evaluation** pixels.
 
-```
-
 **Why patches.** Each pixel is classified from the 9 × 9 neighbourhood around it, so the network sees the
 spectral signature of the pixel *and* its spatial context. On Hisar-3 a patch is 9 × 9 × 4 (four bands).
 
