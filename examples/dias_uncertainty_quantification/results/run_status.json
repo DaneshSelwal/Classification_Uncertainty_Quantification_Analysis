@@ -100,5 +100,5 @@
     }
   ],
   "total_minutes": 1196.67,
-  "note": "Stages 0 and 6-11: runs of 29-30 November 2026. Stages 1-5: re-run on 13-14 December 2026, because the kernel that first ran them (daneshselwal/cla28-11-2026-19-41) was cancelled before Kaggle saved its output."
+  "note": "Stages 0 and 6-11: runs of 29-30 November 2026. Stages 1-5: re-run on 13-14 December 2026 with the published baseline models. The first run of stages 1-5 (28 November) used an earlier baseline training whose model files were not kept; its notebooks and tables are on Hugging Face under logs/v2.0_CLA30_11_2026_09_02."
 }

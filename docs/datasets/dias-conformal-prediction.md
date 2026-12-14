@@ -19,7 +19,7 @@ Conformal prediction replaces the single predicted class by a *set* of classes t
 | RC3P | 0.908 / 2.20 | 0.937 / 1.49 | 0.946 / 2.19 |
 
 !!! note "Coverage below target"
-    Class-conditional CP (all three backbones) and RC3P (AlexNet and GFNet) cover fewer pixels than the 0.95 target, by more than the sampling error of the evaluation set. The shortfall is concentrated in a few classes: with class-conditional CP on AlexNet, *Class 6* reaches 0.66 and *Class 5* 0.83. The likely reason is the spatial split: calibration and evaluation pixels come from different blocks, so they are not fully exchangeable, and methods that set one threshold per class are the most sensitive to this. The results are shown as the run produced them.
+    Class-conditional CP (all three backbones) and RC3P (AlexNet and GFNet) cover fewer pixels than the 0.95 target, by more than the sampling error of the evaluation set. The shortfall is concentrated in a few classes: with class-conditional CP on AlexNet, *Class 6* reaches 0.66 and *Class 5* 0.83. The likely reason is the spatial split: calibration and evaluation pixels come from different blocks, so they are not fully exchangeable, and methods that set one threshold per class are the most sensitive to this. Coverage also varies between trainings: in the first run of this stage, with another training of the same backbones, GFNet reached the target with both methods (0.950 and 0.952). The results are shown as the run produced them.
 
 <figure markdown="span">
   ![Figure 4](../../assets/dias/fig04_conformal_summary.png)
