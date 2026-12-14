@@ -21,19 +21,55 @@
   },
   {
    "n": 4,
-   "file": "fig04_multicp_maps.png",
+   "file": "fig04_conformal_summary.png",
+   "section": "conformal",
+   "caption": "Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative)."
+  },
+  {
+   "n": 5,
+   "file": "fig05_conformal_per_class.png",
+   "section": "conformal",
+   "caption": "Split conformal prediction, coverage computed separately for each class. Overall coverage can meet the target while individual classes fall short; class-conditional CP and RC3P are designed to fix exactly this."
+  },
+  {
+   "n": 6,
+   "file": "fig06_conformal_maps.png",
+   "section": "conformal",
+   "caption": "Where the models are unsure, at 95% coverage. A pixel keeps its class colour when its prediction set holds a single class and turns grey when the set holds two or more. Top: split CP, which treats pixels independently. Bottom: SACP with a 5\u00d75 window, which smooths the conformal scores over neighbouring pixels."
+  },
+  {
+   "n": 7,
+   "file": "fig07_sacp_windows.png",
+   "section": "sacp",
+   "caption": "Spatially-aware conformal prediction (SACP) for growing neighbourhood windows. Each line is one backbone; the dashed line is the target coverage."
+  },
+  {
+   "n": 8,
+   "file": "fig08_multicp_maps.png",
    "section": "multicp",
    "caption": "Multi-head conformal prediction (RAPS score). Each backbone has several prediction heads; a pixel's joint set is the Bonferroni intersection of the heads' sets. Pixels whose joint set holds more than one class are grey."
   },
   {
-   "n": 5,
-   "file": "fig05_multicp_pixel_counts.png",
+   "n": 9,
+   "file": "fig09_multicp_pixel_counts.png",
    "section": "multicp",
    "caption": "Pixel counts read from the maps above: for each class, the pixels confidently assigned to it by each backbone, and (last group) the pixels left uncertain."
   },
   {
-   "n": 6,
-   "file": "fig06_dapm_maps.png",
+   "n": 10,
+   "file": "fig10_credal_decomposition.png",
+   "section": "credal",
+   "caption": "Uncertainty decomposition of the two credal methods. Total uncertainty (TU) splits into an aleatoric part (AU, noise in the data that more training cannot remove) and an epistemic part (EU, disagreement that comes from the model's limited knowledge)."
+  },
+  {
+   "n": 11,
+   "file": "fig11_credal_maps.png",
+   "section": "credal",
+   "caption": "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's threshold) in grey. Top: CREDIT (single network with credal output). Bottom: CreDE (credal set from a deep ensemble)."
+  },
+  {
+   "n": 12,
+   "file": "fig12_dapm_maps.png",
    "section": "dapm",
    "caption": "DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class."
   }
@@ -82,6 +118,19 @@
     "Class 7": 25350
    }
   },
+  "conformal_uncertain_share": {
+   "Split CP": {
+    "AlexNet": 0.7997207641601562,
+    "GFNet": 0.17879867553710938,
+    "ViT": 0.11269378662109375
+   },
+   "SACP 5\u00d75": {
+    "AlexNet": 0.8186912536621094,
+    "GFNet": 0.12812042236328125,
+    "ViT": 0.08676910400390625
+   }
+  },
+  "conformal_maps_cropped": false,
   "multicp_pixels_per_class": {
    "AlexNet": {
     "Class 0": 10963,
@@ -121,6 +170,18 @@
    "AlexNet": 0.15493392944335938,
    "GFNet": 0.8314971923828125,
    "ViT": 0.6399002075195312
+  },
+  "credal_high_eu_share": {
+   "CREDIT": {
+    "AlexNet": 0.1263885498046875,
+    "GFNet": 0.19128036499023438,
+    "ViT": 0.5861396789550781
+   },
+   "CreDE": {
+    "AlexNet": 0.16089630126953125,
+    "GFNet": 0.13241958618164062,
+    "ViT": 0.238189697265625
+   }
   },
   "dapm_uncertain_share": {
    "AlexNet": 0.5500755310058594,

@@ -5,6 +5,7 @@
 ## Key results
 
 * **Classification:** ViT is the most accurate backbone (accuracy 0.936, Cohen's κ 0.923); the three backbones span accuracy 0.810–0.936.
+* **Conformal prediction:** 10 of 15 method–backbone combinations reach the 0.95 coverage target (within 0.005); average set sizes range 1.04–4.08 classes out of 8.
 * **DAPM:** the share of scene pixels flagged uncertain is 55% (AlexNet), 1% (GFNet), 0% (ViT).
 
 ## 1. Study area and reference data
@@ -18,8 +19,8 @@
 | Classes | 8 |
 | Labelled pixels | 53,893 |
 | Data split | `Split mode: spatial_block  |  sizes: {'train': 18585, 'val': 4855, 'cal': 6751, 'eval': 6745}` |
-| Run | `CLA30_11_2026_09_02`, 12/12 stages completed, 20.5 h on Kaggle ([`daneshjangra/cla29-11-2026-19-22`](https://www.kaggle.com/code/daneshjangra/cla29-11-2026-19-22), [`daneshjangra/cla30-11-2026-09-02`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-09-02)) |
-| Missing outputs | stages 1–5: Stages 1-5 (conformal prediction, SACP, deep ensembles, CREDIT, CreDE) ran in an earlier chained kernel (daneshselwal/cla28-11-2026-19-41) that was cancelled before Kaggle saved its output, so their notebooks and tables are not available. Stages 0 and 6-11 come from daneshjangra/cla29-11-2026-19-22 and daneshjangra/cla30-11-2026-09-02. |
+| Run | `CLA30_11_2026_09_02`, 12/12 stages completed, 19.9 h on Kaggle ([`daneshjangra/cla29-11-2026-19-22`](https://www.kaggle.com/code/daneshjangra/cla29-11-2026-19-22), [`daneshjangra/cla30-11-2026-09-02`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-09-02), [`daneshjangra/cla13-12-2026-16-59`](https://www.kaggle.com/code/daneshjangra/cla13-12-2026-16-59), [`daneshselwal/cla13-12-2026-16-58`](https://www.kaggle.com/code/daneshselwal/cla13-12-2026-16-58), [`daneshselwal/cla14-12-2026-05-58`](https://www.kaggle.com/code/daneshselwal/cla14-12-2026-05-58)) |
+| Run history | Stages 0 and 6–11 come from the first run (kernels of 29 and 30 November). Stages 1–5 were run again on 13–14 December 2026 with the notebooks of this repository and the same data and spatial split, because the kernel that first ran them was cancelled and Kaggle kept no output from it. Stages 1–2 use the baseline models of the first run; stage 5 uses the ensemble trained in the re-run. |
 
 Figure 1 shows the scene and its reference labels. The classes are strongly imbalanced: *Class 4* has 12,717 labelled pixels and *Class 6* only 1,595. Small classes are hard to learn and, under a spatial split, may have few or no pixels in the evaluation set.
 
@@ -35,8 +36,11 @@ The split is spatial: the scene is cut into blocks and whole blocks go to traini
 The results are split into these pages:
 
 2. [Classification with three backbones](dias-classification-with-three-backbones.md)
-3. [Multi-head conformal prediction (Multi-CP)](dias-multi-head-conformal-prediction-multi-cp.md)
-4. [DAPM (diffusion-based classification)](dias-dapm-diffusion-based-classification.md)
+3. [Conformal prediction](dias-conformal-prediction.md)
+4. [Spatially-aware conformal prediction (SACP)](dias-spatially-aware-conformal-prediction-sacp.md)
+5. [Multi-head conformal prediction (Multi-CP)](dias-multi-head-conformal-prediction-multi-cp.md)
+6. [Credal methods: CREDIT and CreDE](dias-credal-methods-credit-and-crede.md)
+7. [DAPM (diffusion-based classification)](dias-dapm-diffusion-based-classification.md)
 
 ## Files
 
@@ -45,6 +49,11 @@ The results are split into these pages:
 * The notebooks exactly as they ran on Kaggle, with every cell output:
 
     * [`00_baseline_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/00_baseline_training.ipynb)
+    * [`01_conformal_prediction.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/01_conformal_prediction.ipynb)
+    * [`02_sacp_spatial_conformal.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/02_sacp_spatial_conformal.ipynb)
+    * [`03_deep_ensemble_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/03_deep_ensemble_training.ipynb)
+    * [`04_credit_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/04_credit_training.ipynb)
+    * [`05_crede_credal_ensemble.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/05_crede_credal_ensemble.ipynb)
     * [`06_multihead_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/06_multihead_training.ipynb)
     * [`07_multi_cp.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/07_multi_cp.ipynb)
     * [`08_dapm_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/dias_uncertainty_quantification/results/executed_notebooks/08_dapm_training.ipynb)

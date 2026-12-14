@@ -550,6 +550,8 @@ def build(suite: str) -> dict | None:
         lost = [s["stage"] for s in status["stages"] if s.get("outputs_published") is False]
         if lost:
             facts.append(["Missing outputs", f"stages {lost[0]}–{lost[-1]}: " + status.get("note", "")])
+        if meta.get("notes", {}).get("run"):
+            facts.append(["Run history", meta["notes"]["run"]])
         P.table("Dataset and run.", ["Item", "Value"], facts)
         if lab:
             big, small = max(lab, key=lab.get), min(lab, key=lab.get)
@@ -611,6 +613,8 @@ def build(suite: str) -> dict | None:
                                       for _, m in MODELS])
             P.table(f"Empirical coverage / average set size on held-out pixels (target {target:.2f}).",
                     ["Method", "AlexNet", "GFNet", "ViT"], body)
+            if meta.get("notes", {}).get("conformal"):
+                P.add(note("Coverage below target", meta["notes"]["conformal"], site))
             P.figure("conformal_summary")
             sizes = {m: cp.get("Split CP", {}).get(m, {}).get("set_size", math.nan) for _, m in MODELS}
             if not all(math.isnan(v) for v in sizes.values()):

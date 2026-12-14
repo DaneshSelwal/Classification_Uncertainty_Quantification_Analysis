@@ -13,7 +13,7 @@
  ],
  "stages_ok": 12,
  "stages": 12,
- "hours": 20.5,
+ "hours": 19.9,
  "classification": {
   "AlexNet": {
    "accuracy": 0.810166,
@@ -40,8 +40,134 @@
    "brier": 0.113018
   }
  },
- "conformal": {},
- "sacp": {},
+ "conformal": {
+  "Split CP": {
+   "AlexNet": {
+    "coverage": 0.9782060785767235,
+    "set_size": 3.005189028910304
+   },
+   "GFNet": {
+    "coverage": 0.9574499629355078,
+    "set_size": 1.0687916975537435
+   },
+   "ViT": {
+    "coverage": 0.952112676056338,
+    "set_size": 1.0416604892512973
+   }
+  },
+  "RAPS": {
+   "AlexNet": {
+    "coverage": 0.9516679021497405,
+    "set_size": 4.080800593031875
+   },
+   "GFNet": {
+    "coverage": 0.9577464788732394,
+    "set_size": 1.083765752409192
+   },
+   "ViT": {
+    "coverage": 0.9487027427724241,
+    "set_size": 1.0653817642698296
+   }
+  },
+  "Class-conditional CP": {
+   "AlexNet": {
+    "coverage": 0.9172720533728688,
+    "set_size": 2.3516679021497406
+   },
+   "GFNet": {
+    "coverage": 0.934173461823573,
+    "set_size": 1.4665678280207561
+   },
+   "ViT": {
+    "coverage": 0.9441067457375834,
+    "set_size": 2.7951074870274275
+   }
+  },
+  "Clustered CP": {
+   "AlexNet": {
+    "coverage": 0.9479614529280949,
+    "set_size": 2.676797627872498
+   },
+   "GFNet": {
+    "coverage": 0.949592290585619,
+    "set_size": 1.1331356560415122
+   },
+   "ViT": {
+    "coverage": 0.9492957746478873,
+    "set_size": 1.0595997034840623
+   }
+  },
+  "RC3P": {
+   "AlexNet": {
+    "coverage": 0.9083765752409192,
+    "set_size": 2.2044477390659747
+   },
+   "GFNet": {
+    "coverage": 0.9369903632320237,
+    "set_size": 1.4938472942920682
+   },
+   "ViT": {
+    "coverage": 0.9463306152705708,
+    "set_size": 2.190363232023721
+   }
+  }
+ },
+ "sacp": {
+  "AlexNet": {
+   "3": {
+    "coverage": 0.9707931801334322,
+    "set_size": 2.9148999258710155
+   },
+   "5": {
+    "coverage": 0.9687175685693106,
+    "set_size": 2.917272053372869
+   },
+   "7": {
+    "coverage": 0.9629355077835434,
+    "set_size": 2.8929577464788734
+   },
+   "9": {
+    "coverage": 0.9611564121571534,
+    "set_size": 2.820311341734618
+   }
+  },
+  "GFNet": {
+   "3": {
+    "coverage": 0.9590808005930319,
+    "set_size": 1.0584136397331356
+   },
+   "5": {
+    "coverage": 0.9574499629355078,
+    "set_size": 1.0424017790956264
+   },
+   "7": {
+    "coverage": 0.9601186063750926,
+    "set_size": 1.0415122312824314
+   },
+   "9": {
+    "coverage": 0.9590808005930319,
+    "set_size": 1.0357301704966642
+   }
+  },
+  "ViT": {
+   "3": {
+    "coverage": 0.9498888065233506,
+    "set_size": 1.029948109710897
+   },
+   "5": {
+    "coverage": 0.9491475166790215,
+    "set_size": 1.0235730170496664
+   },
+   "7": {
+    "coverage": 0.9482579688658266,
+    "set_size": 1.0201630837657525
+   },
+   "9": {
+    "coverage": 0.9482579688658266,
+    "set_size": 1.0177909562638991
+   }
+  }
+ },
  "multicp": {
   "RAPS": {
    "AlexNet": {
@@ -72,7 +198,36 @@
    }
   }
  },
- "credal": {},
+ "credal": {
+  "CreDE": {
+   "AlexNet": {
+    "coverage": 0.8988589211618258,
+    "set_size": 1.5134113811499703
+   },
+   "GFNet": {
+    "coverage": 0.9754742145820984,
+    "set_size": 1.1616034380557203
+   },
+   "ViT": {
+    "coverage": 0.9860699466508596,
+    "set_size": 1.4131594546532307
+   }
+  },
+  "CREDIT": {
+   "AlexNet": {
+    "coverage": 0.8620331950207469,
+    "set_size": 1.2929016004742147
+   },
+   "GFNet": {
+    "coverage": 0.8414344991108477,
+    "set_size": 1.0
+   },
+   "ViT": {
+    "coverage": 0.7655601659751037,
+    "set_size": 1.0007409602845287
+   }
+  }
+ },
  "dapm": {
   "full": {
    "AlexNet": {
@@ -165,8 +320,14 @@
   "fig01_scene.png",
   "fig02_classification_maps.png",
   "fig03_class_area.png",
-  "fig04_multicp_maps.png",
-  "fig05_multicp_pixel_counts.png",
-  "fig06_dapm_maps.png"
+  "fig04_conformal_summary.png",
+  "fig05_conformal_per_class.png",
+  "fig06_conformal_maps.png",
+  "fig07_sacp_windows.png",
+  "fig08_multicp_maps.png",
+  "fig09_multicp_pixel_counts.png",
+  "fig10_credal_decomposition.png",
+  "fig11_credal_maps.png",
+  "fig12_dapm_maps.png"
  ]
 }

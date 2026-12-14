@@ -95,7 +95,10 @@ nav:
       - DIAS (65 bands):
           - Overview: datasets/dias.md
           - "Classification with three backbones": datasets/dias-classification-with-three-backbones.md
+          - "Conformal prediction": datasets/dias-conformal-prediction.md
+          - "Spatially-aware conformal prediction (SACP)": datasets/dias-spatially-aware-conformal-prediction-sacp.md
           - "Multi-head conformal prediction (Multi-CP)": datasets/dias-multi-head-conformal-prediction-multi-cp.md
+          - "Credal methods: CREDIT and CreDE": datasets/dias-credal-methods-credit-and-crede.md
           - "DAPM (diffusion-based classification)": datasets/dias-dapm-diffusion-based-classification.md
       - 6-Band Multispectral:
           - Overview: datasets/6-band.md

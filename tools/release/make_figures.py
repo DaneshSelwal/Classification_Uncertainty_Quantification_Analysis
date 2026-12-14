@@ -448,6 +448,7 @@ class Report:
         size = {s: {l: num(by[(m, s)]["avg_set_size"]) for m, l in methods if (m, s) in by} for _, s in MODELS}
         labels = [l for _, l in methods]
         fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.0))
+        fig.subplots_adjust(wspace=0.26)        # room for the target label beside (a)
         grouped_bars(a1, labels, [s for _, s in MODELS], cov, MODEL_COLOR)
         a1.set_ylim(min(0.8, min(v for d in cov.values() for v in d.values()) - 0.03), 1.01)
         target_line(a1, target)
@@ -532,6 +533,8 @@ class Report:
             return
         target = num(rs[0]["target_coverage"])
         fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 3.8))
+        fig.subplots_adjust(wspace=0.36)        # room for the labels beside (a)
+        ends1, ends2 = [], []
         for _, s in MODELS:
             pts = sorted((int(num(r["window_size"])), num(r["empirical_coverage"]), num(r["avg_set_size"]))
                          for r in rs if short(r["model_name"]) == s)
@@ -540,9 +543,18 @@ class Report:
             w, c, z = zip(*pts)
             a1.plot(w, c, "-o", color=MODEL_COLOR[s], lw=2, ms=7, label=s)
             a2.plot(w, z, "-o", color=MODEL_COLOR[s], lw=2, ms=7, label=s)
-            a1.annotate(s, (w[-1], c[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=11)
-            a2.annotate(s, (w[-1], z[-1]), xytext=(6, 0), textcoords="offset points", va="center", fontsize=11)
+            ends1.append((w[-1], c[-1], s))
+            ends2.append((w[-1], z[-1], s))
         target_line(a1, target)
+        for a, ends in ((a1, ends1), (a2, ends2)):      # line-end labels, pushed apart when the lines almost meet
+            lo, hi = a.get_ylim()
+            pt = (hi - lo) / (a.get_position().height * fig.get_figheight() * 72)
+            last = None
+            for x, v, s in sorted(ends, key=lambda e: e[1]):
+                at = v if last is None else max(v, last + 13 * pt)
+                a.annotate(s, (x, v), xytext=(8, (at - v) / pt), textcoords="offset points", va="center", fontsize=11)
+                last = at
+            a.set_ylim(lo, hi)
         wins = sorted({int(num(r["window_size"])) for r in rs})
         for a in (a1, a2):
             a.set_xticks(wins, [f"{w}×{w}" for w in wins])

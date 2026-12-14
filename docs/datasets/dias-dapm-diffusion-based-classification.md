@@ -8,7 +8,7 @@
 
 DAPM is a diffusion-based classifier built on each backbone; 30 samples are drawn for every pixel. The *flip rate*, the share of samples that change the predicted class, measures uncertainty.
 
-<p class="table-caption" markdown="span">**Table 4.** DAPM on labelled pixels.</p>
+<p class="table-caption" markdown="span">**Table 7.** DAPM on labelled pixels.</p>
 
 | Backbone | Accuracy | Uncertain pixels | Mean class accuracy |
 |---|---|---|---|
@@ -17,13 +17,13 @@ DAPM is a diffusion-based classifier built on each backbone; 30 samples are draw
 | ViT | 0.937 | 0% | 0.868 |
 
 <figure markdown="span">
-  ![Figure 6](../../assets/dias/fig06_dapm_maps.png)
-  <figcaption markdown="span">**Figure 6.** DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class.</figcaption>
+  ![Figure 12](../../assets/dias/fig12_dapm_maps.png)
+  <figcaption markdown="span">**Figure 12.** DAPM (diffusion-based) classification of the whole scene. For every pixel 30 samples are drawn; the pixel is uncertain (grey) when more than 5 % of the samples change its predicted class.</figcaption>
 </figure>
 
 Conformal prediction can also be applied to the DAPM probabilities:
 
-<p class="table-caption" markdown="span">**Table 5.** Conformal prediction on DAPM probabilities: coverage / average set size (target 0.95).</p>
+<p class="table-caption" markdown="span">**Table 8.** Conformal prediction on DAPM probabilities: coverage / average set size (target 0.95).</p>
 
 | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|
