@@ -4,8 +4,8 @@
 
 ## Key results
 
-* **Classification:** ViT is the most accurate backbone (accuracy 0.990, Cohen's κ 0.986); the three backbones span accuracy 0.972–0.990.
-* **Conformal prediction:** 2 of 15 method–backbone combinations reach the 0.95 coverage target (within 0.005); average set sizes range 0.93–0.99 classes out of 9.
+* **Classification:** ViT is the most accurate backbone (accuracy 0.991, Cohen's κ 0.987); the three backbones span accuracy 0.971–0.991.
+* **Conformal prediction:** 1 of 15 method–backbone combinations reach the 0.95 coverage target (within 0.005); average set sizes range 0.93–0.99 classes out of 9.
 * **DAPM:** the share of scene pixels flagged uncertain is 6% (AlexNet), 1% (GFNet), 0% (ViT).
 
 ## 1. Study area and reference data
@@ -20,7 +20,8 @@
 | Labelled pixels | 148,152 |
 | Source | Grupo de Inteligencia Computacional (GIC), Universidad del País Vasco — Hyperspectral Remote Sensing Scenes |
 | Data split | `Split mode: spatial_block  |  sizes: {'train': 53568, 'val': 13613, 'cal': 18522, 'eval': 18520}` |
-| Run | `CLA30_11_2026_13_49`, 12/12 stages completed, 40.3 h on Kaggle ([`sujalml/cla28-11-2026-19-43`](https://www.kaggle.com/code/sujalml/cla28-11-2026-19-43), [`sujalml/cla29-11-2026-08-24`](https://www.kaggle.com/code/sujalml/cla29-11-2026-08-24), [`sujalml/cla29-11-2026-11-21`](https://www.kaggle.com/code/sujalml/cla29-11-2026-11-21), [`sujalml/cla30-11-2026-04-13`](https://www.kaggle.com/code/sujalml/cla30-11-2026-04-13), [`sujalml/cla30-11-2026-13-38`](https://www.kaggle.com/code/sujalml/cla30-11-2026-13-38), [`daneshjangra/cla30-11-2026-13-49`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-13-49)) |
+| Run | `CLA30_11_2026_13_49`, 12/12 stages completed, 39.9 h on Kaggle ([`sujalml/cla28-11-2026-19-43`](https://www.kaggle.com/code/sujalml/cla28-11-2026-19-43), [`sujalml/cla29-11-2026-08-24`](https://www.kaggle.com/code/sujalml/cla29-11-2026-08-24), [`sujalml/cla29-11-2026-11-21`](https://www.kaggle.com/code/sujalml/cla29-11-2026-11-21), [`sujalml/cla30-11-2026-04-13`](https://www.kaggle.com/code/sujalml/cla30-11-2026-04-13), [`sujalml/cla30-11-2026-13-38`](https://www.kaggle.com/code/sujalml/cla30-11-2026-13-38), [`daneshjangra/cla30-11-2026-13-49`](https://www.kaggle.com/code/daneshjangra/cla30-11-2026-13-49), [`sujalml/cla14-12-2026-15-50`](https://www.kaggle.com/code/sujalml/cla14-12-2026-15-50), [`sujalml/cla14-12-2026-12-19`](https://www.kaggle.com/code/sujalml/cla14-12-2026-12-19)) |
+| Run history | Stages 1–5 were run again on 14 December 2026 with the notebooks of this repository and the same data and spatial split. Their first run (28–29 November) used the first training of the baseline models, and that Kaggle kernel was cancelled before its model files were saved, so its results could not be reproduced from published models. The baseline (stage 0) shown here is the retrained one ([`sujalml/cla29-11-2026-11-21`](https://www.kaggle.com/code/sujalml/cla29-11-2026-11-21)); stages 1–2 and 9–10 use its model files, and stage 5 the published ensemble. Two further copies of stages 3–5, run in parallel on other accounts, gave ensemble accuracies within 0.013 and credal coverages within 0.035 of the published ones. The tables of the first run remain in the [run logs on Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/examples/pavia_uncertainty_quantification/logs). |
 
 Figure 1 shows the scene and its reference labels. The classes are strongly imbalanced: *Water* has 65,971 labelled pixels and *Self-Blocking Bricks* only 2,685. Small classes are hard to learn and, under a spatial split, may have few or no pixels in the evaluation set.
 
@@ -38,9 +39,9 @@ Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the sa
 
 | Backbone | Accuracy | Macro F1 | Cohen's κ | NLL | Brier | ECE |
 |---|---|---|---|---|---|---|
-| AlexNet | 0.972 | 0.905 | 0.961 | 0.135 | 0.047 | 0.020 |
-| GFNet | 0.989 | 0.962 | 0.984 | 0.069 | 0.020 | 0.006 |
-| ViT | 0.990 | 0.964 | 0.986 | 0.086 | 0.020 | 0.031 |
+| AlexNet | 0.971 | 0.906 | 0.959 | 0.121 | 0.049 | 0.022 |
+| GFNet | 0.987 | 0.954 | 0.982 | 0.064 | 0.022 | 0.010 |
+| ViT | 0.991 | 0.966 | 0.987 | 0.078 | 0.018 | 0.035 |
 
 <p align="center"><img src="report/fig02_classification_maps.png" alt="Figure 2" width="100%"></p>
 
@@ -52,8 +53,6 @@ Figure 3 counts the pixels each backbone assigns to every class. Differences bet
 
 **Figure 3.** How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background.
 
-> **Where the baseline numbers come from.** In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and `<backbone>_classification_report.json` over the baseline files of the same name, so those files describe ensemble members. The numbers above are taken from the output of `00_baseline_training.ipynb`; later stages load the baseline *model files*, which were not overwritten, so no uncertainty result is affected.
-
 ## 3. Conformal prediction
 
 Conformal prediction replaces the single predicted class by a *set* of classes that contains the true class for at least 95% of pixels, a guarantee that needs only that calibration and evaluation pixels are exchangeable. Five variants are compared: split CP, RAPS (regularised adaptive sets), class-conditional CP (coverage per class), clustered CP (coverage per group of similar classes) and RC3P.
@@ -62,17 +61,19 @@ Conformal prediction replaces the single predicted class by a *set* of classes t
 
 | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|
-| Split CP | 0.930 / 0.94 | 0.925 / 0.94 | 0.952 / 0.96 |
-| RAPS | 0.935 / 0.99 | 0.939 / 0.96 | 0.943 / 0.96 |
-| Class-conditional CP | 0.932 / 0.99 | 0.930 / 0.94 | 0.932 / 0.94 |
-| Clustered CP | 0.920 / 0.93 | 0.930 / 0.94 | 0.952 / 0.96 |
-| RC3P | 0.936 / 0.97 | 0.933 / 0.94 | 0.934 / 0.95 |
+| Split CP | 0.926 / 0.93 | 0.929 / 0.94 | 0.928 / 0.94 |
+| RAPS | 0.935 / 0.99 | 0.943 / 0.97 | 0.945 / 0.96 |
+| Class-conditional CP | 0.939 / 0.98 | 0.931 / 0.95 | 0.944 / 0.95 |
+| Clustered CP | 0.940 / 0.99 | 0.938 / 0.95 | 0.933 / 0.94 |
+| RC3P | 0.940 / 0.98 | 0.933 / 0.95 | 0.946 / 0.96 |
+
+> **Coverage below target.** Coverage of all 15 method–backbone combinations ranges from 0.926 to 0.946, below the 0.95 target by more than the sampling error of the 18,520 evaluation pixels (about 0.002); only RC3P on ViT (0.946) comes within 0.005 of it. The shortfall comes from a few classes: with split CP on GFNet, *Asphalt* reaches 0.24, and on AlexNet *Self-Blocking Bricks* 0.27 and *Asphalt* 0.34. The likely reason is the spatial split: calibration and evaluation pixels come from different blocks, so they are not fully exchangeable. In the first run of this stage, with another training of the backbones, 2 of 15 combinations reached the target. The results are shown as the run produced them.
 
 <p align="center"><img src="report/fig04_conformal_summary.png" alt="Figure 4" width="100%"></p>
 
 **Figure 4.** Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative).
 
-Coverage is close to the target for most combinations. The informative difference is the set size: with split CP, GFNet needs 0.9 classes per pixel on average, the other backbones 0.9 (AlexNet), 1.0 (ViT). At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.
+Coverage is close to the target for most combinations. The informative difference is the set size: with split CP, AlexNet needs 0.9 classes per pixel on average, the other backbones 0.9 (GFNet), 0.9 (ViT). At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.
 
 Figure 5 breaks split-CP coverage down by class.
 
@@ -94,9 +95,9 @@ SACP smooths each pixel's conformal score with its neighbours before forming the
 
 | Backbone | 3×3 | 5×5 | 7×7 | 9×9 |
 |---|---|---|---|---|
-| AlexNet | 0.933 / 0.97 | 0.936 / 0.97 | 0.936 / 0.97 | 0.936 / 0.97 |
-| GFNet | 0.938 / 0.95 | 0.938 / 0.95 | 0.939 / 0.95 | 0.939 / 0.95 |
-| ViT | 0.939 / 0.95 | 0.941 / 0.95 | 0.941 / 0.95 | 0.941 / 0.95 |
+| AlexNet | 0.929 / 0.97 | 0.931 / 0.97 | 0.931 / 0.97 | 0.932 / 0.97 |
+| GFNet | 0.940 / 0.96 | 0.941 / 0.96 | 0.942 / 0.96 | 0.942 / 0.96 |
+| ViT | 0.943 / 0.95 | 0.945 / 0.96 | 0.945 / 0.96 | 0.945 / 0.96 |
 
 <p align="center"><img src="report/fig07_sacp_windows.png" alt="Figure 7" width="100%"></p>
 
@@ -133,12 +134,12 @@ Credal methods output a *set of probability distributions* instead of one. This 
 
 | Method | Backbone | Coverage | Avg set size |
 |---|---|---|---|
-| CreDE | AlexNet | 0.948 | 1.34 |
+| CreDE | AlexNet | 0.950 | 1.13 |
 | CreDE | GFNet | 0.993 | 1.01 |
 | CreDE | ViT | 0.993 | 1.02 |
-| CREDIT | AlexNet | 0.931 | 1.20 |
-| CREDIT | GFNet | 0.941 | 1.00 |
-| CREDIT | ViT | 0.899 | 1.01 |
+| CREDIT | AlexNet | 0.908 | 1.07 |
+| CREDIT | GFNet | 0.924 | 1.00 |
+| CREDIT | ViT | 0.916 | 1.00 |
 
 <p align="center"><img src="report/fig10_credal_decomposition.png" alt="Figure 10" width="100%"></p>
 
@@ -180,7 +181,7 @@ Conformal prediction can also be applied to the DAPM probabilities:
 
 ## Files
 
-> **Model weights.** The model files of the first stage-0 run, and of stages 1–5 (ensembles, CREDIT) that ran in the same kernel, are not available: that Kaggle kernel was later cancelled and Kaggle no longer holds its output. The published baseline weights are those of the retrained stage-0 run that stages 9–10 used, under `results/models/stage00_rerun/` on Hugging Face.
+> **Model weights.** All model files of the published stages are on Hugging Face: the retrained baseline under `results/models/stage00_rerun/`, the 15 ensemble members under `results/models/ensembles/` and the three CREDIT networks under `results/models/credit/models/`. The model files of the first stage-0 run were not kept.
 
 * Trained models, Excel reports and Kaggle logs: [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/examples/pavia_uncertainty_quantification/results) (same folder layout as here)
 * Result tables: [`results/tables`](results/tables) · figures as saved by the run: [`results/figures`](results/figures) · checksums: [`MANIFEST.json`](results/MANIFEST.json)

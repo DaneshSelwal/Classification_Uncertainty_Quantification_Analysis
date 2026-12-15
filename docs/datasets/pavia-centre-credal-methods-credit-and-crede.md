@@ -12,12 +12,12 @@ Credal methods output a *set of probability distributions* instead of one. This 
 
 | Method | Backbone | Coverage | Avg set size |
 |---|---|---|---|
-| CreDE | AlexNet | 0.948 | 1.34 |
+| CreDE | AlexNet | 0.950 | 1.13 |
 | CreDE | GFNet | 0.993 | 1.01 |
 | CreDE | ViT | 0.993 | 1.02 |
-| CREDIT | AlexNet | 0.931 | 1.20 |
-| CREDIT | GFNet | 0.941 | 1.00 |
-| CREDIT | ViT | 0.899 | 1.01 |
+| CREDIT | AlexNet | 0.908 | 1.07 |
+| CREDIT | GFNet | 0.924 | 1.00 |
+| CREDIT | ViT | 0.916 | 1.00 |
 
 <figure markdown="span">
   ![Figure 10](../../assets/pavia-centre/fig10_credal_decomposition.png)

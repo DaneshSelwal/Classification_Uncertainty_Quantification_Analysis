@@ -112,7 +112,7 @@ def panels(path: Path, fill: float = 0.97) -> list[tuple[int, int, int, int]]:
 
 
 def recover(path: Path | None, palette: list[str], H: int, W: int, panel: int = 0,
-            box: tuple | None = None, quiet: bool = False) -> np.ndarray | None:
+            box: tuple | None = None, quiet: bool = False, min_ok: float = 0.99) -> np.ndarray | None:
     """Index grid (H x W) into `palette`, or None if the image is missing or does not match the palette."""
     if path is None or not path.exists():
         return None
@@ -150,7 +150,7 @@ def recover(path: Path | None, palette: list[str], H: int, W: int, panel: int = 
                 better = m < best
                 best[better], idx[better] = m[better], k[better]
         ok2 = float((best <= 40 ** 2).mean())
-        if ok2 >= 0.99:
+        if ok2 >= min_ok:
             APPROX.append(path.name)
             return idx
         ok = max(ok, ok2)
@@ -359,9 +359,10 @@ class Report:
     def baseline_maps(self, acc: dict):
         grids = {}
         for key, s in MODELS:
-            g = None    # chained runs may hold several copies (a later stage re-renders the map smaller): largest first
+            g = None    # chained runs may hold several copies (a later stage re-renders the map smaller): largest first;
+            # stage 03 saves maps of the same name for ensemble member 1 (kept under ensemble_training/): last
             for cand in sorted((self.res / "figures").rglob(f"{key}_initial_classification.png"),
-                               key=lambda p: -Image.open(p).size[0]):
+                               key=lambda p: ("ensemble_training" in p.parts, -Image.open(p).size[0])):
                 g = recover(cand, ["#000000"] + self.cols, self.H, self.W, quiet=True)
                 if g is not None:
                     break
@@ -408,7 +409,7 @@ class Report:
         crops = {}
         for key, s in MODELS:
             cands = sorted((self.res / "figures").rglob(f"{key}_initial_classification.png"),
-                           key=lambda p: -Image.open(p).size[0])
+                           key=lambda p: ("ensemble_training" in p.parts, -Image.open(p).size[0]))
             g = crop(cands[0]) if cands else None
             if g is not None:
                 crops[s] = g
@@ -642,8 +643,9 @@ class Report:
                 pan = panels(p)
                 if len(pan) < 4:
                     continue
-                base = recover(p, self.cols, self.H, self.W, box=pan[0])
-                eu = recover(p, BINARY, self.H, self.W, box=pan[2])
+                # credal maps are saved with smoothing; up to 2 % of cells (class boundaries) may be blends
+                base = recover(p, self.cols, self.H, self.W, box=pan[0], min_ok=0.98)
+                eu = recover(p, BINARY, self.H, self.W, box=pan[2], min_ok=0.98)
                 if base is not None and np.bincount(base.ravel()).max() > 0.9 * base.size:
                     print(f"  ! {p.name}: panel 1 is ≥90% one colour, not a class map (different panel layout), not used")
                     base = None
@@ -652,23 +654,28 @@ class Report:
             if grids:
                 rows.append((label, grids))
         if rows:
-            n = max(len(g) for _, g in rows)
-            single = n == 1                     # one backbone only: CREDIT and CreDE side by side
+            # one column per backbone, so CREDIT and CreDE of the same backbone are always one above the other;
+            # side by side only when both methods have the same single backbone
+            cols = [s for _, s in MODELS if any(s in g for _, g in rows)]
+            single = len(cols) == 1
             fig, axes = (map_axes(len(rows), width=9) if single
-                         else map_axes(n, extra_rows=len(rows) - 1, width=12))
+                         else map_axes(len(cols), extra_rows=len(rows) - 1, width=12))
             share = {}
             for r, (label, grids) in enumerate(rows):
-                for c, (s, g) in enumerate(grids.items()):
+                for s, g in grids.items():
                     u = float((g == self.C).mean())
                     share.setdefault(label, {})[s] = u
-                    ax = axes[0, r] if single else axes[r, c]
+                    ax = axes[0, r] if single else axes[r, cols.index(s)]
                     show(ax, g, self.cols + [self.unc], f"{label} — {s}: {u:.0%} high EU")
+            missing = [f"{label} {s}" for label, grids in rows for s in cols if s not in grids]
             self.stats["credal_high_eu_share"] = share
             class_legend(fig, self.names, self.cols, extra=[("epistemic uncertainty > 0.2", self.unc)], ncol=6, y=0.04)
             self.save(fig, "credal_maps", "credal",
                       "Predicted classes with the pixels of high epistemic uncertainty (EU > 0.2, the run's "
                       "threshold) in grey. " + ("Left" if single else "Top") + ": CREDIT (single network with credal "
-                      "output). " + ("Right" if single else "Bottom") + ": CreDE (credal set from a deep ensemble).")
+                      "output). " + ("Right" if single else "Bottom") + ": CreDE (credal set from a deep ensemble)."
+                      + (" Empty panels (" + ", ".join(missing) + "): the run's map image could not be read back "
+                         "exactly, so it is not redrawn here; it is among the figures as saved by the run." if missing else ""))
 
     # 7 ---------------------------------------------------------------- DAPM
     def dapm(self):

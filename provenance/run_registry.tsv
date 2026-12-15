@@ -46,8 +46,15 @@ CLA07_12_2026_21_08	daneshjangra/cla07-12-2026-21-08	dias_uncertainty_quantifica
 CLA13_12_2026_14_45	daneshjangra/cla13-12-2026-14-45	dias_uncertainty_quantification	dias_s345	2026-12-13 14:45	gpu	DONE_OK stages 3-5, 457 min; parallel copy, not published (independent check)
 CLA13_12_2026_14_46	daneshselwal/cla13-12-2026-14-46	dias_uncertainty_quantification	dias_s12	2026-12-13 14:46	gpu	DONE_OK stages 1-2; parallel copy, not published
 CLA13_12_2026_16_56	sujalml/cla13-12-2026-16-56	dias_uncertainty_quantification	dias_s12_cpu	2026-12-13 16:56	cpu	DONE stages 1-2 on CPU; parallel copy, not published
-CLA13_12_2026_16_57	sujalml/cla13-12-2026-16-57	dias_uncertainty_quantification	dias_s345_sujal	2026-12-13 16:57	gpu	NOT USED stages 3-5, parallel copy (still running on 2026-12-14)
+CLA13_12_2026_16_57	sujalml/cla13-12-2026-16-57	dias_uncertainty_quantification	dias_s345_sujal	2026-12-13 16:57	gpu	DONE stages 3-5, parallel copy, not used
 CLA13_12_2026_16_58	daneshselwal/cla13-12-2026-16-58	dias_uncertainty_quantification	dias_s345_selwal	2026-12-13 16:58	gpu	DONE_OK stages 3-4, 450 min, stage 5 deferred; PUBLISHED (DIAS stages 3-4)
 CLA13_12_2026_16_59	daneshjangra/cla13-12-2026-16-59	dias_uncertainty_quantification	dias_s12_jangra	2026-12-13 16:59	gpu	DONE_OK stages 1-2, 24 min; PUBLISHED (DIAS stages 1-2)
 CLA14_12_2026_05_58	daneshselwal/cla14-12-2026-05-58	dias_uncertainty_quantification	dias_s5	2026-12-14 05:58	gpu	DONE_OK stage 5, 15 min; PUBLISHED (DIAS stage 5)
 CLA14_12_2026_06_07	sujalml/cla14-12-2026-06-07	dias_uncertainty_quantification	dias_s5_cpu	2026-12-14 06:07	cpu	NOT USED stage 5 on CPU, parallel copy (still running on 2026-12-14)
+CLA14_12_2026_12_19	sujalml/cla14-12-2026-12-19	pavia_uncertainty_quantification	pavia_s345	2026-12-14 12:19	gpu	DONE_OK stages 3-5, 397 min; PUBLISHED (Pavia Centre stages 3-5, 15 ensemble + 3 CREDIT models)
+CLA14_12_2026_12_20	daneshjangra/cla14-12-2026-12-20	pavia_uncertainty_quantification	pavia_s12	2026-12-14 12:20	gpu	DONE_OK stages 1-2, waited ~4 h in the GPU queue; parallel copy, not published
+CLA14_12_2026_15_46	daneshselwal/cla14-12-2026-15-46	pavia_uncertainty_quantification	pavia_s1_cpu	2026-12-14 15:46	cpu	DONE_OK stage 1 on CPU (436 min); parallel copy, not published
+CLA14_12_2026_15_47	daneshselwal/cla14-12-2026-15-47	pavia_uncertainty_quantification	pavia_s345_selwal	2026-12-14 15:47	gpu	DONE_OK stages 3-5, 425 min; parallel copy, not published (independent check)
+CLA14_12_2026_15_48	daneshselwal/cla14-12-2026-15-48	pavia_uncertainty_quantification	pavia_s12_selwal	2026-12-14 15:48	gpu	DONE_OK stages 1-2; parallel copy, not published
+CLA14_12_2026_15_49	daneshjangra/cla14-12-2026-15-49	pavia_uncertainty_quantification	pavia_s345_jangra	2026-12-14 15:49	gpu	DONE_OK stages 3-5, 403 min; parallel copy, not published (independent check)
+CLA14_12_2026_15_50	sujalml/cla14-12-2026-15-50	pavia_uncertainty_quantification	pavia_s12_sujal	2026-12-14 15:50	gpu	DONE_OK stages 1-2, 64 min; PUBLISHED (Pavia Centre stages 1-2)

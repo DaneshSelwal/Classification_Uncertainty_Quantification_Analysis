@@ -26,13 +26,6 @@
    "kernel": "sujalml/cla29-11-2026-08-24"
   },
   {
-   "path": "models/stage00_rerun/AlexNet_CNN_best.keras",
-   "sha256": "57e742c6aa136d17c68e2ae8f840700a8bbf1df968481e75c2b4c57d6d38dec8",
-   "bytes": 272806559,
-   "kernel": "sujalml/cla30-11-2026-04-13",
-   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
-  },
-  {
    "path": "models/AlexNet_CNN_dapm_full_classifier.weights.h5",
    "sha256": "4065f63db4818c8fe8700aeb98ae6bea9273b1c9c65c0390bd7bf22a353d6380",
    "bytes": 54512,
@@ -69,13 +62,6 @@
    "kernel": "sujalml/cla30-11-2026-04-13"
   },
   {
-   "path": "models/stage00_rerun/AlexNet_CNN_final.keras",
-   "sha256": "26d6011d9b3eeffdcf22976d70c6372484b469f1a42c865378024159786eee9e",
-   "bytes": 272806559,
-   "kernel": "sujalml/cla30-11-2026-04-13",
-   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
-  },
-  {
    "path": "models/GFNet_MultiHead_best.h5",
    "sha256": "0c001c34a0f5d828c6d64df490ade65779d5dad78b75300adba0b64d197ba289",
    "bytes": 309573256,
@@ -98,13 +84,6 @@
    "sha256": "7429d5c3a62581552369cda52ed0b83412104f7d95ac53e875f62e3807efec0d",
    "bytes": 309690563,
    "kernel": "sujalml/cla29-11-2026-08-24"
-  },
-  {
-   "path": "models/stage00_rerun/GFNet_best.keras",
-   "sha256": "dd15517b11963395b37ef29232a8af248d198d02724e93a4a88ba48185600874",
-   "bytes": 132641693,
-   "kernel": "sujalml/cla30-11-2026-04-13",
-   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
   },
   {
    "path": "models/GFNet_dapm_full_classifier.weights.h5",
@@ -143,13 +122,6 @@
    "kernel": "sujalml/cla30-11-2026-04-13"
   },
   {
-   "path": "models/stage00_rerun/GFNet_final.keras",
-   "sha256": "acde537ae3150d623b3179aba5742fd4e9d0d1992e783d61b315e321a27edc14",
-   "bytes": 132641693,
-   "kernel": "sujalml/cla30-11-2026-04-13",
-   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
-  },
-  {
    "path": "models/ViT_UNet_MultiHead_best.h5",
    "sha256": "aa5a33ded9ecbaffba453e5c12026f329bcea8c4a6658b8ce683178c76973cea",
    "bytes": 197431256,
@@ -172,13 +144,6 @@
    "sha256": "4678ee02d0092fa4be67ec19ac9edc5203b356cdccaa38ed2e3212cb7b165a68",
    "bytes": 197559512,
    "kernel": "sujalml/cla29-11-2026-08-24"
-  },
-  {
-   "path": "models/stage00_rerun/ViT_UNet_best.keras",
-   "sha256": "cfe40ff46965bd0fd47a85d8352088ba2e05b0a09abea472faad7ac0f9f47e2b",
-   "bytes": 196746606,
-   "kernel": "sujalml/cla30-11-2026-04-13",
-   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
   },
   {
    "path": "models/ViT_UNet_dapm_full_classifier.weights.h5",
@@ -217,11 +182,112 @@
    "kernel": "sujalml/cla30-11-2026-04-13"
   },
   {
-   "path": "models/stage00_rerun/ViT_UNet_final.keras",
-   "sha256": "6290bec3c3520387d55bcd0027ec58fc0bca26285bf4538e43b7c3146728682b",
-   "bytes": 196746606,
-   "kernel": "sujalml/cla30-11-2026-04-13",
-   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
+   "path": "models/credit/models/AlexNet_CNN_CREDIT_best.keras",
+   "sha256": "2458ea5b1d872e1c699273b1657253bdd0ed3054a5aa992f5b238ac99ec024f5",
+   "bytes": 272825927,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/credit/models/GFNet_CREDIT_best.keras",
+   "sha256": "40d9e37080380a14f542158aae141088d9652285a880144e392ef1306a43f96a",
+   "bytes": 132774199,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/credit/models/ViT_UNet_CREDIT_best.keras",
+   "sha256": "2f112790affa464a4ad54e6a2e85252e41418b085418f9f4ee95261cad301190",
+   "bytes": 196777288,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_1_final.keras",
+   "sha256": "4ac68bd6ac631fd0ee958cf2246a1791d8b9d408a552b657e5f31b1602ee0e83",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_2_final.keras",
+   "sha256": "907ef37011af8a47aaa0ee5158f79f2d8a04367e78bf74edf62ffec47822cbab",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_3_final.keras",
+   "sha256": "eb1cde9dedb2a870059501e97179f7dfe0a5464a87f3c145cfc9b9a9888ce49b",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_4_final.keras",
+   "sha256": "e480788dd666234a7f108d76c5ff8e0316eb0ef301184de0aeff2f7e1946838e",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/AlexNet_CNN_ens_5_final.keras",
+   "sha256": "3eb6a2a50e707dcf971360efed75342796386feaeffad20c8fe955c018e4f934",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_1_final.keras",
+   "sha256": "b1adb55c1359051e4261be43c7e2948baf82af10048141bd14548018456be321",
+   "bytes": 132641692,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_2_final.keras",
+   "sha256": "34b5ab7659ef8ad07aecdf4f2e2c799090dc6edd6d295a8ae7e0332498ac10c9",
+   "bytes": 132641692,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_3_final.keras",
+   "sha256": "68a2e8c4ee716743418dffccd834600094d1b074bd9b8de309a77e5c24ba7ede",
+   "bytes": 132641692,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_4_final.keras",
+   "sha256": "7d9460e9381a2592a2344d04c049fd9f26142c0552bff65e4cd711e21955f297",
+   "bytes": 132641692,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/GFNet_ens_5_final.keras",
+   "sha256": "a78d0f15230c54d4efee60ceb97f5898006dec680cb904b0f431882f5e44a9f4",
+   "bytes": 132641692,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_1_final.keras",
+   "sha256": "53502e89c130fdd00e7a6bed4690920a098a7a24e7df5503caeb3b91aa56eb98",
+   "bytes": 196746605,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_2_final.keras",
+   "sha256": "8c2a8dfa91284e7a81d379cf20a81ed5a763ec9843c4079af0feb531d566ba86",
+   "bytes": 196746605,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_3_final.keras",
+   "sha256": "06edeab0dea98f20239fc0820ecd24390731bdf0d5ff80b7128eaa8973f0d10a",
+   "bytes": 196746605,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_4_final.keras",
+   "sha256": "bceef7cfc51fe67bda39347212edaaa6c2fddd27b32cc8227d5712e81458ec15",
+   "bytes": 196746605,
+   "kernel": "sujalml/cla14-12-2026-12-19"
+  },
+  {
+   "path": "models/ensembles/ViT_UNet_ens_5_final.keras",
+   "sha256": "a9321bd1430ed142288151184a869433fddc3c8dc7cb6701db2fd27bf40280b9",
+   "bytes": 196746605,
+   "kernel": "sujalml/cla14-12-2026-12-19"
   },
   {
    "path": "models/results/AlexNet_CNN_MultiHead_best.h5",
@@ -384,6 +450,48 @@
    "sha256": "9d23f74cddbac0ad2f42e59b34361cf645ede55afb46e829d45c75be11fe3c26",
    "bytes": 783768,
    "kernel": "sujalml/cla30-11-2026-13-38"
+  },
+  {
+   "path": "models/stage00_rerun/AlexNet_CNN_best.keras",
+   "sha256": "57e742c6aa136d17c68e2ae8f840700a8bbf1df968481e75c2b4c57d6d38dec8",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla30-11-2026-04-13",
+   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
+  },
+  {
+   "path": "models/stage00_rerun/AlexNet_CNN_final.keras",
+   "sha256": "26d6011d9b3eeffdcf22976d70c6372484b469f1a42c865378024159786eee9e",
+   "bytes": 272806559,
+   "kernel": "sujalml/cla30-11-2026-04-13",
+   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
+  },
+  {
+   "path": "models/stage00_rerun/GFNet_best.keras",
+   "sha256": "dd15517b11963395b37ef29232a8af248d198d02724e93a4a88ba48185600874",
+   "bytes": 132641693,
+   "kernel": "sujalml/cla30-11-2026-04-13",
+   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
+  },
+  {
+   "path": "models/stage00_rerun/GFNet_final.keras",
+   "sha256": "acde537ae3150d623b3179aba5742fd4e9d0d1992e783d61b315e321a27edc14",
+   "bytes": 132641693,
+   "kernel": "sujalml/cla30-11-2026-04-13",
+   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
+  },
+  {
+   "path": "models/stage00_rerun/ViT_UNet_best.keras",
+   "sha256": "cfe40ff46965bd0fd47a85d8352088ba2e05b0a09abea472faad7ac0f9f47e2b",
+   "bytes": 196746606,
+   "kernel": "sujalml/cla30-11-2026-04-13",
+   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
+  },
+  {
+   "path": "models/stage00_rerun/ViT_UNet_final.keras",
+   "sha256": "6290bec3c3520387d55bcd0027ec58fc0bca26285bf4538e43b7c3146728682b",
+   "bytes": 196746606,
+   "kernel": "sujalml/cla30-11-2026-04-13",
+   "note": "second stage-0 run (used by stages 9-10); the first run's weights were not kept by Kaggle"
   }
  ]
 }

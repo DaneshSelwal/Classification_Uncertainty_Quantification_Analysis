@@ -111,11 +111,15 @@
       "sujalml/cla29-11-2026-11-21",
       "sujalml/cla30-11-2026-04-13",
       "sujalml/cla30-11-2026-13-38",
-      "daneshjangra/cla30-11-2026-13-49"
+      "daneshjangra/cla30-11-2026-13-49",
+      "sujalml/cla14-12-2026-15-50",
+      "sujalml/cla14-12-2026-12-19"
     ],
     "notes": {
       "dapm": "Stages 9–10 (DAPM uncertainty and DAPM conformal) were run in a later kernel with a retrained stage-0 baseline; that baseline's results are kept under `stage00_rerun/`.",
-      "weights": "The model files of the first stage-0 run, and of stages 1–5 (ensembles, CREDIT) that ran in the same kernel, are not available: that Kaggle kernel was later cancelled and Kaggle no longer holds its output. The published baseline weights are those of the retrained stage-0 run that stages 9–10 used, under `results/models/stage00_rerun/` on Hugging Face."
+      "weights": "All model files of the published stages are on Hugging Face: the retrained baseline under `results/models/stage00_rerun/`, the 15 ensemble members under `results/models/ensembles/` and the three CREDIT networks under `results/models/credit/models/`. The model files of the first stage-0 run were not kept.",
+      "run": "Stages 1–5 were run again on 14 December 2026 with the notebooks of this repository and the same data and spatial split. Their first run (28–29 November) used the first training of the baseline models, and that Kaggle kernel was cancelled before its model files were saved, so its results could not be reproduced from published models. The baseline (stage 0) shown here is the retrained one ([`sujalml/cla29-11-2026-11-21`](https://www.kaggle.com/code/sujalml/cla29-11-2026-11-21)); stages 1–2 and 9–10 use its model files, and stage 5 the published ensemble. Two further copies of stages 3–5, run in parallel on other accounts, gave ensemble accuracies within 0.013 and credal coverages within 0.035 of the published ones. The tables of the first run remain in the [run logs on Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/tree/main/examples/pavia_uncertainty_quantification/logs).",
+      "conformal": "Coverage of all 15 method–backbone combinations ranges from 0.926 to 0.946, below the 0.95 target by more than the sampling error of the 18,520 evaluation pixels (about 0.002); only RC3P on ViT (0.946) comes within 0.005 of it. The shortfall comes from a few classes: with split CP on GFNet, *Asphalt* reaches 0.24, and on AlexNet *Self-Blocking Bricks* 0.27 and *Asphalt* 0.34. The likely reason is the spatial split: calibration and evaluation pixels come from different blocks, so they are not fully exchangeable. In the first run of this stage, with another training of the backbones, 2 of 15 combinations reached the target. The results are shown as the run produced them."
     },
     "class_names": [
       "Water",
@@ -128,7 +132,8 @@
       "Meadows",
       "Bare Soil"
     ],
-    "class_names_note": "Standard ROSIS Pavia Centre legend; the run's labelled pixels per class (65971, 7598, 3090, 2685, 6584, 9248, 7287, 42826, 2863) match it exactly."
+    "class_names_note": "Standard ROSIS Pavia Centre legend; the run's labelled pixels per class (65971, 7598, 3090, 2685, 6584, 9248, 7287, 42826, 2863) match it exactly.",
+    "kernels_note": "Stage 0: sujalml/cla29-11-2026-11-21 (retrained baseline). Stages 1-2: sujalml/cla14-12-2026-15-50 and stages 3-5: sujalml/cla14-12-2026-12-19, re-run in December 2026 because the model files of their first run were not kept. Stages 6-11: the November kernels listed."
   },
   "dias_uncertainty_quantification": {
     "slug": "dias",

@@ -12,9 +12,9 @@ Three patch-based networks (AlexNet-style CNN, GFNet, ViT) are trained on the sa
 
 | Backbone | Accuracy | Macro F1 | Cohen's κ | NLL | Brier | ECE |
 |---|---|---|---|---|---|---|
-| AlexNet | 0.972 | 0.905 | 0.961 | 0.135 | 0.047 | 0.020 |
-| GFNet | 0.989 | 0.962 | 0.984 | 0.069 | 0.020 | 0.006 |
-| ViT | 0.990 | 0.964 | 0.986 | 0.086 | 0.020 | 0.031 |
+| AlexNet | 0.971 | 0.906 | 0.959 | 0.121 | 0.049 | 0.022 |
+| GFNet | 0.987 | 0.954 | 0.982 | 0.064 | 0.022 | 0.010 |
+| ViT | 0.991 | 0.966 | 0.987 | 0.078 | 0.018 | 0.035 |
 
 <figure markdown="span">
   ![Figure 2](../../assets/pavia-centre/fig02_classification_maps.png)
@@ -27,7 +27,4 @@ Figure 3 counts the pixels each backbone assigns to every class. Differences bet
   ![Figure 3](../../assets/pavia-centre/fig03_class_area.png)
   <figcaption markdown="span">**Figure 3.** How many of the scene's pixels each backbone assigns to every class, counted on the maps above (bars), against the number of labelled reference pixels of that class (black ticks). The bars are larger than the ticks because the maps also cover the unlabelled background.</figcaption>
 </figure>
-
-!!! note "Where the baseline numbers come from"
-    In this run, stage 03 (ensemble training) wrote its own `classification_summary.csv` and `<backbone>_classification_report.json` over the baseline files of the same name, so those files describe ensemble members. The numbers above are taken from the output of `00_baseline_training.ipynb`; later stages load the baseline *model files*, which were not overwritten, so no uncertainty result is affected.
 

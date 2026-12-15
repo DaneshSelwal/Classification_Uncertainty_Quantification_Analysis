@@ -12,18 +12,21 @@ Conformal prediction replaces the single predicted class by a *set* of classes t
 
 | Method | AlexNet | GFNet | ViT |
 |---|---|---|---|
-| Split CP | 0.930 / 0.94 | 0.925 / 0.94 | 0.952 / 0.96 |
-| RAPS | 0.935 / 0.99 | 0.939 / 0.96 | 0.943 / 0.96 |
-| Class-conditional CP | 0.932 / 0.99 | 0.930 / 0.94 | 0.932 / 0.94 |
-| Clustered CP | 0.920 / 0.93 | 0.930 / 0.94 | 0.952 / 0.96 |
-| RC3P | 0.936 / 0.97 | 0.933 / 0.94 | 0.934 / 0.95 |
+| Split CP | 0.926 / 0.93 | 0.929 / 0.94 | 0.928 / 0.94 |
+| RAPS | 0.935 / 0.99 | 0.943 / 0.97 | 0.945 / 0.96 |
+| Class-conditional CP | 0.939 / 0.98 | 0.931 / 0.95 | 0.944 / 0.95 |
+| Clustered CP | 0.940 / 0.99 | 0.938 / 0.95 | 0.933 / 0.94 |
+| RC3P | 0.940 / 0.98 | 0.933 / 0.95 | 0.946 / 0.96 |
+
+!!! note "Coverage below target"
+    Coverage of all 15 method–backbone combinations ranges from 0.926 to 0.946, below the 0.95 target by more than the sampling error of the 18,520 evaluation pixels (about 0.002); only RC3P on ViT (0.946) comes within 0.005 of it. The shortfall comes from a few classes: with split CP on GFNet, *Asphalt* reaches 0.24, and on AlexNet *Self-Blocking Bricks* 0.27 and *Asphalt* 0.34. The likely reason is the spatial split: calibration and evaluation pixels come from different blocks, so they are not fully exchangeable. In the first run of this stage, with another training of the backbones, 2 of 15 combinations reached the target. The results are shown as the run produced them.
 
 <figure markdown="span">
   ![Figure 4](../../assets/pavia-centre/fig04_conformal_summary.png)
   <figcaption markdown="span">**Figure 4.** Five conformal methods at target coverage 0.95. (a) fraction of held-out pixels whose prediction set contains the true class; the dashed line is the target. (b) the price paid for that coverage: the average number of classes in a set (smaller is more informative).</figcaption>
 </figure>
 
-Coverage is close to the target for most combinations. The informative difference is the set size: with split CP, GFNet needs 0.9 classes per pixel on average, the other backbones 0.9 (AlexNet), 1.0 (ViT). At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.
+Coverage is close to the target for most combinations. The informative difference is the set size: with split CP, AlexNet needs 0.9 classes per pixel on average, the other backbones 0.9 (GFNet), 0.9 (ViT). At equal coverage, smaller sets are more useful: they leave fewer candidate classes per pixel.
 
 Figure 5 breaks split-CP coverage down by class.
 

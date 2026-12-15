@@ -12,9 +12,9 @@ SACP smooths each pixel's conformal score with its neighbours before forming the
 
 | Backbone | 3×3 | 5×5 | 7×7 | 9×9 |
 |---|---|---|---|---|
-| AlexNet | 0.933 / 0.97 | 0.936 / 0.97 | 0.936 / 0.97 | 0.936 / 0.97 |
-| GFNet | 0.938 / 0.95 | 0.938 / 0.95 | 0.939 / 0.95 | 0.939 / 0.95 |
-| ViT | 0.939 / 0.95 | 0.941 / 0.95 | 0.941 / 0.95 | 0.941 / 0.95 |
+| AlexNet | 0.929 / 0.97 | 0.931 / 0.97 | 0.931 / 0.97 | 0.932 / 0.97 |
+| GFNet | 0.940 / 0.96 | 0.941 / 0.96 | 0.942 / 0.96 | 0.942 / 0.96 |
+| ViT | 0.943 / 0.95 | 0.945 / 0.96 | 0.945 / 0.96 | 0.945 / 0.96 |
 
 <figure markdown="span">
   ![Figure 7](../../assets/pavia-centre/fig07_sacp_windows.png)
