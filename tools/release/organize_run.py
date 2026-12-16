@@ -13,7 +13,7 @@ Output: two trees that share one MANIFEST (SHA-256 of every file):
       figures/*.png
       run_status.json
       MANIFEST.json
-  <hf_dir>/                          (complete, goes to Hugging Face: <dataset>/)
+  <hf_dir>/                          (complete, goes to Hugging Face: examples/<dataset>/results)
       executed_notebooks/  tables/  figures/  run_status.json  MANIFEST.json   (same as above)
       models/...                      (.keras / .h5 / .npz weights and artefacts)
       reports/...                     (.xlsx workbooks, large CSVs)

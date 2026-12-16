@@ -66,7 +66,7 @@ def main() -> None:
     tmp = Path("/private/tmp/claude-501/s/815891784434/scratchpad/w") / kernel.replace("/", "_")
     man_path = ROOT / "examples" / suite / "results" / "MODELS_MANIFEST.json"
     man = json.loads(man_path.read_text()) if man_path.exists() else {
-        "note": "Model weights of this run, stored on Hugging Face under <dataset>/models/ (not on GitHub).",
+        "note": "Model weights of this run, stored on Hugging Face under examples/<dataset>/results/models/ (not on GitHub).",
         "files": []}
     done = {Path(f["path"]).name for f in man["files"]}
     listing = list_names(cli, kernel)

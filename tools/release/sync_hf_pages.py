@@ -29,7 +29,7 @@ short_description: Uncertainty quantification for land-cover classification
 
 Results website of **Classification Uncertainty Quantification (v2.0)**: conformal prediction (split, RAPS,
 class-conditional, clustered, RC3P, SACP, Multi-CP), credal methods (CREDIT, CreDE) and diffusion-based DAPM
-on 11 remote-sensing datasets, with numbered figures and tables per dataset.
+on 10 remote-sensing datasets, with numbered figures and tables per dataset.
 
 * Code and executed notebooks: [GitHub](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis)
 * Model weights, Excel reports and logs: [model repository](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification) (same folder layout as GitHub)

@@ -6,7 +6,7 @@ abstract: >-
   classification of hyperspectral, multispectral and SAR imagery: split, adaptive,
   class-conditional, clustered, spatial and multi-head conformal prediction, credal
   deep ensembles (CreDE), CREDIT and diffusion-based DAPM, applied to AlexNet, GFNet
-  and ViT-UNet backbones on 11 datasets under a leakage-free spatial block split.
+  and ViT-UNet backbones on 10 datasets under a leakage-free spatial block split.
 authors:
   - family-names: Selwal
     given-names: Danesh

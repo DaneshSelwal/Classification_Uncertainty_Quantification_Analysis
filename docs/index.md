@@ -37,5 +37,5 @@ multi-head conformal prediction (Multi-CP), credal deep ensembles (CreDE, CREDIT
 | What | Where |
 |---|---|
 | Code (notebooks), executed notebooks, tables, figures | [GitHub](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis) — `examples/<dataset>/` |
-| Trained models (`.keras`), Excel reports, large tables, Kaggle logs | [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification) — `<dataset>/` |
+| Trained models (`.keras`), Excel reports, large tables, Kaggle logs | [Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification) — `examples/<dataset>/results/` (models in `results/models/`) |
 | Input data | public Kaggle datasets, linked on each dataset page |

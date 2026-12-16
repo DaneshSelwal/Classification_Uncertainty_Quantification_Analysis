@@ -7,7 +7,7 @@
 
 Pixel-wise land-cover classification of hyperspectral, multispectral and SAR imagery **with a calibrated
 uncertainty for every pixel**. Three backbones (AlexNet-style CNN, GFNet, ViT-UNet) are combined with nine
-families of uncertainty methods and evaluated on 11 datasets under one leakage-free spatial split:
+families of uncertainty methods and evaluated on 10 datasets under one leakage-free spatial split:
 
 | Family | Methods |
 |---|---|
@@ -22,14 +22,20 @@ families of uncertainty methods and evaluated on 11 datasets under one leakage-f
 ## Main study: Hisar-3
 
 The main result is the **Hisar-3** scene (1733×2647 pixels, 4 bands, 8 classes, 497,400 labelled pixels): it has the
-largest held-out evaluation set (62,188 pixels, every class ≥ 901 pixels), and split CP, RAPS and class-conditional
-CP reach coverage within 0.004 of the 0.95 target for all three backbones.
+largest held-out evaluation set (62,188 pixels, every class ≥ 901 pixels), so its coverage estimates are the most
+precise; 14 of its 15 conformal method–backbone combinations reach the 0.95 coverage target.
+
+On the example datasets the target is often missed (from 0 of 15 combinations on Pavia University to 12 of 15 on
+ETM 108). The spatial split puts calibration and evaluation pixels in different blocks of the scene, which weakens
+the exchangeability that the conformal guarantee assumes; small evaluation sets add noise. Each dataset page reports
+where coverage falls short and for which classes. Each result comes from a single training run; see
+[run-to-run variation](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/reproducibility/#run-to-run-variation).
 See [`examples/hisar_3mts_uncertainty_quantification/`](examples/hisar_3mts_uncertainty_quantification/).
 
 ## Repository layout
 
 ```text
-examples/<dataset>/                  one folder per dataset (11)
+examples/<dataset>/                  one folder per dataset (10)
 ├── baseline/ sacp/ ensemble/ credit/ multi_cp/ dapm/ multicp_sacp/
 │                                    the 12 pipeline notebooks (stage 00–11)
 ├── results/
@@ -45,7 +51,8 @@ tools/                               notebook checks, Kaggle runner, release scr
 ```
 
 Model weights (`.keras`), Excel reports, large per-pixel tables and the Kaggle logs are on
-**[Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification)**, one folder per dataset.
+**[Hugging Face](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification)**, with the same layout:
+`examples/<dataset>/results/` (models in `results/models/`).
 
 ## Datasets
 
@@ -70,8 +77,8 @@ cd Classification_Uncertainty_Quantification_Analysis
 pip install -r requirements.txt
 
 # trained models of one dataset (no training needed)
-huggingface-cli download DaneshSelwal/Classification-Uncertainty-Quantification \
-    --include "indian_pines_uncertainty_quantification/models/*" --local-dir hf
+hf download DaneshSelwal/Classification-Uncertainty-Quantification \
+    --include "examples/indian_pines_uncertainty_quantification/results/models/*" --local-dir hf
 
 # static checks of all 132 pipeline notebooks (seconds, no GPU)
 python tools/check_notebooks.py

@@ -1,5 +1,5 @@
 {
- "note": "Model weights of this run, stored on Hugging Face under <dataset>/models/ (not on GitHub).",
+ "note": "Model weights of this run, stored on Hugging Face under examples/hissar_25_uncertainty_quantification/results/models/ (not on GitHub).",
  "files": [
   {
    "path": "models/AlexNet_CNN_MultiHead_best.h5",
