@@ -94,8 +94,8 @@ This release contains only the corrected **v2.0** pipeline. The v1 code was audi
 decomposition, the GFNet FFT axes, …); see [v2.0 corrections](docs/fixes.md). The earlier state of the repository
 is kept under the git tag [`v1-archive`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/tree/v1-archive).
 
-The notebooks repeat their helper code (each stage is self-contained so it can run alone on Kaggle); moving the
-shared code into a Python package is planned.
+The notebooks repeat their helper code (each stage is self-contained so it can run alone on Kaggle). To use the methods
+in your own code, install the tested Python package [`clauq`](https://github.com/DaneshSelwal/clauq) (`pip install clauq`).
 
 ## Citation
 
