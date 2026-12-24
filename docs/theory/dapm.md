@@ -13,7 +13,7 @@ first carries over to the second.
 * $f$: the feature vector of a pixel from the frozen backbone of notebook 00 (32, 512 or 64 numbers).
 * $z\in\mathbb R^{64}$: the latent code; $\mu(f),\sigma(f)$: its mean and standard deviation from the encoder.
 * $g(z)$: a softmax classifier on the code, used as *guidance*; $D(z)$: the domain discriminator.
-* Subscripts $s$ (source, labelled) and $t$ (target, 20,000 unlabelled pixels). In stage 2, $t$ is also the time step, $1\le t\le T=100$.
+* Subscripts $\text{src}$ (source: labelled training pixels) and $\text{tgt}$ (target: 20,000 unlabelled pixels). $t$ is always the time step of stage 2, $1\le t\le T=100$.
 * $\beta_t$: noise added at step $t$, rising linearly from $10^{-4}$ to $0.02$; $\alpha_t=1-\beta_t$; $\bar\alpha_t=\alpha_1\alpha_2\cdots\alpha_t$.
 * $y_0$: the clean label vector; $y_t$: its noisy version; $\epsilon_\phi$: the network that predicts the noise.
 
@@ -44,10 +44,10 @@ using $E_q(z-\mu)^2=\sigma^2$ and $E_q z^2=\mu^2+\sigma^2$. *Example:* $\mu=0.5$
 ### Making the two domains look alike
 
 The discriminator tries to give 0 for source codes and 1 for target codes. Its loss is
-$V=-E_s\ln(1-D(z))-E_t\ln D(z)$. For fixed codes with densities $\rho_s,\rho_t$, minimise at each $z$: the best answer is $D^*=\rho_t/(\rho_s+\rho_t)$, and inserting it gives
+$V=-E_{\text{src}}\ln(1-D(z))-E_{\text{tgt}}\ln D(z)$. For fixed codes with densities $\rho_{\text{src}},\rho_{\text{tgt}}$, minimise at each $z$: the best answer is $D^*=\rho_{\text{tgt}}/(\rho_{\text{src}}+\rho_{\text{tgt}})$, and inserting it gives
 
 $$
-V^*=2\ln2-2\,\mathrm{JS}(\rho_s\,\Vert\,\rho_t),
+V^*=2\ln2-2\,\mathrm{JS}(\rho_{\text{src}}\,\Vert\,\rho_{\text{tgt}}),
 $$
 
 where JS is the Jensen–Shannon divergence, zero only when the two densities are equal. The encoder receives the *reversed* gradient (Ganin et al., 2016 [23]): it is pushed to make $V$ large, hence JS small.
@@ -59,7 +59,7 @@ harmful, and the bound allows for that.
 ### The full stage-1 loss
 
 $$
-\mathcal L_1=\Vert f_s-\hat f_s\Vert^2+\Vert f_t-\hat f_t\Vert^2+0.01\,(\mathrm{KL}_s+\mathrm{KL}_t)-\ln g_{y_s}(z_s)+0.2\,V .
+\mathcal L_1=\Vert f_{\text{src}}-\hat f_{\text{src}}\Vert^2+\Vert f_{\text{tgt}}-\hat f_{\text{tgt}}\Vert^2+0.01\,(\mathrm{KL}_{\text{src}}+\mathrm{KL}_{\text{tgt}})-\ln g_{y}(z_{\text{src}})+0.2\,V .
 $$
 
 ## Stage 2: learning to generate labels
@@ -92,10 +92,10 @@ $$
 The only unknown is the noise $\epsilon$. So it is enough to train a network to predict it (Ho et al., 2020 [21]):
 
 $$
-\mathcal L_2=\big\Vert\epsilon-\epsilon_\phi(z_s,y_t,g(\mu_s),t)\big\Vert^2+0.5\,\big\Vert\epsilon'-\epsilon_\phi(z_t,y'_t,g(\mu_t),t)\big\Vert^2 .
+\mathcal L_2=\big\Vert\epsilon-\epsilon_\phi(z_{\text{src}},y_t,g(\mu_{\text{src}}),t)\big\Vert^2+0.5\,\big\Vert\epsilon'-\epsilon_\phi(z_{\text{tgt}},y'_t,g(\mu_{\text{tgt}}),t)\big\Vert^2 .
 $$
 
-For source pixels $y_0$ is the one-hot label. For target pixels there is no label, and $y_0$ is the guidance $g(\mu_t)$ itself.
+For source pixels $y_0$ is the one-hot label. For target pixels there is no label, and $y_0$ is the guidance $g(\mu_{\text{tgt}})$ itself. Primes mark a second, independent draw of noise.
 
 ### Sampling
 
