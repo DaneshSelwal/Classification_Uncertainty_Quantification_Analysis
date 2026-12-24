@@ -5,9 +5,11 @@
 
 Notebook: [`04_credit_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/04_credit_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Credal methods](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/credal/).*
+
 ## What this notebook does
 
-A deep ensemble needs five forward passes per pixel. **CREDIT** (credal evidential distillation) trains a single *student* network to reproduce, in one pass, what the five-member ensemble from `03` knows. That includes how much the members disagree.
+A deep ensemble needs five forward passes per pixel. **CREDIT** (the student of *credal ensemble distillation*) trains a single *student* network to reproduce, in one pass, what the five-member ensemble from `03` knows. That includes how much the members disagree.
 
 ## Step 1: teacher targets from the ensemble
 
@@ -34,7 +36,7 @@ The backbone's penultimate layer feeds four output heads:
 | $\hat a$ | sigmoid (1) | aleatoric uncertainty | squared error, weight 0.5 |
 
 $$
-\mathcal L = \mathrm{KL}\big(p^\star \,\Vert\, \hat p^\star\big) + 0.5\,\Vert p^{\text{low}} - \hat p^{\text{low}}\Vert^2 + 0.5\,\Vert\Delta - \hat\Delta\Vert^2 + 0.5\,(a - \hat a)^2 .
+\mathcal L = \mathrm{KL}\big(p^\star \,\Vert\, \hat p^\star\big) + \frac{0.5}{8}\,\Vert p^{\text{low}} - \hat p^{\text{low}}\Vert^2 + \frac{0.5}{8}\,\Vert\Delta - \hat\Delta\Vert^2 + 0.5\,(a - \hat a)^2 .
 $$
 
 ## Step 3: uncertainty and credal sets from one forward pass

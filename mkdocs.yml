@@ -52,6 +52,18 @@ nav:
   - Overview: index.md
   - Pipeline & methods: methods.md
   - "How the results are produced": models.md
+  - Mathematics:
+      - Overview and notation: theory/index.md
+      - Softmax and calibration: theory/calibration.md
+      - Conformal foundations: theory/conformal.md
+      - "Scores: LAC, APS, RAPS, SAPS": theory/scores.md
+      - Class-wise coverage: theory/classwise.md
+      - Multi-head prediction (Multi-CP): theory/multi-head.md
+      - Spatial methods (SACP): theory/spatial.md
+      - Deep ensembles: theory/ensembles.md
+      - "Credal methods: CreDE, CREDIT": theory/credal.md
+      - DAPM (diffusion): theory/dapm.md
+      - Metrics: theory/metrics.md
   - Main study:
       - Hisar-3:
           - Overview: datasets/hisar-3.md

@@ -19,6 +19,8 @@ families of uncertainty methods and evaluated on 10 datasets under one leakage-f
 
 **→ Results, figures and the full method description: [project website](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/)**
 
+**→ How each method works, with derivations, proofs and worked examples: [the mathematics](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/)**
+
 ## Main study: Hisar-3
 
 The main result is the **Hisar-3** scene (1733×2647 pixels, 4 bands, 8 classes, 497,400 labelled pixels): it has the

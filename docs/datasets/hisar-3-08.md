@@ -5,6 +5,8 @@
 
 Notebook: [`08_dapm_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/08_dapm_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [DAPM](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/dapm/).*
+
 ## What this notebook does
 
 It trains **DAPM** (domain-adaptive probabilistic model) on top of each frozen baseline backbone from `00`. DAPM learns a probabilistic latent space and a *diffusion model over class labels*. Notebook `09` can then draw many plausible labels for a pixel instead of a single probability vector.

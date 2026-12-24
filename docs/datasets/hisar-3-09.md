@@ -5,6 +5,8 @@
 
 Notebook: [`09_dapm_uncertainty.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/09_dapm_uncertainty.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [DAPM](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/dapm/).*
+
 ## What this notebook does
 
 It uses the DAPM models from `08` to draw **30 label samples for every pixel of the scene**. It then measures how often the samples disagree with the pixel's consensus class.

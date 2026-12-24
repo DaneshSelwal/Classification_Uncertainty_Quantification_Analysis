@@ -5,6 +5,8 @@
 
 Notebook: [`03_deep_ensemble_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/03_deep_ensemble_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Deep ensembles](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/ensembles/).*
+
 ## What this notebook does
 
 It trains a **deep ensemble**: $M = 5$ copies of each backbone, identical except for their random seed (43–47). The seed changes the initial weights and the training order. Different members end in different minima of the loss, so they agree on easy pixels and disagree where the data does not pin down the answer. That disagreement is the raw material for the credal methods in notebooks `04` and `05`.
@@ -13,10 +15,10 @@ It trains a **deep ensemble**: $M = 5$ copies of each backbone, identical except
 
 Each member is trained for up to 25 epochs with:
 
-* AdamW (learning rate $3\times10^{-4}$, weight decay $10^{-4}$, gradient clipping at norm 1.0) and a cosine-decay schedule;
-* cross-entropy with label smoothing 0.05, where the target for the true class is $0.95 + 0.05/8$ instead of 1. This keeps members from becoming over-confident.
+* for GFNet and ViT, AdamW (learning rate $3\times10^{-4}$, weight decay $10^{-4}$, gradient clipping at norm 1.0) and a cosine-decay schedule;
+* for GFNet and ViT, cross-entropy with label smoothing 0.05, where the target for the true class is $0.95 + 0.05/8$ instead of 1. This keeps members from becoming over-confident.
 
-The best checkpoint is selected on the validation split. AlexNet is trained with its own legacy learning-rate schedule.
+The weights of the last epoch are saved; no best checkpoint is selected for ensemble members. AlexNet is trained with Adagrad, its own legacy learning-rate schedule and plain labels (no smoothing).
 
 ## The ensemble prediction and its uncertainty
 
@@ -47,7 +49,7 @@ Five members predict a pixel (only the two leading classes shown; the remaining 
 | Class 1 | 0.70 | 0.50 | 0.60 | 0.30 | 0.65 | 0.55 |
 | Class 2 | 0.20 | 0.40 | 0.30 | 0.60 | 0.25 | 0.35 |
 
-This gives total uncertainty $\text{TU} = H(\bar p)/\log 8 = 0.523$ and aleatoric uncertainty $\text{AU} = 0.500$, so epistemic uncertainty is $\text{EU} = 0.023$. Most of the doubt is aleatoric: every member already hesitates between the two classes. If instead member 4 had said Class 2 with 0.99 and the others Class 1 with 0.99, AU would be near 0 and nearly all uncertainty would be epistemic.
+This gives total uncertainty $\text{TU} = H(\bar p)/\log 8 = 0.532$ and aleatoric uncertainty $\text{AU} = 0.509$, so epistemic uncertainty is $\text{EU} = 0.023$. Most of the doubt is aleatoric: every member already hesitates between the two classes. If instead member 4 had said Class 2 with 0.99 and the others Class 1 with 0.99, AU would be near 0 and nearly all uncertainty would be epistemic.
 
 The table below lists the 15 trained members, so the spread between seeds can be seen directly.
 

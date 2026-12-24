@@ -5,6 +5,8 @@
 
 Notebook: [`00_baseline_training.ipynb`](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/00_baseline_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Softmax and calibration](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/calibration/) · [Metrics](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/metrics/).*
+
 ## What this notebook does
 
 It trains the three backbone classifiers that every later notebook builds on: an AlexNet-style CNN, a Global Filter Network (GFNet) and a Vision Transformer with U-Net-style skip connections (ViT). Each model receives a small image patch centred on a pixel and returns a probability for each of the 8 classes.
@@ -57,7 +59,7 @@ The U-Net skips add the output of encoder layer $i$ to decoder layer $12-i$. Thi
 
 ## Training and the metrics reported
 
-The models are trained for 100 epochs with cross-entropy, $\mathcal L = -\log p_{y}(x)$. The checkpoint with the best validation score is kept. Five metrics are then computed on the 124,376 test pixels:
+The models are trained for 100 epochs with cross-entropy, $\mathcal L = -\log p_{y}(x)$; GFNet and ViT use it with label smoothing 0.05, AlexNet without. The best checkpoint on the validation split is kept (validation accuracy for AlexNet, validation loss for GFNet and ViT). Five metrics are then computed on the 124,376 test pixels:
 
 * **Accuracy** and **Cohen's κ**. κ corrects accuracy for agreement expected by chance: $\kappa = (p_o - p_e)/(1-p_e)$, where $p_o$ is the observed accuracy and $p_e = \sum_k p_k^{\text{true}}\, p_k^{\text{pred}}$.
 * **Macro F1**: the F1 score of each class, averaged without weighting by class size. Small classes therefore count as much as large ones.

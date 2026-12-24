@@ -14,6 +14,9 @@ multi-head conformal prediction (Multi-CP), credal deep ensembles (CreDE, CREDIT
 - **[Pipeline & methods](methods.md)**
   12 notebooks, one shared leakage-free spatial split, the formulas behind every method.
 
+- **[The mathematics](theory/index.md)**
+  Every method derived step by step: why it works, the proof, a worked example, and when it fails.
+
 - **[Reproducibility](reproducibility.md)**
   Kaggle runs, SHA-256 manifests, trained models on Hugging Face.
 

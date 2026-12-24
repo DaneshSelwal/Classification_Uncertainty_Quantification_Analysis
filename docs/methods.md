@@ -42,6 +42,10 @@ pixel are dropped, so **no held-out label is ever seen inside a training patch**
 label map with a fixed seed, is identical in all 12 notebooks, and every notebook verifies at run time that its
 pixel order matches it.
 
+!!! info "The full mathematics"
+    This page gives the formulas in short. The derivations, proofs, worked examples and limits of every method are in
+    [The mathematics of the study](theory/index.md).
+
 ## Conformal prediction
 
 With calibration scores $s_1,\dots,s_n$ and miscoverage $\alpha$ (here $\alpha = 0.05$), the threshold is the

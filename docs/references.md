@@ -3,6 +3,8 @@
 The methods, models, data and tools this work builds on. Where a notebook adapts a method rather than
 reproducing it exactly, the note after the reference says how.
 
+<div class="references" markdown>
+
 ## Conformal prediction
 
 1. Vovk, V., Gammerman, A. and Shafer, G. (2005). *Algorithmic Learning in a Random World.* Springer.
@@ -121,3 +123,28 @@ reproducing it exactly, the note after the reference says how.
 45. Compute: [Kaggle Notebooks](https://www.kaggle.com/code) (GPU and CPU), run from the author's Kaggle accounts (daneshselwal, daneshjangra, sujalml). Hosting: [GitHub](https://github.com),
     [GitHub Pages](https://pages.github.com) and [Hugging Face](https://huggingface.co). Website:
     [MkDocs](https://www.mkdocs.org) with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+
+## Mathematics pages
+
+Further sources used in [The mathematics of the study](theory/index.md).
+
+46. Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal
+    of the American Statistical Association*, 102(477), 359–378.
+47. Kish, L. (1965). *Survey Sampling.* Wiley. The design effect of clustered samples.
+48. Barber, R. F., Candès, E. J., Ramdas, A. and Tibshirani, R. J. (2023). Conformal prediction beyond
+    exchangeability. *Annals of Statistics*, 51(2), 816–845.
+49. Wang, K., Cuzzolin, F., Shariatmadar, K., Moens, D. and Hallez, H. (2025). Credal wrapper of model averaging
+    for uncertainty estimation in classification. *ICLR 2025.* arXiv:2405.15047. The minimum–maximum
+    construction used by notebooks 04 and 05.
+50. De Campos, L. M., Huete, J. F. and Moral, S. (1994). Probability intervals: a tool for uncertain reasoning.
+    *International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems*, 2(2), 167–196.
+51. Cuzzolin, F. (2022). The intersection probability: betting with probability intervals. arXiv:2201.01729.
+52. Houlsby, N., Huszár, F., Ghahramani, Z. and Lengyel, M. (2011). Bayesian active learning for classification
+    and preference learning. arXiv:1112.5745.
+53. Ben-David, S., Blitzer, J., Crammer, K., Kulesza, A., Pereira, F. and Vaughan, J. W. (2010). A theory of
+    learning from different domains. *Machine Learning*, 79, 151–175.
+54. Han, X., Zheng, H. and Zhou, M. (2022). CARD: classification and regression diffusion models. *NeurIPS 35.*
+55. Murphy, A. H. (1973). A new vector partition of the probability score. *Journal of Applied Meteorology*, 12,
+    595–600.
+
+</div>

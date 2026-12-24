@@ -31,3 +31,12 @@
 @media screen and (min-width: 45em) {
   .md-typeset .grid.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* References: one running number over all sections, so that [12] in the text finds item 12 */
+.md-typeset .references { counter-reset: ref; }
+.md-typeset .references ol { list-style: none; margin-left: 2em; }
+.md-typeset .references ol > li { counter-increment: ref; position: relative; margin-left: 0; }
+.md-typeset .references ol > li::before { content: counter(ref) "."; position: absolute; left: -2.6em; width: 2em; text-align: right; }
+
+/* Long formulas scroll inside their own box on narrow screens */
+.md-typeset div.arithmatex { overflow-x: auto; overflow-y: hidden; }

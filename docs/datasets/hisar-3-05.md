@@ -5,6 +5,8 @@
 
 Notebook: [`05_crede_credal_ensemble.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/05_crede_credal_ensemble.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Credal methods](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/credal/) · [Deep ensembles](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/ensembles/).*
+
 ## What this notebook does
 
 **CreDE** (credal deep ensemble) builds credal sets and the uncertainty decomposition directly from the five ensemble members of notebook `03`. Nothing new is trained. CREDIT (`04`) *learns* to imitate the ensemble; CreDE *is* the ensemble. Comparing the two shows how much is lost by distillation.
@@ -23,7 +25,7 @@ $$
 \text{EU} = \text{TU} - \text{AU} \ \ (\text{the mutual information between prediction and member}).
 $$
 
-The predicted class is $\arg\max_k \bar p_k$. The worked example under notebook `03` applies here unchanged: TU 0.523, AU 0.500, EU 0.023, credal set $\lbrace1, 2\rbrace$.
+The predicted class is $\arg\max_k \bar p_k$. The worked example under notebook `03` applies here unchanged: TU 0.532, AU 0.509, EU 0.023, credal set $\lbrace1, 2\rbrace$.
 
 ## Mapping the whole scene
 
@@ -40,7 +42,7 @@ The coverage therefore tracks the ensemble's accuracy rather than a fixed target
 
 ## Results on Hisar-3
 
-<p class="table-caption" markdown="span">**Table 7.** CreDE on held-out pixels: mean normalised uncertainties and the credal sets (interval dominance, **no coverage guarantee**).</p>
+<p class="table-caption" markdown="span">**Table 7.** CreDE. AU, EU and TU are normalised means over every pixel of the scene; coverage and size of the credal sets (interval dominance, **no coverage guarantee**) are on held-out pixels.</p>
 
 | Backbone | AU | EU | TU | Credal coverage | Avg set size |
 |---|---|---|---|---|---|

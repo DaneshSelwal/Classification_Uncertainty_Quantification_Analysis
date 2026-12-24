@@ -5,6 +5,8 @@
 
 Notebook: [`10_dapm_conformal.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/10_dapm_conformal.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Class-wise coverage](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/classwise/) · [DAPM](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/dapm/).*
+
 ## What this notebook does
 
 It applies the five conformal methods of notebook `01` (split CP, class-conditional CP, RAPS, clustered CP and RC3P) to the **DAPM classifier's** probabilities instead of the baseline softmax. It uses the same calibration and evaluation pixels and $\alpha = 0.05$.

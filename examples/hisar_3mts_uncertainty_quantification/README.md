@@ -32,6 +32,8 @@ The split is spatial: the scene is cut into blocks and whole blocks go to traini
 
 Notebook: [`00_baseline_training.ipynb`](https://huggingface.co/DaneshSelwal/Classification-Uncertainty-Quantification/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/00_baseline_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Softmax and calibration](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/calibration/) · [Metrics](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/metrics/).*
+
 ### What this notebook does
 
 It trains the three backbone classifiers that every later notebook builds on: an AlexNet-style CNN, a Global Filter Network (GFNet) and a Vision Transformer with U-Net-style skip connections (ViT). Each model receives a small image patch centred on a pixel and returns a probability for each of the 8 classes.
@@ -84,7 +86,7 @@ The U-Net skips add the output of encoder layer $i$ to decoder layer $12-i$. Thi
 
 ### Training and the metrics reported
 
-The models are trained for 100 epochs with cross-entropy, $\mathcal L = -\log p_{y}(x)$. The checkpoint with the best validation score is kept. Five metrics are then computed on the 124,376 test pixels:
+The models are trained for 100 epochs with cross-entropy, $\mathcal L = -\log p_{y}(x)$; GFNet and ViT use it with label smoothing 0.05, AlexNet without. The best checkpoint on the validation split is kept (validation accuracy for AlexNet, validation loss for GFNet and ViT). Five metrics are then computed on the 124,376 test pixels:
 
 * **Accuracy** and **Cohen's κ**. κ corrects accuracy for agreement expected by chance: $\kappa = (p_o - p_e)/(1-p_e)$, where $p_o$ is the observed accuracy and $p_e = \sum_k p_k^{\text{true}}\, p_k^{\text{pred}}$.
 * **Macro F1**: the F1 score of each class, averaged without weighting by class size. Small classes therefore count as much as large ones.
@@ -118,6 +120,8 @@ Figure 3 counts the pixels each backbone assigns to every class. Differences bet
 
 Notebook: [`01_conformal_prediction.ipynb`](results/executed_notebooks/01_conformal_prediction.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Conformal foundations](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/conformal/) · [Scores](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/scores/) · [Class-wise coverage](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/classwise/).*
+
 ### What this notebook does
 
 A classifier's softmax output says "0.83 for class 4", but nothing guarantees that 0.83 is right. Conformal prediction turns any trained model into a set predictor $C(x) \subseteq \lbrace1,\dots,8\rbrace$ with a guarantee: for a new pixel,
@@ -126,7 +130,7 @@ $$
 \Pr\big(y \in C(x)\big) \;\ge\; 1 - \alpha, \qquad \alpha = 0.05 .
 $$
 
-This holds whatever the model, as long as calibration and test pixels are *exchangeable*, meaning their order carries no information. The notebook loads the three baseline models from `00` and compares five conformal methods. All five use the same 62,188 calibration pixels and are scored on the same 62,188 evaluation pixels.
+This holds whatever the model, as long as calibration and test pixels are *exchangeable*, meaning their order carries no information. Here whole blocks of pixels go to one side or the other, so exchangeability is only approximate and the coverage has to be checked, as the tables below do. The notebook loads the three baseline models from `00` and compares five conformal methods. All five use the same 62,188 calibration pixels and are scored on the same 62,188 evaluation pixels.
 
 ### The general recipe
 
@@ -179,7 +183,7 @@ $$
 s(x,y,u) = \sum_{j < r(y)} p_{(j)} \;+\; u\,p_y \;+\; \lambda\,\big(r(y) - k_{\text{reg}}\big)^+, \qquad u \sim U(0,1),
 $$
 
-with $\lambda = 0.01$ and $k_{\text{reg}} = 1$. The first term is the probability mass ranked above $y$. The random $u\,p_y$ term breaks ties, so coverage is exactly $1-\alpha$ rather than above it. The penalty makes deep ranks costly, which discourages long sets of improbable classes.
+with $\lambda = 0.01$ and $k_{\text{reg}} = 1$. The first term is the probability mass ranked above $y$. The random $u\,p_y$ term breaks ties, so coverage is as close to $1-\alpha$ as the sample size allows. The penalty makes deep ranks costly, which discourages long sets of improbable classes.
 
 *Worked example.* Take $p_{(1..3)} = (0.60, 0.30, 0.06)$, $u = 0.5$ and $\hat q = 0.85$:
 
@@ -198,7 +202,7 @@ Class-conditional CP is data-hungry: rare classes get noisy thresholds. Clustere
 3. Group the 8 prototypes into $k = 4$ clusters with k-means.
 4. On the second half, compute one split-CP threshold per cluster from the pixels whose true class belongs to it. Each class uses its cluster's threshold.
 
-Using separate halves for clustering and calibration keeps the coverage guarantee valid.
+Using separate halves for clustering and calibration keeps the guarantee valid *within each cluster*. Coverage of a single class holds only as far as the classes in its cluster behave alike. (The original method clusters classes by their score quantiles; the notebook uses mean features.)
 
 ### Method 5: RC3P (rank-calibrated class-conditional CP)
 
@@ -250,6 +254,8 @@ Figure 6 maps the sets over the whole scene.
 
 Notebook: [`02_sacp_spatial_conformal.ipynb`](results/executed_notebooks/02_sacp_spatial_conformal.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Spatial methods](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/spatial/) · [Scores: APS](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/scores/).*
+
 ### What this notebook does
 
 Split CP judges every pixel alone, but land cover comes in fields: a pixel's neighbours usually share its class. **Spatially-aware conformal prediction (SACP)** blends each pixel's conformal score with its neighbours' scores before thresholding. An isolated noisy pixel is then pulled toward its field's consensus. The notebook uses the baseline models and repeats the whole procedure for windows of 3×3, 5×5, 7×7 and 9×9 pixels.
@@ -272,7 +278,7 @@ $$
 \tilde S(i,j,y) = (1-\lambda)\,S(i,j,y) \;+\; \lambda\,\frac{1}{w^2-1}\sum_{(a,b) \in N_w(i,j)} S(a,b,y), \qquad \lambda = 0.5 .
 $$
 
-The smoothing is done once ($k = 1$). It uses predictions only, never labels, so calibration and evaluation pixels are treated identically and the conformal guarantee still holds.
+The smoothing is done once ($k = 1$). It uses predictions only, never labels, so calibration and evaluation pixels are treated identically and smoothing itself does not break the conformal guarantee.
 
 ### Step 3: calibrate and predict as usual
 
@@ -318,6 +324,8 @@ Larger windows average more neighbours: sets shrink inside fields, but more of a
 
 Notebook: [`03_deep_ensemble_training.ipynb`](results/executed_notebooks/03_deep_ensemble_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Deep ensembles](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/ensembles/).*
+
 ### What this notebook does
 
 It trains a **deep ensemble**: $M = 5$ copies of each backbone, identical except for their random seed (43–47). The seed changes the initial weights and the training order. Different members end in different minima of the loss, so they agree on easy pixels and disagree where the data does not pin down the answer. That disagreement is the raw material for the credal methods in notebooks `04` and `05`.
@@ -326,10 +334,10 @@ It trains a **deep ensemble**: $M = 5$ copies of each backbone, identical except
 
 Each member is trained for up to 25 epochs with:
 
-* AdamW (learning rate $3\times10^{-4}$, weight decay $10^{-4}$, gradient clipping at norm 1.0) and a cosine-decay schedule;
-* cross-entropy with label smoothing 0.05, where the target for the true class is $0.95 + 0.05/8$ instead of 1. This keeps members from becoming over-confident.
+* for GFNet and ViT, AdamW (learning rate $3\times10^{-4}$, weight decay $10^{-4}$, gradient clipping at norm 1.0) and a cosine-decay schedule;
+* for GFNet and ViT, cross-entropy with label smoothing 0.05, where the target for the true class is $0.95 + 0.05/8$ instead of 1. This keeps members from becoming over-confident.
 
-The best checkpoint is selected on the validation split. AlexNet is trained with its own legacy learning-rate schedule.
+The weights of the last epoch are saved; no best checkpoint is selected for ensemble members. AlexNet is trained with Adagrad, its own legacy learning-rate schedule and plain labels (no smoothing).
 
 ### The ensemble prediction and its uncertainty
 
@@ -360,7 +368,7 @@ Five members predict a pixel (only the two leading classes shown; the remaining 
 | Class 1 | 0.70 | 0.50 | 0.60 | 0.30 | 0.65 | 0.55 |
 | Class 2 | 0.20 | 0.40 | 0.30 | 0.60 | 0.25 | 0.35 |
 
-This gives total uncertainty $\text{TU} = H(\bar p)/\log 8 = 0.523$ and aleatoric uncertainty $\text{AU} = 0.500$, so epistemic uncertainty is $\text{EU} = 0.023$. Most of the doubt is aleatoric: every member already hesitates between the two classes. If instead member 4 had said Class 2 with 0.99 and the others Class 1 with 0.99, AU would be near 0 and nearly all uncertainty would be epistemic.
+This gives total uncertainty $\text{TU} = H(\bar p)/\log 8 = 0.532$ and aleatoric uncertainty $\text{AU} = 0.509$, so epistemic uncertainty is $\text{EU} = 0.023$. Most of the doubt is aleatoric: every member already hesitates between the two classes. If instead member 4 had said Class 2 with 0.99 and the others Class 1 with 0.99, AU would be near 0 and nearly all uncertainty would be epistemic.
 
 The table below lists the 15 trained members, so the spread between seeds can be seen directly.
 
@@ -392,9 +400,11 @@ Changing only the seed moves accuracy by AlexNet 0.743–0.778, GFNet 0.904–0.
 
 Notebook: [`04_credit_training.ipynb`](results/executed_notebooks/04_credit_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Credal methods](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/credal/).*
+
 ### What this notebook does
 
-A deep ensemble needs five forward passes per pixel. **CREDIT** (credal evidential distillation) trains a single *student* network to reproduce, in one pass, what the five-member ensemble from `03` knows. That includes how much the members disagree.
+A deep ensemble needs five forward passes per pixel. **CREDIT** (the student of *credal ensemble distillation*) trains a single *student* network to reproduce, in one pass, what the five-member ensemble from `03` knows. That includes how much the members disagree.
 
 ### Step 1: teacher targets from the ensemble
 
@@ -421,7 +431,7 @@ The backbone's penultimate layer feeds four output heads:
 | $\hat a$ | sigmoid (1) | aleatoric uncertainty | squared error, weight 0.5 |
 
 $$
-\mathcal L = \mathrm{KL}\big(p^\star \,\Vert\, \hat p^\star\big) + 0.5\,\Vert p^{\text{low}} - \hat p^{\text{low}}\Vert^2 + 0.5\,\Vert\Delta - \hat\Delta\Vert^2 + 0.5\,(a - \hat a)^2 .
+\mathcal L = \mathrm{KL}\big(p^\star \,\Vert\, \hat p^\star\big) + \frac{0.5}{8}\,\Vert p^{\text{low}} - \hat p^{\text{low}}\Vert^2 + \frac{0.5}{8}\,\Vert\Delta - \hat\Delta\Vert^2 + 0.5\,(a - \hat a)^2 .
 $$
 
 ### Step 3: uncertainty and credal sets from one forward pass
@@ -466,6 +476,8 @@ For GFNet and ViT the students' credal sets are almost always a single class (av
 
 Notebook: [`05_crede_credal_ensemble.ipynb`](results/executed_notebooks/05_crede_credal_ensemble.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Credal methods](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/credal/) · [Deep ensembles](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/ensembles/).*
+
 ### What this notebook does
 
 **CreDE** (credal deep ensemble) builds credal sets and the uncertainty decomposition directly from the five ensemble members of notebook `03`. Nothing new is trained. CREDIT (`04`) *learns* to imitate the ensemble; CreDE *is* the ensemble. Comparing the two shows how much is lost by distillation.
@@ -484,7 +496,7 @@ $$
 \text{EU} = \text{TU} - \text{AU} \ \ (\text{the mutual information between prediction and member}).
 $$
 
-The predicted class is $\arg\max_k \bar p_k$. The worked example under notebook `03` applies here unchanged: TU 0.523, AU 0.500, EU 0.023, credal set $\lbrace1, 2\rbrace$.
+The predicted class is $\arg\max_k \bar p_k$. The worked example under notebook `03` applies here unchanged: TU 0.532, AU 0.509, EU 0.023, credal set $\lbrace1, 2\rbrace$.
 
 ### Mapping the whole scene
 
@@ -501,7 +513,7 @@ The coverage therefore tracks the ensemble's accuracy rather than a fixed target
 
 ### Results on Hisar-3
 
-**Table 7.** CreDE on held-out pixels: mean normalised uncertainties and the credal sets (interval dominance, **no coverage guarantee**).
+**Table 7.** CreDE. AU, EU and TU are normalised means over every pixel of the scene; coverage and size of the credal sets (interval dominance, **no coverage guarantee**) are on held-out pixels.
 
 | Backbone | AU | EU | TU | Credal coverage | Avg set size |
 |---|---|---|---|---|---|
@@ -516,6 +528,8 @@ The coverage therefore tracks the ensemble's accuracy rather than a fixed target
 ## 8. Multi-head training
 
 Notebook: [`06_multihead_training.ipynb`](results/executed_notebooks/06_multihead_training.ipynb)
+
+*The full mathematics (assumptions, derivations, proofs, limits): [Multi-head prediction](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/multi-head/).*
 
 ### What this notebook does
 
@@ -559,6 +573,8 @@ This notebook trains models only; their conformal results are under notebooks 07
 
 Notebook: [`07_multi_cp.ipynb`](results/executed_notebooks/07_multi_cp.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Multi-head prediction](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/multi-head/) · [Scores: RAPS and SAPS](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/scores/).*
+
 ### What this notebook does
 
 It applies conformal prediction to the 7-head models from `06`. Each head gives its own conformal set, and the final set keeps only the classes that **every** head accepts. Two score functions are compared, RAPS and SAPS.
@@ -587,14 +603,14 @@ So the joint set covers the true class at least 95% of the time.
 
 ### Score functions
 
-* **RAPS**: as in notebook `01`, the probability mass above the class, a randomised share of its own probability, and a rank penalty.
+* **RAPS**: the probability mass above the class, a randomised share of its own probability, and a rank penalty. The Multi-CP code uses other constants than notebook `01`: $\lambda = 0.05$ and $k_{\text{reg}} = 5$, so only ranks 6 and deeper are penalised.
 * **SAPS** (sorted adaptive prediction sets) keeps only the top probability and replaces the rest by a rank term:
 
     $$
     s(x,y,u) = \begin{cases} u \cdot p_{(1)}(x) & r(y) = 1 \\ p_{(1)}(x) + \lambda\,\big(r(y) - 2 + u\big) & r(y) \ge 2 \end{cases}
     $$
 
-    This is the definition of Huang et al. (2024); the notebook computes it with the Multi-CP reference code it imports. Because SAPS ignores the exact values of the lower probabilities, which are often poorly calibrated, its sets depend more on rank.
+    This is the definition of Huang et al. (2024), here with $\lambda = 0.3$; the notebook computes it with the Multi-CP reference code it imports. Because SAPS ignores the exact values of the lower probabilities, which are often poorly calibrated, its sets depend more on rank.
 
 Scores are rounded to 4 decimals before calibration, following the Multi-CP reference implementation that the notebook imports.
 
@@ -630,6 +646,8 @@ Every pixel of the scene gets a joint set. A pixel is marked uncertain if its se
 ## 10. DAPM training
 
 Notebook: [`08_dapm_training.ipynb`](results/executed_notebooks/08_dapm_training.ipynb)
+
+*The full mathematics (assumptions, derivations, proofs, limits): [DAPM](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/dapm/).*
 
 ### What this notebook does
 
@@ -698,6 +716,8 @@ The network learns to predict the $\varepsilon$ that was added, so it can be run
 
 Notebook: [`09_dapm_uncertainty.ipynb`](results/executed_notebooks/09_dapm_uncertainty.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [DAPM](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/dapm/).*
+
 ### What this notebook does
 
 It uses the DAPM models from `08` to draw **30 label samples for every pixel of the scene**. It then measures how often the samples disagree with the pixel's consensus class.
@@ -756,6 +776,8 @@ This is a model-based uncertainty measure, not a conformal set, so it carries **
 
 Notebook: [`10_dapm_conformal.ipynb`](results/executed_notebooks/10_dapm_conformal.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Class-wise coverage](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/classwise/) · [DAPM](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/dapm/).*
+
 ### What this notebook does
 
 It applies the five conformal methods of notebook `01` (split CP, class-conditional CP, RAPS, clustered CP and RC3P) to the **DAPM classifier's** probabilities instead of the baseline softmax. It uses the same calibration and evaluation pixels and $\alpha = 0.05$.
@@ -796,6 +818,8 @@ The maths of each method is given under notebook `01`, and the worked examples t
 
 Notebook: [`11_spatial_multi_cp.ipynb`](results/executed_notebooks/11_spatial_multi_cp.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Spatial methods](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/spatial/) · [Multi-head prediction](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/multi-head/).*
+
 ### What this notebook does
 
 **Spatial Multi-CP (SCMCP)** combines the two ideas that came before: the 7-head Bonferroni sets of `07` and the neighbourhood smoothing of `02`. Here the smoothing is applied to each head's **probabilities**, not to conformal scores. The scores and the 7-head joint set are then computed from the smoothed probabilities. Windows of 3×3, 5×5, 7×7 and 9×9 are compared, with both RAPS and SAPS.
@@ -808,9 +832,9 @@ $$
 \tilde p^{(h)}(i,j) = \frac{(1-\lambda)\,p^{(h)}(i,j) + \lambda\,\overline{p}^{(h)}_{N_w}(i,j)}{\big\Vert(1-\lambda)\,p^{(h)}(i,j) + \lambda\,\overline{p}^{(h)}_{N_w}(i,j)\big\Vert_1}, \qquad \lambda = 0.5,
 $$
 
-where $\overline{p}^{(h)}_{N_w}$ is the mean probability vector of the pixel's neighbours in the $w \times w$ window. Only neighbours that belong to the same set of pixels count: held-out pixels are smoothed with held-out pixels, and the scene map with the scene. Dividing by the sum makes each vector sum to 1 again.
+where $\overline{p}^{(h)}_{N_w}$ is the mean probability vector of the pixel's neighbours in the $w \times w$ window. The whole scene is smoothed once, and calibration pixels, evaluation pixels and the map all read from this one smoothed scene. Averages of probability vectors already sum to 1, so dividing by the sum only removes rounding error.
 
-The smoothed probabilities then go through notebook `07` unchanged: RAPS or SAPS scores, one threshold per head at level $\alpha/7$, and the intersection over the 7 heads. The Bonferroni argument still gives coverage of at least 95%.
+The smoothed probabilities then go through notebook `07` unchanged: RAPS or SAPS scores, one threshold per head at level $\alpha/7$, and the intersection over the 7 heads. The Bonferroni argument still gives coverage of at least 95% if calibration and evaluation pixels are exchangeable.
 
 ### Worked example
 

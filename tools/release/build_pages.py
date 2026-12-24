@@ -436,8 +436,8 @@ def build(suite: str) -> dict | None:
             if cd or "credal_decomposition" in P.fig_by_name:
                 nb_section("05")
                 if cd:
-                    P.table("CreDE on held-out pixels: mean normalised uncertainties and the credal sets (interval "
-                            "dominance, **no coverage guarantee**).",
+                    P.table("CreDE. AU, EU and TU are normalised means over every pixel of the scene; coverage and size of "
+                            "the credal sets (interval dominance, **no coverage guarantee**) are on held-out pixels.",
                             ["Backbone", "AU", "EU", "TU", "Credal coverage", "Avg set size"],
                             [[model_key(r["Model"]) or r["Model"], f3(r["Mean_AU"]), f3(r["Mean_EU"]), f3(r["Mean_TU"]),
                               f3(r["Credal_Coverage"]), f2(r["Credal_Avg_Set_Size"])] for r in cd])

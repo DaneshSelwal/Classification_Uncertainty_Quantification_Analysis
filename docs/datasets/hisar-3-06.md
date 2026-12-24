@@ -5,6 +5,8 @@
 
 Notebook: [`06_multihead_training.ipynb`](https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis/blob/main/examples/hisar_3mts_uncertainty_quantification/results/executed_notebooks/06_multihead_training.ipynb)
 
+*The full mathematics (assumptions, derivations, proofs, limits): [Multi-head prediction](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/theory/multi-head/).*
+
 ## What this notebook does
 
 It retrains each backbone with **$K = 7$ output heads**. The heads share the whole feature extractor and each ends in its own softmax over the 8 classes. Notebooks `07` and `11` treat the 7 heads as 7 cheap ensemble members: they differ only in their last layer, so one forward pass returns 7 predictions.
