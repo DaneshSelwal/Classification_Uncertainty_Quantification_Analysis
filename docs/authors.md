@@ -10,6 +10,10 @@ contains and how the results are reported.
 * Hugging Face: [DaneshSelwal](https://huggingface.co/DaneshSelwal)
 * Kaggle: [daneshselwal](https://www.kaggle.com/daneshselwal) (runs were also executed from the author's other accounts daneshjangra and sujalml)
 
+## Dr. Mahesh Pal
+
+Co-author and supervisor of the work. Provided the remote-sensing scenes other than Indian Pines and Pavia.
+
 ## Claude (Anthropic), AI assistant
 
 Co-author of the v2.0 release, working under Danesh Selwal's direction with the Claude Opus 5.5 model in Claude Code:
@@ -27,7 +31,7 @@ site is read from the files the Kaggle runs wrote.
 
 ## Acknowledgement
 
-The remote-sensing scenes other than Indian Pines and Pavia were provided by the author's supervising professor.
+The remote-sensing scenes other than Indian Pines and Pavia were provided by Dr. Mahesh Pal.
 
 ## How to cite
 

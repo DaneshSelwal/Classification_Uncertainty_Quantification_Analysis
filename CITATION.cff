@@ -10,6 +10,8 @@ abstract: >-
 authors:
   - family-names: Selwal
     given-names: Danesh
+  - family-names: Pal
+    given-names: Mahesh
   - name: "Claude (Anthropic), AI assistant"
 type: software
 license: Apache-2.0

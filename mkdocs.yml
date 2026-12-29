@@ -1,11 +1,11 @@
 site_name: Classification Uncertainty Quantification
 site_description: Reproducible benchmark of uncertainty quantification for remote-sensing land-cover classification
-site_author: Danesh Selwal
+site_author: Danesh Selwal, Mahesh Pal
 site_url: https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/
 repo_url: https://github.com/DaneshSelwal/Classification_Uncertainty_Quantification_Analysis
 repo_name: Classification_Uncertainty_Quantification_Analysis
 edit_uri: edit/main/docs/
-copyright: Copyright &copy; 2026 Danesh Selwal — Apache-2.0
+copyright: Copyright &copy; 2026 Danesh Selwal and Mahesh Pal — Apache-2.0
 
 theme:
   name: material

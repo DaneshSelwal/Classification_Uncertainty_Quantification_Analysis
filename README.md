@@ -106,6 +106,7 @@ See [`CITATION.cff`](CITATION.cff).
 ## Authors
 
 * **Danesh Selwal**: principal author. Study design, datasets, the notebook pipeline and the experiments.
+* **Dr. Mahesh Pal**: co-author and supervisor; provided the remote-sensing scenes other than Indian Pines and Pavia.
 * **Claude (Anthropic)**, AI assistant (Claude Opus 5.5 in Claude Code): co-author of the v2.0 release, under
   the principal author's direction. Notebook review and corrections, merging the Kaggle outputs, release tooling,
   the method explanations and this documentation. Details: [Authors](https://daneshselwal.github.io/Classification_Uncertainty_Quantification_Analysis/authors/).
